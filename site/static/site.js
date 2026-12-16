@@ -87,6 +87,18 @@
 
   // light / dark mode
 
+  // dark / light button: dark is the first view, and the choice is remembered
+  const themeBtn = document.querySelector(".theme-btn"), rootEl = document.documentElement;
+  const nameBtn = () => themeBtn && themeBtn.setAttribute("aria-label", rootEl.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  if (themeBtn) themeBtn.addEventListener("click", () => {
+    const next = rootEl.dataset.theme === "dark" ? "light" : "dark";
+    rootEl.dataset.theme = next;
+    const bar = document.querySelector('meta[name="theme-color"]'); if (bar) bar.content = next === "dark" ? "#0a1628" : "#f4f8fe";
+    try { localStorage.setItem("mode", next); } catch (e) { /* private mode */ }
+    nameBtn(); dispatchEvent(new Event("themechange"));
+  });
+  nameBtn();
+
   // reading progress bar on long pages (essays)
   if (document.querySelector(".essay-page")) {
     const bar = document.createElement("div");
@@ -280,8 +292,8 @@
   const layers = Object.fromEntries([...box.children].map((el) => [el.dataset.bg, el])), small = innerWidth < 760 && innerHeight > innerWidth;
   const load = (name) => {
     const el = layers[name]; if (el.ready) return el.ready;
-    const url = `${window.SITE_BASE || ""}/images/scene/night-${name}${small ? "-s" : ""}.webp`, img = new Image(); img.src = url;
-    return el.ready = (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => { el.style.backgroundImage = `url(${url})`; });
+    const light = document.documentElement.dataset.theme === "light", url = `${window.SITE_BASE || ""}/images/scene/${light ? "day" : "night"}-${name}${small ? "-s" : ""}.webp`, img = new Image(); img.src = url;
+    return el.ready = (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => { if (light === (document.documentElement.dataset.theme === "light")) el.style.backgroundImage = `url(${url})`; });
   };
   let now = null, want = null, timer = 0;
   const show = (name) => {
@@ -295,6 +307,7 @@
     });
   };
   show(box.dataset.first);
+  addEventListener("themechange", () => { Object.values(layers).forEach((el) => { el.ready = null; if (el !== layers[want]) el.style.backgroundImage = ""; }); load(want); });
   const parts = [...document.querySelectorAll("main [data-bg]")]; if (!parts.length) return;
   const pick = () => {
     const mid = innerHeight * 0.55; let name = box.dataset.first;

@@ -1119,3 +1119,39 @@ body { background: transparent; }
 .veil { background: linear-gradient(var(--veil) calc(100% - 300px), var(--paper)); padding-bottom: 40px; }
 .veil .page-head { padding-top: 34px; }
 main + .grove { margin-top: 0; }
+
+/* ---------- the light version: the same photographs in daylight ---------- */
+[data-theme="light"] {
+  --paper: #f4f8fe;         /* night blue */
+  --paper-2: #e9f1fb;
+  --paper-3: #d8e5f6;
+  --card: #ffffff;
+  --ink: #10233f;
+  --ink-soft: #3d5274;
+  --rule: #c5d5ea;
+  --forest: #1c5fb8;        /* dusk-sky blue, for links and buttons */
+  --forest-deep: #123c7a;
+  --sap: #e3a42f;           /* last sun on the summit */
+  --sap-soft: #fbedcd;
+  --sky: #5b94d6;
+  --sky-soft: #dceafa;
+  --land: #d3e1f2;
+  --land-line: #a9c2e0;
+  --sea: #f0f6fd;
+  --veil: rgba(244, 248, 254, .84);
+  color-scheme: light;
+  --shadow: 0 1px 2px rgba(16, 35, 63, .06), 0 14px 34px -16px rgba(16, 35, 63, .3);
+}
+[data-theme="light"] .window { background: linear-gradient(var(--veil), rgba(244, 248, 254, 0) 26%, rgba(244, 248, 254, 0) 70%, var(--veil)); }
+[data-theme="light"] .window.short { background: linear-gradient(rgba(244, 248, 254, 0) 45%, var(--veil)); }
+[data-theme="light"] .deep { background: linear-gradient(#dfeaf8, rgba(223, 234, 248, .9) 45%, var(--veil)); }
+[data-theme="light"] .ground-card { background: rgba(255, 255, 255, .95); }
+[data-theme="light"] .band.tint, [data-theme="light"] .pchapter:nth-child(even) { background: rgba(200, 220, 245, .3); }
+[data-theme="light"] .treeline { background-image: url(/images/scene/treeline-day.webp); }
+[data-theme="light"] .fir-front { background-image: url(/images/scene/fir-front-day.webp); -webkit-mask-image: linear-gradient(90deg, transparent 43%, #000 66%); mask-image: linear-gradient(90deg, transparent 43%, #000 66%); }
+[data-theme="light"] .ground-bg { filter: none; }
+[data-theme="light"] .ground::after { display: none; }
+[data-theme="light"] .btn:not(.ghost):not(.gold) { color: #fff; }
+[data-theme="light"] .grove::before { display: none; }
+[data-theme="light"] .bento-card, [data-theme="light"] .groups a { border-color: rgba(28, 95, 184, .16); }
+@media (max-width: 760px) { [data-theme="light"] .fir-front { -webkit-mask-image: none; mask-image: none; } }

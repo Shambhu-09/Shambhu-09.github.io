@@ -36,7 +36,7 @@
   const Craft = window.Craft;
   let pointerActive = false, lastMove = 0, faded = 0, t0 = performance.now(), last = t0;
   const photo = new Image(); photo.decoding = "async"; photo.src = (window.SITE_BASE || "") + "/images/scene/forest.webp";     // the same trees cut out: tells the laser where each tree is
-  const view = new Image(); view.decoding = "async"; view.src = (window.SITE_BASE || "") + "/images/scene/hero-dusk.webp";   // the photograph itself
+  const view = new Image(); view.decoding = "async"; const pickView = () => { const u = (window.SITE_BASE || "") + (document.documentElement.dataset.theme === "light" ? "/images/scene/hero-day.webp" : "/images/scene/hero-dusk.webp"); if (view.getAttribute("src") !== u) view.src = u; }; pickView();   // the photograph itself
   const PH = { w: 1900, h: 634, shore: 583, tallest: 595 };   // in the photo's own pixels: the waterline, and the tallest tree above it
 
   // Small deterministic random generator so the forest is the same on every visit.
@@ -251,6 +251,7 @@ const from = a - 0.1; g.addColorStop(0, "rgba(0,0,0,.93)");
     resizeTimer = setTimeout(() => { const keepX = plane.x / (W || 1); layout(); plane.x = plane.tx = keepX * W; if (calm() && surface) still(); }, 150);
   });
   addEventListener("themechange", () => {
+    pickView();
     readColors(); plant(); if (calm() && surface) still();
     else if (calm()) draw(performance.now(), []);
   });
