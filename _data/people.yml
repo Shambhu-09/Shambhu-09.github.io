@@ -10,41 +10,14 @@
 #         url (their website), link (what the button says), photo (optional)
 
 intro: >-
-  Research is a team sport. These are the advisors who taught me, first in Nepal and then in Maine,
-  and the colleagues I research and write with, in Maine and in Nepal.
+  Research is a team sport. These are the advisors who taught me, in Maine and in Nepal,
+  and the colleagues I research and write with.
 
 # Photos that start with https:// are shown straight from the University of Maine website.
 # If one ever disappears, the initials show instead. A file in images/people/ needs no "photo:" line.
 photo_credit: "Portraits of University of Maine faculty: University of Maine."
 
 chapters:
-  - place: Purbanchal University
-    short: GPCAR
-    years: "2017 – 2022"
-    unit: Gothgaun, Morang, Nepal
-    lab: G.P. Koirala College of Agriculture and Research Centre
-    role: BSc in Agriculture (Hons.)
-    text: Where I learned to run field trials, dig soil profiles and write papers.
-    people:
-      - name: Biplov Oli
-        title: Assistant Professor of Soil Science, Agriculture and Forestry University, Nepal · PhD student, Florida International University
-        tag: BSc advisor
-        text: Soil science. Co-author on GIS soil-fertility mapping in Nepal and the 2026 phosphorus stewardship review.
-        url: https://doi.org/10.3390/agronomy16181858
-        link: Our 2026 paper
-      - name: Koshraj Upadhyay
-        title: Assistant Professor of Plant Breeding, Tribhuvan University, Nepal
-        tag: BSc advisor
-        text: Plant breeding. Co-author on our review of nanotechnology in agriculture and our wheat heat-tolerance study.
-        url: https://doi.org/10.5455/faa.127296
-        link: Our review
-      - name: Nirmal Adhikari
-        title: Assistant Professor of Plant Pathology, Purbanchal University (GPCAR), Nepal
-        tag: BSc advisor
-        text: Plant pathology. Co-author on trials of fungicides and insecticides in rice and radish.
-        url: https://doi.org/10.1080/23311932.2023.2218254
-        link: Our rice paper
-
   - place: University of Maine
     short: UMaine
     years: "2025 – now"
@@ -85,6 +58,33 @@ chapters:
         text: Leads the Zhang Lab, where I am listed as a Research Fellow.
         url: https://sites.google.com/view/the-zhang-lab/zhang-lab/lab-members
         link: Zhang Lab
+
+  - place: Purbanchal University
+    short: GPCAR
+    years: "2017 – 2022"
+    unit: Gothgaun, Morang, Nepal
+    lab: G.P. Koirala College of Agriculture and Research Centre
+    role: BSc in Agriculture (Hons.)
+    text: Where I learned to run field trials, dig soil profiles and write papers.
+    people:
+      - name: Biplov Oli
+        title: Assistant Professor of Soil Science, Agriculture and Forestry University, Nepal · PhD candidate, Florida International University
+        tag: BSc advisor
+        text: Soil science. Co-author on GIS soil-fertility mapping in Nepal and the 2026 phosphorus stewardship review.
+        url: https://doi.org/10.3390/agronomy16181858
+        link: Our 2026 paper
+      - name: Koshraj Upadhyay
+        title: Former Assistant Professor of Plant Breeding, Tribhuvan University, Nepal
+        tag: BSc advisor
+        text: Plant breeding. Co-author on our review of nanotechnology in agriculture and our wheat heat-tolerance study.
+        url: https://doi.org/10.5455/faa.127296
+        link: Our review
+      - name: Nirmal Adhikari
+        title: Assistant Professor of Plant Pathology, Purbanchal University (GPCAR), Nepal
+        tag: BSc advisor
+        text: Plant pathology. Co-author on trials of fungicides and insecticides in rice and radish.
+        url: https://doi.org/10.1080/23311932.2023.2218254
+        link: Our rice paper
 
 collaborators:
   - name: Jianheng Zhao
