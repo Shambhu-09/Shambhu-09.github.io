@@ -200,11 +200,11 @@ collaborators:
     text: Co-author on our review of climate-smart agriculture.
     url: https://doi.org/10.24925/turjaf.v10i8.1558-1564.5162
     link: Our review
-  - name: Abichal Poudel
-    title: "FFAR Fellow, University of Illinois Urbana-Champaign, United States"
-    text: Co-author on our review of climate-smart agriculture.
-    url: https://doi.org/10.24925/turjaf.v10i8.1558-1564.5162
-    link: Our review
+  - name: Baibhav Sharma Lamshal
+    title: "Nepal Polytechnic Institute, Bharatpur, Nepal"
+    text: Co-author on strawberry growth regulators, yellow stem borer in rice and soil fertility in Rupani, Saptari.
+    url: https://doi.org/10.1016/j.heliyon.2022.e11959
+    link: Our strawberry paper
   - name: Monika Parajuli
     title: "Graduate Research Assistant, Montana State University, United States"
     text: Co-author on our review of cereal biofortification.
@@ -235,11 +235,6 @@ collaborators:
     text: Co-author on strawberry nitrogen, medicinal plants and desert locust papers.
     url: https://doi.org/10.1016/j.heliyon.2023.e16334
     link: Our strawberry paper
-  - name: Karuna Kafle
-    title: "Entomology researcher, United States"
-    text: Lead author of our GIS soil-fertility map of Dhanushadham, Nepal.
-    url: https://doi.org/10.5455/faa.93545
-    link: Our GIS paper
   - name: Mukesh Chaudhary
     title: "Soil health researcher, United States"
     text: Lead author of our review of cereal biofortification.
@@ -300,3 +295,6 @@ collaborators:
     text: Co-author on our review of the invasive plant Banmara.
     url: https://doi.org/10.1016/j.jafr.2024.101031
     link: Our review
+  - name: Christian West-McCauley
+    title: "Student in geography and data science, Bucknell University, United States"
+    text: Helped with data collection for my research.
