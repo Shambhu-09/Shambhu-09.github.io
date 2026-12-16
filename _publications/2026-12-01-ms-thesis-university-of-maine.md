@@ -20,11 +20,3 @@ My Master of Science thesis in Forest Resources at the University of Maine, advi
 ## The problem
 
 Airborne laser scanning (ALS) measures forest height and structure everywhere it flies, but turning those point clouds into aboveground biomass usually needs field plots measured at exactly the same location as the scan. Public forest inventory plots, such as the USDA Forest Service Forest Inventory and Analysis (FIA) program, cover the whole country, yet their coordinates are deliberately blurred to protect landowners, so they cannot be matched to a scan directly.
-
-## Chapter 1: biomass models without coregistered plots
-
-Random Forest models that link FIA tree records to forest vertical structure from ALS, trained across nine northeastern US states and stratified by ecoregion, forest type and stand age, then tested against field plots at Howland Research Forest and Dwight B. Demeritt Forest in Maine.
-
-## Chapter 2: monitoring biomass change
-
-The models applied to repeated ALS acquisitions of Howland Research Forest between 2012 and 2026, flown with different sensors, pulse densities and leaf conditions, to estimate biomass change and to test how small a change the predict-then-difference approach can reliably detect.
