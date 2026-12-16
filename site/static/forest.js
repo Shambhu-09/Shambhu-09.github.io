@@ -2,7 +2,7 @@
 // It follows the real season in Maine (set in <html data-season>): falling leaves in autumn,
 // snow in winter, blossoms in spring, full green in summer.
 // The scene is made from real photographs, cut out and combined: Mount Everest and Pashupatinath
-// (Nepal), moose and spruce trees (Maine). Who took them is listed in the footer (base.html).
+// (Nepal), moose and spruce trees (Maine), Old Main and a magnolia (Mississippi State). Who took them is listed in the footer (base.html).
 // Planted trees last until the page is reloaded (they are not saved), and "Clear" removes them.
 (() => {
   const grove = document.getElementById("grove");
@@ -32,7 +32,7 @@
 
   // ---- the photographs ----
   const winter = season === "winter";
-  const NAMES = { everest: "everest", gold: "everest-gold", temple: "pashupatinath", bull: "moose-bull", cow: "moose-cow", calf: "moose-calf" };
+  const NAMES = { everest: "everest", gold: "everest-gold", temple: "pashupatinath", bull: "moose-bull", cow: "moose-cow", calf: "moose-calf", msu: "msu-old-main", magnolia: "magnolia" };
   const TREES = winter ? ["spruce-snow-1", "spruce-snow-2", "spruce-snow-3"] : ["fir-1", "fir-2", "fir-1"];
   const pics = {};
   const load = (n) => new Promise((ok) => { const i = new Image(); i.onload = () => { pics[n] = i; ok(); redraw(); }; i.onerror = ok; i.src = (window.SITE_BASE || "") + "/images/scene/" + n + ".webp"; });
@@ -41,7 +41,7 @@
   const loadAll = () => Promise.all([...new Set([...Object.values(NAMES), ...TREES])].map(load));
   const isDark = () => document.documentElement.dataset.theme === "dark";
   const random = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  let scene = null, peak = null, golden = null, summit = null, muzzles = [], dawn = 0;
+  let scene = null, peak = null, golden = null, summit = null, muzzles = [], dawn = 0, south = null;
 
   // stands a photo on the ground: x is its middle, h its height; returns its width
   function stand(c, name, x, ground, h, flip) {
@@ -54,13 +54,13 @@
   const layer = () => { const c = document.createElement("canvas"); c.width = canvas.width; c.height = canvas.height; const x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.imageSmoothingQuality = "high"; return [c, x]; };
   function shadow(c, x, y, w) { const g = c.createRadialGradient(0, 0, 0, 0, 0, w / 2); g.addColorStop(0, "rgba(16,30,56,.5)"); g.addColorStop(1, "rgba(16,30,56,0)"); c.save(); c.translate(x, y); c.scale(1, 0.09); c.fillStyle = g; c.beginPath(); c.arc(0, 0, w / 2, 0, 7); c.fill(); c.restore(); }
 
-  function ground(c) {                               // snow in winter; grass or fallen leaves otherwise
+  function ground(c, kind = season) {                               // snow in winter; grass or fallen leaves otherwise
     const y = (x) => H - GROUND + Math.sin(x / 130) * 2.4 + Math.sin(x / 47 + 2) * 1.1, R = random(5);
-    const tone = { winter: ["#f4f8fd", "#b4c9e4"], autumn: ["#a8823f", "#5d4522"], spring: ["#7fae5c", "#3f6a37"], summer: ["#547f42", "#274a27"] }[season];
+    const tone = { winter: ["#f4f8fd", "#b4c9e4"], autumn: ["#a8823f", "#5d4522"], spring: ["#7fae5c", "#3f6a37"], summer: ["#547f42", "#274a27"] }[kind], snowy = kind === "winter";
     const g = c.createLinearGradient(0, H - GROUND - 4, 0, H); g.addColorStop(0, tone[0]); g.addColorStop(1, tone[1]);
-    if (!winter) { c.lineWidth = 1; for (let i = 0; i < W * 2.2; i++) { const x = R() * W, h = 2 + R() * R() * 11 * (0.5 + 0.5 * Math.abs(Math.sin(x / 61))); c.strokeStyle = R() < 0.5 ? tone[0] : tone[1]; c.beginPath(); c.moveTo(x, y(x) + 2); c.lineTo(x + (R() - 0.5) * 5, y(x) - h); c.stroke(); } }
+    if (!snowy) { c.lineWidth = 1; for (let i = 0; i < W * 2.2; i++) { const x = R() * W, h = 2 + R() * R() * 11 * (0.5 + 0.5 * Math.abs(Math.sin(x / 61))); c.strokeStyle = R() < 0.5 ? tone[0] : tone[1]; c.beginPath(); c.moveTo(x, y(x) + 2); c.lineTo(x + (R() - 0.5) * 5, y(x) - h); c.stroke(); } }
     c.fillStyle = g; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W + 8; x += 8) c.lineTo(x, y(x)); c.lineTo(W + 8, H); c.fill();
-    if (winter) for (let i = 0; i < W / 5; i++) { const x = R() * W; c.fillStyle = R() < 0.5 ? "rgba(255,255,255,.9)" : "rgba(140,170,210,.35)"; c.fillRect(x, y(x) + 2 + R() * (GROUND - 4), 1 + R() * 9, 0.8); }
+    if (snowy) for (let i = 0; i < W / 5; i++) { const x = R() * W; c.fillStyle = R() < 0.5 ? "rgba(255,255,255,.9)" : "rgba(140,170,210,.35)"; c.fillRect(x, y(x) + 2 + R() * (GROUND - 4), 1 + R() * 9, 0.8); }
   }
   function label(c, text, sub, x, y, align) {
     c.save(); c.textAlign = align; c.fillStyle = "#eef5ff"; c.shadowColor = "rgba(4,18,40,.85)"; c.shadowBlur = 6;
@@ -70,43 +70,52 @@
   }
   function makeScene() {
     let c, e; [scene, c] = layer(); [peak, e] = layer(); golden = null; muzzles = []; summit = null;
-    const small = W < 700, base = H - GROUND + 3, R = random(21);
+    const small = W < 700, mid = !small && W < 1000, base = H - GROUND + 3, R = random(21);
     // Mount Everest, with a piece of its own sky
-    const eh = small ? H * 0.7 : H * 0.98, ex = W * (small ? 0.5 : 0.4), ew = stand(e, NAMES.everest, ex, base + 8, eh);
+    const eh = small ? H * 0.7 : H * 0.98, ex = W * (small ? 0.43 : 0.33), ew = stand(e, NAMES.everest, ex, base + 8, eh);
     if (ew && pics[NAMES.gold]) { let g; [golden, g] = layer(); stand(g, NAMES.gold, ex, base + 8, eh); }
     summit = ew && { top: base + 8 - eh * 0.82, foot: base + 8, sun: ex + ew * (small ? 0.36 : 0.375), x: ex - ew / 2 + ew * 0.485, y: base + 8 - eh + eh * 0.2, w: ew };
     // the woods behind, fading into cold air: rows of the same trees, nearest last
-    const from = small ? 0.62 : 0.575;
+    const from = small ? 0.5 : 0.5, to = small ? 0.8 : 0.845;
     [[0.3, 0.74, 20], [0.42, 0.5, 34], [0.56, 0.24, 58]].forEach(([size, haze, gap], row) => {
       const [pic, l] = layer();
-      for (let x = W * from + row * 22; x < W + 40; x += gap * (0.6 + R() * 0.8) * (small ? 0.6 : 1)) {
-        const edge = Math.min(1, (x - W * from) / (W * 0.12));
+      for (let x = W * from + row * 22; x < W * to; x += gap * (0.6 + R() * 0.8) * (small ? 0.6 : 1)) {
+        const edge = Math.min(1, (x - W * from) / (W * 0.12), (W * (to + 0.04) - x) / (W * 0.1));
         tree(l, x, base + 2, H * size * (0.75 + R() * 0.45) * (0.4 + 0.6 * edge) * (small ? 0.8 : 1), Math.floor(R() * 2), R() < 0.5);
       }
-      if (!small) for (let x = -10 + row * 14; x < W * 0.12; x += gap) tree(l, x, base + 2, H * size * (0.8 + R() * 0.4), Math.floor(R() * 2), R() < 0.5);
+      if (!small) for (let x = -10 + row * 14; x < W * 0.07; x += gap) tree(l, x, base + 2, H * size * (0.8 + R() * 0.4), Math.floor(R() * 2), R() < 0.5);
       l.globalCompositeOperation = "source-atop"; l.fillStyle = `rgba(112,150,190,${haze})`; l.fillRect(0, 0, W, H);
       c.drawImage(pic, 0, 0, W, H);
     });
     const mist = c.createLinearGradient(0, H * 0.55, 0, base); mist.addColorStop(0, "rgba(190,212,236,0)"); mist.addColorStop(1, "rgba(206,222,241,.5)"); c.fillStyle = mist; c.fillRect(0, H * 0.55, W, base - H * 0.55);
     const put = (x, h, v, flip) => tree(c, W * x, base + 4, H * h, v, flip);
-    const th = small ? H * 0.44 : H * 0.63, tx = W * (small ? 0.21 : 0.185);
-    if (!small) { put(0.03, 0.8, 1); put(0.075, 0.62, 0, true); }
+    // left to right it is a journey: Kathmandu, Everest, the Maine woods, Mississippi State
+    const th = H * (small ? 0.36 : 0.63), tx = W * (small ? 0.175 : 0.135);
+    if (!small) { put(0.012, 0.8, 1); put(0.048, 0.6, 0, true); }
     shadow(c, tx, base, th * 1.2); stand(c, NAMES.temple, tx, base + 5, th);
-    if (small) put(0.99, 0.72, 0);
-    else { put(0.9, 0.6, 1, true); put(0.985, 0.92, 2); put(0.935, 0.74, 0); if (W > 1250) put(0.275, 0.4, 0, true); }
+    if (!small) { put(0.222, 0.4, 0, true); put(0.8, 0.66, 0); if (W > 1250) put(0.765, 0.5, 1, true); }
+    const mh = H * (small ? 0.235 : mid ? 0.33 : 0.43), mw = mh * 2.05, msx = W - mw * (small ? 0.46 : 0.5);
+    shadow(c, msx, base + 2, mw * 1.1); stand(c, NAMES.msu, msx, base + 5, mh);
+    if (!small) stand(c, NAMES.magnolia, W - mh * 0.1, base + 6, mh * 0.86);
     ground(c);
-    const big = small ? H * 0.3 : H * 0.42, mx = W * (small ? 0.72 : 0.655), foot = H - GROUND * 0.45;
+    if (winter) {                                    // the snow gives way to green on the way south
+      const [pic, l] = layer(); ground(l, "summer"); const a = W - mw * 1.12, b = W - mw * 0.72;
+      const k = l.createLinearGradient(a, 0, b, 0); k.addColorStop(0, "rgba(0,0,0,0)"); k.addColorStop(1, "rgba(0,0,0,1)");
+      l.globalCompositeOperation = "destination-in"; l.fillStyle = k; l.fillRect(0, 0, W, H); c.drawImage(pic, 0, 0, W, H);
+      south = [a, b];
+    }
+    const big = H * (small ? 0.25 : mid ? 0.36 : 0.42), mx = W * (small ? 0.565 : mid ? 0.6 : 0.585), foot = H - GROUND * 0.45;
     const animal = (n, x, h, f) => { shadow(c, x, f - 1, h * 1.25); const w = stand(c, n, x, f, h); return w; };
     const bw = animal(NAMES.bull, mx, big, foot);
     if (bw && winter) muzzles.push({ x: mx - bw / 2 + bw * 0.045, y: foot - big + big * 0.4, dir: -1, s: big / 178 });
-    if (!small) {
-      animal(NAMES.cow, mx + big * 1.5, big * 0.84, foot - 3); animal(NAMES.calf, mx + big * 2.12, big * 0.47, foot);
-    }
+    if (W >= 1300) { animal(NAMES.cow, mx + big * 1.36, big * 0.84, foot - 3); animal(NAMES.calf, mx + big * 1.93, big * 0.47, foot); }
+    else if (W >= 1000) animal(NAMES.calf, mx + big * 0.98, big * 0.47, foot);
     if (isDark()) for (const k of [c, e]) { k.globalCompositeOperation = "source-atop"; k.fillStyle = "rgba(6,16,38,.26)"; k.fillRect(0, 0, W, H); k.globalCompositeOperation = "source-over"; }
     if (W >= 1000) {
       if (summit) label(c, "Mount Everest, Nepal", "8,849 m", summit.x + summit.w * 0.12, summit.y + 4, "left");
       label(c, "Pashupatinath Temple, Kathmandu", "", tx + th * 0.16, base - th - 8, "center");
       label(c, "Moose, Maine", "", mx + big * 0.42, foot - big - 6, "center");
+      label(c, "Mississippi State University", "Old Main Academic Center", W - 22, base - mh - 24, "right");
     }
   }
   // Sunrise on Everest: the sun comes up beside the mountain, the summit turns gold first,
@@ -176,7 +185,9 @@
   function drawFlakes(t) {
     for (const f of flakes) {
       const x = f.x + Math.sin(t / 1000 + f.sway) * 12;
-      ctx.save(); ctx.translate(x, f.y);
+      const south0 = south ? south[0] - 30 : 0, air = south && season === "winter" ? Math.max(0, Math.min(1, 1 - (x - south0) / 130)) : 1;
+      if (air <= 0) continue;
+      ctx.save(); ctx.globalAlpha = air; ctx.translate(x, f.y);
       if (season === "winter") {
         ctx.fillStyle = "rgba(255,255,255,0.95)"; ctx.strokeStyle = "rgba(120,150,170,0.35)"; ctx.lineWidth = 0.6;
         ctx.beginPath(); ctx.arc(0, 0, f.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
