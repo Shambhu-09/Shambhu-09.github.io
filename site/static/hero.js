@@ -104,7 +104,7 @@
     if (top > 6) {
       hit(gy - top + rand() * 5);                                        // first return: the top of the canopy
       hit(gy - top * (1 - 0.55 * rand()));                               // branches inside the crowns
-      if (rand() < 0.6) hit(gy - top * rand());
+      if (rand() < 0.3) hit(gy - top * rand());
       if (rand() < 0.22) out.push({ x: gx, y: gy + (rand() - 0.5) * 4, h: 0, l: 170 });   // last return: the ground, through a gap
       if (top / mPx > tallest) tallest = top / mPx;
     }
@@ -123,7 +123,7 @@
   function addReturns(r, now) {
     for (const p of r.out) {
       total++;
-      if (rand() > clear(p.x)) continue;                                 // fewer points behind the words
+      if (rand() > clear(p.x) * 0.62) continue;                                 // fewer points behind the words
       const c = colorFor(p.h), k = 0.5 + p.l / 255 * 0.8;                // bright needles give bright points, so the trees keep their shape
       cc.fillStyle = `rgb(${Math.min(255, c[0] * k) | 0},${Math.min(255, c[1] * k) | 0},${Math.min(255, c[2] * k) | 0})`;
       cc.fillRect(p.x - 0.85, p.y - 0.85, 1.7, 1.7);
@@ -176,7 +176,7 @@
       if (r) { addReturns(r, now); if (i % 3 === 0) fan.push(r); }
     }
     while (fresh.length && now - fresh[0].born > 420) fresh.shift();
-    if (cc && now - faded > 300) { faded = now; cc.globalCompositeOperation = "destination-out"; cc.fillStyle = "rgba(0,0,0,.012)"; cc.fillRect(0, 0, W, H); cc.globalCompositeOperation = "source-over"; }
+    if (cc && now - faded > 500) { faded = now; cc.globalCompositeOperation = "destination-out"; cc.fillStyle = "rgba(0,0,0,.06)"; cc.fillRect(0, 0, W, H); cc.globalCompositeOperation = "source-over"; }
     draw(now, fan);
     if (ptsEl) ptsEl.textContent = total.toLocaleString();
     if (tallEl) tallEl.textContent = tallest.toFixed(1);
@@ -186,7 +186,7 @@
   function draw(now, fan) {
     ctx.clearRect(0, 0, W, H);
     if (woods) ctx.drawImage(woods, 0, 0, W, H);
-    if (cloud) { ctx.globalAlpha = 0.95; ctx.drawImage(cloud, 0, 0, W, H); ctx.globalAlpha = 1; }
+    if (cloud) { ctx.globalAlpha = 0.92; ctx.drawImage(cloud, 0, 0, W, H); ctx.globalAlpha = 1; }
     drawBeam(now);
     // laser beams for this frame
     ctx.lineWidth = 1;
