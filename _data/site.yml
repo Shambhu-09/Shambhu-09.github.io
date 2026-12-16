@@ -88,13 +88,51 @@ themes:
     papers: [wheat genotypes, cereal, finger millet, mushroom, apiculture, strawberry, salicornia, climate smart, kiwifruit, nanotechnology, medicinal, maize seed]
 
 # Journey shown on the home page (oldest first). "photo" is optional.
+# "The road so far" on the home page: years, and what happened in each. kind is one word shown as a small label.
 journey:
-  - {year: "2017", place: "Gothgaun, Morang, Nepal", text: "Started a BSc in Agriculture (Hons.) at G.P. Koirala College of Agriculture and Research Centre, Purbanchal University."}
-  - {year: "2021", place: "Soil surveyor", text: "Dug soil profiles and sampled fields across Nepal's hills for land resource maps. First peer-reviewed papers.", photo: /images/soil-survey/soil-survey-04.jpg}
-  - {year: "2022", place: "BSc thesis", text: "Tested insecticides against yellow stem borer in spring rice, and finished the degree.", photo: /images/rice/rice-04.jpg}
-  - {year: "2023", place: "Kamana Agriculture Solution", text: "Managing Director, running composting and waste-management training. Won seed funding from the International Republican Institute."}
-  - {year: "2025", place: "University of Maine", text: "Moved to Maine for an MS in Forest Resources, taught biology labs and began measuring forest plots.", photo: /images/fieldwork/fieldwork-06.jpg, photo_position: "50% 96%"}
-  - {year: "2026", place: "Orono, Maine", text: "Passed my MS thesis defense on November 13, on biomass models from airborne laser scanning.", photo: /images/defense/defense-03.jpg, photo_position: "50% 70%"}
+  - year: "2017"
+    items:
+      - {kind: Study, title: "BSc in Agriculture (Hons.)", where: "G.P. Koirala College of Agriculture and Research Centre, Purbanchal University", when: "2017 to 2022", text: "Started my degree in Gothgaun, Morang, Nepal."}
+  - year: "2019"
+    items:
+      - {kind: Leadership, title: "President, Youth Red Cross Circle", where: "GPCAR, Morang", when: "February 2019 to February 2021", text: "Led the college Red Cross circle for two years."}
+  - year: "2020"
+    items:
+      - {kind: Leadership, title: "Campus Director, Hult Prize", where: "GPCAR, Purbanchal University", when: "August 2020 to April 2021", text: "Ran the campus program of the global student start-up competition."}
+  - year: "2021"
+    items:
+      - {kind: Work, title: "Soil Surveyor", where: "Cube Info Company, Rasuwa and Sindhupalchok", when: "January to August 2021", text: "Sampled soil and described profiles for municipal land resource maps.", photo: /images/soil-survey/soil-survey-04.jpg, photo_position: "70% 40%"}
+      - {kind: Leadership, title: "Outreach Manager", where: "Scholastic Foundation Nepal", when: "2021 to 2023", text: "Volunteer outreach for the foundation."}
+      - {kind: Leadership, title: "Ambassador and Country Director", where: "Global Youth Assembly, Student Affairs", when: "April 2021 to May 2022", text: "Volunteer role with the youth network."}
+      - {kind: Research, title: "First published reviews", where: "Desert locust, plant-parasitic nematodes and nanotechnology in agriculture", when: "2021", text: "My first peer-reviewed papers."}
+  - year: "2022"
+    items:
+      - {kind: Work, title: "Research Intern", where: "Prime Minister Agriculture Modernization Project, Siraha", when: "January to July 2022", text: "Worked with growers on insect pests in their fields."}
+      - {kind: Study, title: "BSc thesis and degree", where: "Purbanchal University", when: "2022", text: "Tested insecticides against yellow stem borer in spring rice.", photo: /images/rice/rice-04.jpg, photo_position: "50% 45%"}
+      - {kind: Leadership, title: "Nepal Leadership Academy", where: "Chitwan, Nepal", when: "December 2022 to January 2023", text: "Training for emerging young leaders."}
+  - year: "2023"
+    items:
+      - {kind: Award, title: "Seed Fund, USD 2,000", where: "International Republican Institute", when: "February 2023", text: "One of the top five projects selected."}
+      - {kind: Conference, title: "HPAIR Harvard Conference", where: "New York, virtual", when: "February 17 to 19, 2023", text: "Attended online."}
+      - {kind: Work, title: "Managing Director", where: "Kamana Agriculture Solution and Research Center, Biratnagar", when: "April 2023 to February 2024", text: "Ran composting and waste-management training."}
+  - year: "2024"
+    items:
+      - {kind: Work, title: "Agriculture Consultant, agrivoltaics", where: "G.I. Solar Limited, Nepal", when: "April to December 2024", text: "Planned and ran projects growing fruits, vegetables and herbs alongside solar panels."}
+      - {kind: Conference, title: "HPAIR Conference", where: "Thailand, virtual", when: "August 21 to 25, 2024", text: "Harvard College Project for Asian and International Relations."}
+      - {kind: Conference, title: "7th International Anatolian Congress", where: "Kastamonu, Türkiye, virtual", when: "September 26 to 29, 2024", text: "Agriculture, food, environment and biology."}
+  - year: "2025"
+    items:
+      - {kind: Study, title: "MS in Forest Resources", where: "University of Maine, Orono", when: "2025 to 2026", text: "Moved to Maine to work on forest biomass and LiDAR, and began measuring forest plots.", photo: /images/fieldwork/fieldwork-02.jpg, photo_position: "60% 40%"}
+      - {kind: Work, title: "Teaching Assistant", where: "University of Maine", when: "January to December 2025", text: "Taught biology labs, BIO 100 and BIO 200."}
+      - {kind: Conference, title: "HPAIR Harvard Conference", where: "Massachusetts", when: "February 7 to 9, 2025", text: "Accepted to the conference."}
+  - year: "2026"
+    items:
+      - {kind: Work, title: "Research Assistant", where: "University of Maine", when: "Since January 2026", text: "Forest inventory, and monitoring biomass change across forest types."}
+      - {kind: Conference, title: "NESAF annual meeting", where: "Portland, Maine", when: "March 18 to 20, 2026", text: "Gave a flash talk to New England foresters.", photo: /images/nesaf/nesaf-01.jpg, photo_position: "50% 35%"}
+      - {kind: Conference, title: "Maine Forest Carbon Workshop", where: "Orono, Maine", when: "May 18 to 19, 2026", text: "Forest carbon research and practice."}
+      - {kind: Conference, title: "Wheatland UAS workshop", where: "Orono, Maine", when: "June 30 to July 1, 2026", text: "Unoccupied aircraft systems in the forest environment."}
+      - {kind: Conference, title: "NEMO and SOMENS joint meeting", where: "Portland, Maine", when: "November 2026", text: "Talk on monitoring biomass change with repeat laser scans.", photo: /images/nemo-somens/nemo-somens-08.jpg, photo_position: "50% 35%"}
+      - {kind: Study, title: "Passed my MS thesis defense", where: "University of Maine", when: "November 13, 2026", text: "Biomass models from airborne laser scanning.", photo: /images/defense/defense-03.jpg, photo_position: "85% 75%"}
 
 # Photos in the moving strip on the home page (any photo from images/).
 strip:

@@ -34,7 +34,7 @@
   const motionOK = !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window;
   if (motionOK) {
     const SELECT = [".intro .portrait", ".intro-text", ".section-head", ".outlets li", ".game-side", ".board", ".themes-side", ".theme",
-      ".atlas-wrap", ".journey li", ".pstrip", ".strip-track", ".numbers li", ".contact .wrap > *", ".r-card", ".entries > li",
+      ".atlas-wrap", ".road-year", ".pstrip", ".strip-track", ".numbers li", ".contact .wrap > *", ".r-card", ".entries > li",
       ".pchapter .prail", ".pcard", ".aw-year", ".vcards li", ".vtable", ".bsky-profile", ".album", ".cv-section", ".year-block",
       ".latest-list li", ".vhome-text", ".vglobe-box"].join(",");
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {

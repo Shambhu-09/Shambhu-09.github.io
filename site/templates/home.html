@@ -190,16 +190,27 @@
   </div>
 </section>
 
-<section class="band tint journey" aria-labelledby="journey-h" data-backdrop="everest">
+<section class="band tint road" aria-labelledby="journey-h" data-backdrop="everest">
   <div class="wrap">
     <h2 id="journey-h" class="big-h">The road so far</h2>
-    <ol style="--n: {{ site.journey|length }}">
-      {% for j in site.journey %}
-      <li{% if loop.last %} class="is-now"{% endif %}>
-        <span class="j-year">{{ j.year }}{% if loop.last %} <em class="j-now">now</em>{% endif %}</span>
-        <span class="j-place">{{ j.place }}</span>
-        <p>{{ j.text }}</p>
-        {% if j.photo %}<img class="j-photo" src="{{ (thumbs.get(j.photo) or j.photo)|enc }}" alt="" loading="lazy"{% if j.photo_position %} style="object-position: {{ j.photo_position }}"{% endif %}>{% endif %}
+    <ol class="road-list">
+      {% for y in site.journey %}
+      <li class="road-year{% if loop.last %} is-now{% endif %}">
+        <span class="road-y">{{ y.year }}{% if loop.last %}<em class="j-now">now</em>{% endif %}</span>
+        <div class="road-items">
+          {% for j in y["items"] %}
+          <article class="road-card{% if j.photo %} has-photo{% endif %}" data-kind="{{ j.kind }}">
+            <div>
+              <p class="road-kind">{{ j.kind }}<span>{{ j.when }}</span></p>
+              <h3>{{ j.title }}</h3>
+              <p class="road-where">{{ j.where }}</p>
+              {% if j.text %}<p class="road-text">{{ j.text }}</p>{% endif %}
+            </div>
+            {% if j.photo %}<img src="{{ (thumbs.get(j.photo) or j.photo)|enc }}" alt="" loading="lazy"{% if j.photo_position %} style="object-position: {{ j.photo_position }}"{% endif %}>{% endif %}
+
+          </article>
+          {% endfor %}
+        </div>
       </li>
       {% endfor %}
     </ol>
