@@ -135,7 +135,7 @@
   function hcolor(h) {
     if (h < 0.5) return "rgba(150,128,92,0.9)";
     const s = Math.min(1, h / 28);
-    const a = [47, 125, 91], m = [95, 168, 200], z = [233, 169, 44];
+    const a = [28, 95, 184], m = [95, 168, 200], z = [233, 169, 44];
     const lerp = (p, q, k) => p.map((v, i) => Math.round(v + (q[i] - v) * k));
     const c = s < 0.5 ? lerp(a, m, s / 0.5) : lerp(m, z, (s - 0.5) / 0.5);
     return `rgb(${c.join(",")})`;

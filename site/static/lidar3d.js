@@ -73,7 +73,7 @@
       var l = gl.getAttribLocation(prog, b[0]); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, b[2], b[3], b[4], 0, 0);
     });
     ["m", "w", "ps", "sw", "sl", "pick"].forEach(function (u) { loc[u] = gl.getUniformLocation(prog, u); });
-    gl.enable(gl.DEPTH_TEST); gl.clearColor(.035, .075, .066, 1); P = T = N = null;
+    gl.enable(gl.DEPTH_TEST); gl.clearColor(.035, .062, .105, 1); P = T = N = null;
     document.getElementById("cloud-count").textContent = (Math.round(count / 1000) * 1000).toLocaleString("en-US") + " points, " + trees.length + " trees";
     return true;
   }
@@ -106,12 +106,12 @@
     }
     if (w[1] > .55 && !scanning) {
       ctx.font = "700 " + (small ? 10 : 12.5) + 'px "Bricolage Grotesque",sans-serif'; ctx.textAlign = "center"; ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.globalAlpha = (w[1] - .55) / .45;
-      var put2 = []; trees.map(function (t) { return [t, proj(t.x, t.y, t.g + t.h + .7)]; }).sort(function (a, b) { return a[1][2] - b[1][2]; }).forEach(function (o) { var t = o[0], q = o[1]; if (Math.abs(t.y) > sl || (pick && pick !== t.id) || put2.some(function (u) { return Math.abs(u[0] - q[0]) < (small ? 17 : 22) && Math.abs(u[1] - q[1]) < (small ? 13 : 16); })) return; put2.push(q); ctx.strokeStyle = "rgba(6,16,14,.85)"; ctx.strokeText(t.id, q[0], q[1]); ctx.fillStyle = "#fff"; ctx.fillText(t.id, q[0], q[1]); });
+      var put2 = []; trees.map(function (t) { return [t, proj(t.x, t.y, t.g + t.h + .7)]; }).sort(function (a, b) { return a[1][2] - b[1][2]; }).forEach(function (o) { var t = o[0], q = o[1]; if (Math.abs(t.y) > sl || (pick && pick !== t.id) || put2.some(function (u) { return Math.abs(u[0] - q[0]) < (small ? 17 : 22) && Math.abs(u[1] - q[1]) < (small ? 13 : 16); })) return; put2.push(q); ctx.strokeStyle = "rgba(6,12,24,.85)"; ctx.strokeText(t.id, q[0], q[1]); ctx.fillStyle = "#fff"; ctx.fillText(t.id, q[0], q[1]); });
       ctx.globalAlpha = 1;
     }
     if (pick) {
       var t = trees[pick - 1], q = proj(t.x, t.y, t.g + t.h + 1.6), s = "Tree " + t.id + "  ·  " + t.h.toFixed(1) + " m tall"; ctx.font = '600 14px "Bricolage Grotesque",sans-serif'; ctx.textAlign = "center";
-      var l = ctx.measureText(s).width / 2 + 12, X = Math.max(l + 6, Math.min(W - l - 6, q[0])), Y = Math.max(28, q[1] - 12); ctx.fillStyle = "#f2be55"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(X - l, Y - 19, l * 2, 27, 14); else ctx.rect(X - l, Y - 19, l * 2, 27); ctx.fill(); ctx.fillStyle = "#10261f"; ctx.fillText(s, X, Y);
+      var l = ctx.measureText(s).width / 2 + 12, X = Math.max(l + 6, Math.min(W - l - 6, q[0])), Y = Math.max(28, q[1] - 12); ctx.fillStyle = "#f2be55"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(X - l, Y - 19, l * 2, 27, 14); else ctx.rect(X - l, Y - 19, l * 2, 27); ctx.fill(); ctx.fillStyle = "#10203a"; ctx.fillText(s, X, Y);
     }
   }
   function drone(x, y, k) {

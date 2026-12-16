@@ -88,16 +88,16 @@
       ctx.clearRect(0, 0, w, h);
       // soft atmosphere
       let g = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.12);
-      g.addColorStop(0, "rgba(220,245,232,0.45)"); g.addColorStop(1, "rgba(220,245,232,0)");
+      g.addColorStop(0, "rgba(228, 239, 254,0.45)"); g.addColorStop(1, "rgba(228, 239, 254,0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.12, 0, 2 * Math.PI); ctx.fill();
       // ocean
       g = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
-      g.addColorStop(0, "#2f7f66"); g.addColorStop(1, "#164a3a");
+      g.addColorStop(0, "#436fad"); g.addColorStop(1, "#234068");
       ctx.fillStyle = g; ctx.beginPath(); this.path({ type: "Sphere" }); ctx.fill();
       ctx.strokeStyle = "rgba(255,255,255,0.06)"; ctx.lineWidth = 0.6; ctx.beginPath(); this.path(this.grat); ctx.stroke();
       if (this.land) {
-        ctx.fillStyle = "#86c4a3"; ctx.beginPath(); this.path(this.land); ctx.fill();
-        ctx.strokeStyle = "rgba(22,74,58,0.55)"; ctx.lineWidth = 0.6; ctx.beginPath(); this.path(this.borders); ctx.stroke();
+        ctx.fillStyle = "#8bb6f3"; ctx.beginPath(); this.path(this.land); ctx.fill();
+        ctx.strokeStyle = "rgba(35, 64, 104,0.55)"; ctx.lineWidth = 0.6; ctx.beginPath(); this.path(this.borders); ctx.stroke();
       }
       // visitors
       const center = [-this.rot[0], -this.rot[1]];
