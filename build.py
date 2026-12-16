@@ -561,7 +561,7 @@ def main() -> None:
     for want in (site.get("strip") or [ph for g in gallery["groups"] for a in g["albums"] for ph in a["photos"]])[:12]:
         if want in thumbs:
             strip.append({"full": encode_path(want), "thumb": encode_path(thumbs[want]), "cap": album_of.get(want, "")})
-    portrait_small = small_portrait(site.get("portrait", ""))
+    portrait_small = small_portrait(site.get("home_photo") or site.get("portrait", ""))
 
     news = build_news(pubs, posts, talks)
     awards = load_awards()

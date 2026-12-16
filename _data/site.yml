@@ -8,10 +8,12 @@ title: Shambhu Katel | Forest Remote Sensing and Biomass
 # The site's main address. Change this if you move the site to your own domain later.
 url: https://shambhu-09.github.io
 description: Forest remote sensing researcher at the University of Maine using airborne LiDAR and machine learning to estimate forest biomass and carbon, and how they change over time.
-tagline: I measure forests from the air. Airborne LiDAR and machine learning to estimate how much biomass Maine's forests hold, and how fast it changes.
+tagline: I work with LiDAR to study forest structure, aboveground biomass, and carbon. Airborne laser scanning, field measurements, and machine learning to understand how forests grow and change over time.
 footer_line: Airborne LiDAR, forest biomass and carbon, from Nepal's farms to Maine's forests.
 email: shambhu.katel@maine.edu
-portrait: /images/profile.jpg
+portrait: /images/profile.jpg        # headshot, used in link previews and for search engines
+home_photo: /images/home-photo.jpg   # the photo beside the introduction on the home page
+home_photo_alt: Shambhu Katel outside the stadium at the FIFA World Cup 2026
 cv_pdf: /files/Katel_CV.pdf
 links:
   - {label: Google Scholar, url: "https://scholar.google.com/citations?user=fa235RAAAAAJ"}
