@@ -619,7 +619,7 @@ def main() -> None:
                   awards=len(awards), citations=total_citations, journals=len(journals), coauthors=len(coauthors),
                   scholarly=len(scholarly))
     render("home.html", "/", themes=site.get("themes", []), articles=articles, journals=journals[:8],
-           map_points=json.dumps(map_points), map_route=json.dumps(route, ensure_ascii=False), strip=strip,
+           recent=[w for w in writing if w["kind"] in ("article", "chapter", "preprint", "conference")][:5], strip=strip,
            portrait_small=portrait_small, latest=news[:3], counts=counts)
     render("research.html", "/publications/", title="Research", pubs=pubs, total_citations=total_citations,
            description="Airborne LiDAR and machine learning for forest biomass and carbon in Maine, and earlier field research on crop protection, soils and horticulture in Nepal.",
@@ -647,6 +647,10 @@ def main() -> None:
     if site.get("visitors_api"):
         render("visitors.html", "/visitors/", title="Visitors around the world",
                description="Where visitors to this site come from: countries, cities and a live globe.")
+    render("journey.html", "/journey/", title="The road so far", map_points=json.dumps(map_points), map_route=json.dumps(route, ensure_ascii=False),
+           description="Study, work, service and conferences, from Nepal to Maine, year by year, with a map.")
+    render("explore.html", "/explore/", title="Explore LiDAR",
+           description="How a laser sees a forest, with pictures and a biomass guessing game.")
     render("news.html", "/news/", title="News", news=news,
            description="New papers, chapters, talks and other news, newest first.")
     if awards:
@@ -690,7 +694,7 @@ def main() -> None:
                "text": " ".join([t["title"], t["venue"]]).lower()} for t in teaching]
     index += [{"title": label, "url": url, "kind": "Page", "year": "", "text": label.lower()} for label, url in
               [("Research", "/publications/"), ("Publications", "/writing/"),
-               ("Can you beat the Random Forest? (game)", "/#biomass-game")]
+               ("Can you beat the Random Forest? (game)", "/explore/#biomass-game"), ("Explore LiDAR", "/explore/"), ("The road so far (timeline and map)", "/journey/")]
               + ([("Talks", "/talks/")] if talks else []) + ([("Teaching", "/teaching/")] if teaching else [])
               + ([("Gallery", "/photographs/")] if photo_count else [])
               + ([("Visitors around the world", "/visitors/")] if site.get("visitors_api") else [])

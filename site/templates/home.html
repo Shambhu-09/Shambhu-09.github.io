@@ -4,62 +4,65 @@
 <section class="hero" aria-label="Introduction">
   <canvas id="scan" aria-hidden="true"></canvas>
   <div class="hero-inner">
-    <p class="hello"><span class="wave" aria-hidden="true">👋</span> Hi, I'm</p>
-    <h1 class="hero-name">Shambhu<br><span class="hl">Katel.</span></h1>
-    <p class="hero-line">I <strong>work with LiDAR</strong> to study forest structure, aboveground biomass, and carbon. My research combines airborne laser scanning, field measurements, and machine learning to understand how forests grow and change over time.</p>
-    <p class="hero-actions">
-      <a class="btn" href="#lidar-3d">Explore a 3D forest scan</a>
-      <a class="btn ghost" href="/writing/">See my publications</a>
-    </p>
+    <div class="hero-text">
+      <p class="hello">Hi, I'm</p>
+      <h1 class="hero-name">Shambhu <span class="hl">Katel</span></h1>
+      <p class="hero-focus">Forest remote sensing, LiDAR and biomass</p>
+      <p class="hero-line">I work with LiDAR to study forest structure, aboveground biomass, and carbon. My research combines airborne laser scanning, field measurements, and machine learning to understand how forests grow and change over time.</p>
+      <p class="hero-actions">
+        <a class="btn" href="#research">Selected research</a>
+        <a class="btn ghost" href="/writing/">Publications</a>
+      </p>
+      <p class="hero-links">{% for l in site.links if l.label in ("Google Scholar", "ORCID", "ResearchGate", "LinkedIn") %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}</p>
+    </div>
   </div>
-  <aside class="hero-legend" aria-hidden="true">
-    <p class="readout"><strong id="pts">0</strong> laser returns</p>
-    <p class="readout"><strong id="tall">0</strong> m tallest tree</p>
-    <p class="hint">A demo scan over my photo of the spruce forest below Katahdin, Maine. Dots are colored by height; the heights are not field data. Move your pointer to steer the airplane.</p>
-  </aside>
+  <p class="hero-bar"><span>Demo laser scan over my photo of the forest below Katahdin, Maine</span><button type="button" class="motion-btn"><i aria-hidden="true"></i><span>Pause animations</span></button></p>
 </section>
 
-{% include "latest.html" %}
-
-<section class="band">
+<section class="band" aria-labelledby="about-h">
   <div class="wrap intro">
     <figure class="portrait">
-      <img src="{{ (portrait_small or site.portrait)|enc }}" alt="{{ site.home_photo_alt or site.name }}" width="520" height="650">
+      <img src="{{ (portrait_small or site.portrait)|enc }}" alt="{{ site.home_photo_alt or site.name }}" width="1100" height="1128">
+      {% if site.home_photo_caption %}<figcaption>{{ site.home_photo_caption }}</figcaption>{% endif %}
     </figure>
     <div class="intro-text">
-      <h2>Forests, measured from above.</h2>
-      <p>A laser on an airplane fires hundreds of thousands of pulses a second. Each one that bounces back from a leaf, a branch or the ground becomes a point in a 3-D cloud. My work is turning those clouds into numbers a forester can use: how much aboveground biomass and carbon a stand holds, and whether we can see it grow or fall between scans.</p>
-      <p>I'm a researcher in the Wheatland Geospatial Laboratory at the University of Maine, where I passed my MS thesis defense in November 2026. My thesis builds biomass models from public forest inventory data without needing field plots at the exact spot of the scan, and tests them on repeat scans of Howland Research Forest from 2012 to 2026. Before Maine, I trained in agriculture in Nepal and published field research on crop pests, soils and horticulture.</p>
-      <ul class="chips" aria-label="Methods I use">
-        <li>Airborne LiDAR</li><li>Point clouds</li><li>Random Forest</li><li>FIA inventory</li><li>Python</li><li>ArcGIS Pro</li><li>UAS</li><li>Field trials</li>
-      </ul>
-      <p class="intro-links"><a href="/publications/">Research</a><a href="/writing/">Publications</a><a href="/people/">People</a></p>
+      <h2 id="about-h">Forests, measured from above</h2>
+      <p>A laser on an airplane fires hundreds of thousands of pulses a second. Each one that bounces back from a leaf, a branch or the ground becomes a point in a 3-D cloud. I turn those clouds into numbers a forester can use.</p>
+      <p>I'm a researcher in the Wheatland Geospatial Laboratory at the University of Maine, where I passed my MS thesis defense in November 2026. Before Maine, I trained in agriculture in Nepal and published field research on crop pests, soils and horticulture.</p>
       {% if site.groups %}<ul class="groups" aria-label="Labs and projects">{% for g in site.groups %}<li><a href="{{ g.url }}" target="_blank" rel="noopener"><strong>{{ g.name }}</strong><span>{{ g.note }}</span></a></li>{% endfor %}</ul>{% endif %}
     </div>
   </div>
+</section>
+
+<section class="band tint" id="research" aria-labelledby="themes-h">
   <div class="wrap">
-    <ul class="numbers" aria-label="At a glance">
-      <li><strong data-count="{{ counts.scholarly }}">{{ counts.scholarly }}</strong><span>publications</span></li>
-      {% if counts.citations %}<li><strong data-count="{{ counts.citations }}">{{ counts.citations }}</strong><span>citations so far</span></li>{% endif %}
-      <li><strong data-count="{{ counts.first }}">{{ counts.first }}</strong><span>as first author</span></li>
-      <li><strong data-count="{{ counts.journals }}">{{ counts.journals }}</strong><span>journals and publishers</span></li>
-      {% if counts.talks %}<li><strong data-count="{{ counts.talks }}">{{ counts.talks }}</strong><span>talks</span></li>{% endif %}
-      <li><strong data-count="{{ counts.coauthors }}">{{ counts.coauthors }}</strong><span>co-authors</span></li>
-      {% if site.visitors_api %}<li id="num-countries" hidden><strong data-count="0">0</strong><span>countries my readers come from</span></li>{% endif %}
-    </ul>
+    <div class="section-head">
+      <h2 id="themes-h">Selected research</h2>
+      <p>{{ counts.scholarly }} publications{% if counts.citations %}, cited {{ counts.citations }} times{% endif %}, from forest LiDAR in Maine back to crop and soil research in Nepal.</p>
+    </div>
+    <div class="selected">
+      {% for t in themes[:3] %}
+      {% set n_papers = t["items"]|length %}{% set n_wip = (t.in_progress or [])|length %}
+      <a class="bento-card" href="/publications/#theme-{{ loop.index }}">
+        {% set pic = t.card_image or t.image %}{% if pic %}<span class="bento-pic"><img src="{{ (thumbs.get(pic) or pic)|enc }}" alt="{{ t.card_alt or t.image_alt or "" }}" loading="lazy"{% if t.card_position %} style="object-position: {{ t.card_position }}"{% endif %}></span>{% endif %}
+        <span class="bento-text">
+          <h3>{{ t.title }}</h3>
+          <span class="bento-p">{{ t.short }}</span>
+          <span class="theme-meta">{% if n_papers %}{{ n_papers }} {{ "output" if n_papers == 1 else "outputs" }}{% endif %}{% if n_papers and n_wip %} · {% endif %}{% if n_wip %}{{ n_wip }} in progress{% endif %}{% if not n_papers and not n_wip %}Read more{% endif %}<span aria-hidden="true"> →</span></span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="more-link"><a href="/publications/">All research themes</a></p>
   </div>
 </section>
 
-<section class="scan-pic" aria-labelledby="scan-h">
-  <img src="/images/drone-lidar-forest.jpg" srcset="{{ thumbs["/images/drone-lidar-forest.jpg"]|enc }} 720w, /images/drone-lidar-forest.jpg 2000w" sizes="100vw" alt="Illustration of a drone and an airplane scanning a forest with lasers; the scanned half appears as a coloured point cloud" loading="lazy">
-  <div class="wrap scan-text">
-    <h2 id="scan-h">One forest, two ways to fly.</h2>
-    <p>An airplane scans a whole forest in hours. A drone flies low and slow over one stand, with far more points on every tree. Both turn trees into millions of measured points.</p>
-    <p class="scan-cap">Illustration: the left side has been scanned, the right side is still waiting.</p>
-  </div>
+<figure class="photo-break"><img src="/images/scene/band-katahdin.webp" alt="Chimney Pond and the mountain walls of Katahdin, Maine, in autumn" width="2000" height="877" loading="lazy"></figure>
+
+<section class="band" aria-labelledby="demo-h">
   <div class="wrap cloud-sec" id="lidar-3d">
     <div class="cloud-head">
-      <h3>Step inside a laser scan.</h3>
+      <h2 id="demo-h">Step inside a laser scan</h2>
       <p>Drag to turn the forest. Tap a tree to measure it. Color it by height, pick out single trees, or cut a thin slice to see under the canopy.</p>
     </div>
     <div class="cloud-wrap" id="cloud-wrap">
@@ -77,73 +80,7 @@
         <button type="button" class="btn gold" id="cloud-scan">Scan it again</button>
       </div>
     </div>
-    <p class="scan-cap">A simulated forest, grown in your browser. Not field data.</p>
-  </div>
-  <div class="wrap lidar-pics">
-    <h3>From takeoff to single trees</h3>
-    <figure><a href="/images/lidar/drone-takeoff.jpg" data-zoom-group="lidar"><img src="{{ thumbs["/images/lidar/drone-takeoff.jpg"]|enc }}" alt="Illustration of a drone with a LiDAR sensor hovering over its landing pad in a forest clearing" loading="lazy"></a><figcaption>A drone with a LiDAR sensor lifts off from its pad.</figcaption></figure>
-    <figure><a href="/images/lidar/lidar-height.jpg" data-zoom-group="lidar"><img src="{{ thumbs["/images/lidar/lidar-height.jpg"]|enc }}" alt="Simulated forest point clouds coloured by height, from blue at the ground to red at the treetops" loading="lazy"></a><figcaption>Its points show height: blue near the ground, red at the top.</figcaption></figure>
-    <figure><a href="/images/lidar/lidar-plot.jpg" data-zoom-group="lidar"><img src="{{ thumbs["/images/lidar/lidar-plot.jpg"]|enc }}" alt="Simulated forest plot seen from above, each tree in its own colour with a number" loading="lazy"></a><figcaption>Then every tree gets its own color and number.</figcaption></figure>
-    <figure><a href="/images/lidar/lidar-trees.jpg" data-zoom-group="lidar"><img src="{{ thumbs["/images/lidar/lidar-trees.jpg"]|enc }}" alt="Simulated point clouds of eight trees, each in its own colour" loading="lazy"></a><figcaption>Up close, you can see trunks, branches and crowns.</figcaption></figure>
-    <p class="scan-cap">Drawn and simulated for this site, in the style of my own LiDAR work. <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7364124285025628161/" target="_blank" rel="noopener">Watch a real LiDAR drone</a> or <a href="/linkedin/">see my posts</a>.</p>
-  </div>
-</section>
-
-<section class="band tint" aria-labelledby="themes-h">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="themes-h">What I work on</h2>
-      <p>{{ counts.scholarly }} publications, from forest LiDAR in Maine back to crop-protection trials, soil maps and horticulture reviews in Nepal. <a href="/publications/">See them all</a></p>
-    </div>
-    <div class="bento">
-      {% for t in themes %}
-      {% set n_papers = t["items"]|length %}{% set n_wip = (t.in_progress or [])|length %}
-      <a class="bento-card" href="/publications/#theme-{{ loop.index }}">
-        {% set pic = t.card_image or t.image %}{% if pic %}<span class="bento-pic"><img src="{{ (thumbs.get(pic) or pic)|enc }}" alt="{{ t.card_alt or t.image_alt or "" }}" loading="lazy"{% if t.card_position %} style="object-position: {{ t.card_position }}"{% endif %}></span>{% endif %}
-        <span class="bento-text">
-          <h3>{{ t.title }}</h3>
-          <span class="bento-p">{{ t.short }}</span>
-          <span class="theme-meta">{% if n_papers %}{{ n_papers }} {{ "output" if n_papers == 1 else "outputs" }}{% endif %}{% if n_papers and n_wip %} · {% endif %}{% if n_wip %}{{ n_wip }} in progress{% endif %}{% if not n_papers and not n_wip %}Read more{% endif %}<span aria-hidden="true"> →</span></span>
-        </span>
-      </a>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="band" id="biomass-game" aria-labelledby="game-h">
-  <div class="wrap game">
-    <div class="game-side">
-      <h2 id="game-h">Can you beat the Random Forest?</h2>
-      <p>Here is a forest plot the way a laser scanner sees it: a side view of the point cloud. Guess how much aboveground biomass it holds, then see how a machine-learning model did with the same points.</p>
-      <p>Five plots a round. Lowest total error wins.</p>
-      <p class="small">A toy version of the question in my <a href="/publications/#theme-1">thesis research</a>. The trees here are simulated; real models learn from thousands of measured trees, use dozens of height and density metrics, and still make mistakes.</p>
-      <ul class="game-key">
-        <li><i style="background:#1c5fb8"></i>Low returns</li>
-        <li><i style="background:#e9a92c"></i>Canopy top</li>
-        <li><i style="background:#5fa8c8"></i>Model</li>
-      </ul>
-    </div>
-    <div class="board" id="board">
-      <canvas id="plot-canvas" aria-label="Side view of a simulated LiDAR point cloud for one forest plot" role="img"></canvas>
-      <div class="board-prompt"><span id="round-label">Plot 1 of 5: make your guess</span></div>
-      <div class="board-bar guess-bar">
-        <label class="guess">
-          <span>Your guess</span>
-          <input type="range" id="guess" min="0" max="500" step="5" value="150" aria-describedby="guess-out">
-          <output id="guess-out">150 Mg/ha</output>
-        </label>
-        <div class="board-actions">
-          <button class="btn gold" type="button" id="check">Check</button>
-          <button class="btn ghost" type="button" id="next" disabled>Next plot</button>
-        </div>
-      </div>
-      <div class="board-bar">
-        <div class="score"><span>Your total error</span><strong id="you-score">0</strong></div>
-        <div class="score best"><span>Model's total error</span><strong id="model-score">0</strong></div>
-        <p class="verdict" id="verdict" aria-live="polite">Biomass is in megagrams (tonnes) per hectare.</p>
-      </div>
-    </div>
+    <p class="scan-cap">A simulated forest, grown in your browser. Not field data. <a href="/explore/">More LiDAR pictures and the biomass game</a></p>
   </div>
 </section>
 
@@ -158,84 +95,17 @@
   </div>
 </section>
 
-<section class="band tint" aria-labelledby="print-h">
+<section class="band" aria-labelledby="pubs-h">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="print-h">Where my work appears</h2>
-      <p>Journals and publishers that have carried my papers, with the newest piece in each.</p>
-    </div>
-    <ol class="outlets">
-      {% for j in journals[:6] %}
-      <li>
-        <a href="{{ j.latest.url }}">
-          <span class="outlet">{{ j.name }}{% if j.n > 1 %} <em class="outlet-n">× {{ j.n }}</em>{% endif %}</span>
-          <span class="headline">{{ j.latest.title }}</span>
-          <span class="when">{{ j.latest.date|month }}</span>
-        </a>
-      </li>
+    <div class="section-head"><h2 id="pubs-h">Recent publications</h2><p>The newest papers and preprints. The full list has {{ counts.scholarly }}.</p></div>
+    <ol class="pubs">
+      {% for w in recent %}
+      <li><a href="{{ w.url }}"><span class="pubs-y">{{ w.date.year }}</span><span class="pubs-t">{{ w.title }}<span class="pubs-v">{{ w.venue }}</span></span><span class="pubs-k">{{ {"article": "Article", "chapter": "Book chapter", "preprint": "Preprint", "conference": "Conference paper"}.get(w.kind, "") }}</span></a></li>
       {% endfor %}
     </ol>
-    <p class="outlets-more"><a href="/publications/">All {{ counts.journals }} journals and publishers</a></p>
-    {% include "people_strip.html" %}
+    <p class="more-link"><a href="/writing/">All publications</a></p>
   </div>
 </section>
-
-<section class="band" aria-labelledby="atlas-h" data-backdrop="everest">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="atlas-h">Where the work has gone</h2>
-      <p>From field trials across Nepal's Terai and hills to laser-scanned research forests in Maine, plus a few places I have visited. Jump between regions and click a pin to see what happened there.</p>
-    </div>
-    {% include "atlas.html" %}
-  </div>
-</section>
-
-<section class="band tint road" aria-labelledby="journey-h" data-backdrop="everest">
-  <div class="wrap">
-    <h2 id="journey-h" class="big-h">The road so far</h2>
-    <ol class="road-list">
-      {% for y in site.journey %}
-      <li class="road-year{% if loop.last %} is-now{% endif %}">
-        <span class="road-y">{{ y.year }}{% if loop.last %}<em class="j-now">now</em>{% endif %}</span>
-        <div class="road-items">
-          {% for j in y["items"] %}
-          <article class="road-card{% if j.photo %} has-photo{% endif %}" data-kind="{{ j.kind }}">
-            <div>
-              <p class="road-kind">{{ j.kind }}<span>{{ j.when }}</span></p>
-              <h3>{{ j.title }}</h3>
-              <p class="road-where">{{ j.where }}</p>
-              {% if j.text %}<p class="road-text">{{ j.text }}</p>{% endif %}
-            </div>
-            {% if j.photo %}<img src="{{ (thumbs.get(j.photo) or j.photo)|enc }}" alt="" loading="lazy"{% if j.photo_position %} style="object-position: {{ j.photo_position }}"{% endif %}>{% endif %}
-
-          </article>
-          {% endfor %}
-        </div>
-      </li>
-      {% endfor %}
-    </ol>
-  </div>
-</section>
-
-{% if strip %}
-<section class="band" aria-labelledby="strip-h">
-  <div class="wrap strip-head">
-    <h2 id="strip-h">From the field</h2>
-    <div class="strip-nav">
-      <button type="button" class="strip-btn" data-strip="-1" aria-label="Previous photos"><span aria-hidden="true">←</span></button>
-      <button type="button" class="strip-btn" data-strip="1" aria-label="More photos"><span aria-hidden="true">→</span></button>
-      <a href="/photographs/">Open the gallery</a>
-    </div>
-  </div>
-  <div class="strip-track" tabindex="0" aria-label="Photos, scroll sideways">
-    {% for ph in strip %}
-    <a href="{{ ph.full }}" class="strip-item" data-zoom-group="strip"><img src="{{ ph.thumb }}" alt="{{ ph.cap }}" loading="lazy">{% if ph.cap %}<span class="strip-cap">{{ ph.cap }}</span>{% endif %}</a>
-    {% endfor %}
-  </div>
-</section>
-{% endif %}
-
-{% include "visitors_home.html" %}
 
 <section class="band tint contact" id="contact">
   <div class="wrap contact-grid">
@@ -249,14 +119,7 @@
 </section>
 {% endblock %}
 {% block scripts %}
-<script>window.MAP_POINTS = {{ map_points|safe }}; window.MAP_ROUTE = {{ map_route|safe }};</script>
-<script src="/assets/vendor/d3-array.min.js" defer></script>
-<script src="/assets/vendor/d3-geo.min.js" defer></script>
-<script src="/assets/vendor/topojson-client.min.js" defer></script>
-<script src="/assets/atlas.js?v={{ asset_version }}" defer></script>
 <script src="/assets/craft.js?v={{ asset_version }}" defer></script>
 <script src="/assets/hero.js?v={{ asset_version }}" defer></script>
 <script src="/assets/lidar3d.js?v={{ asset_version }}" defer></script>
-<script src="/assets/game.js?v={{ asset_version }}" defer></script>
-{% if site.visitors_api %}<script src="/assets/globe.js?v={{ asset_version }}" defer></script>{% endif %}
 {% endblock %}

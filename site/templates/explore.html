@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head wrap">
+  <h1>Explore LiDAR</h1>
+  <p class="lede">How a laser sees a forest, and a small game: can you guess the biomass better than a machine-learning model?</p>
+</section>
+<section class="scan-pic" aria-labelledby="scan-h">
+  <img src="/images/drone-lidar-forest.jpg" srcset="{{ thumbs["/images/drone-lidar-forest.jpg"]|enc }} 720w, /images/drone-lidar-forest.jpg 2000w" sizes="100vw" alt="Illustration of a drone and an airplane scanning a forest with lasers; the scanned half appears as a coloured point cloud" loading="lazy">
+  <div class="wrap scan-text">
+    <h2 id="scan-h">One forest, two ways to fly.</h2>
+    <p>An airplane scans a whole forest in hours. A drone flies low and slow over one stand, with far more points on every tree. Both turn trees into millions of measured points.</p>
+    <p class="scan-cap">Illustration: the left side has been scanned, the right side is still waiting.</p>
+  </div>
+  <div class="wrap lidar-pics">
+    <h3>From takeoff to single trees</h3>
+    <figure><a href="/images/lidar/drone-takeoff.jpg" data-zoom-group="lidar"><img src="{{ thumbs["/images/lidar/drone-takeoff.jpg"]|enc }}" alt="Illustration of a drone with a LiDAR sensor hovering over its landing pad in a forest clearing" loading="lazy"></a><figcaption>A drone with a LiDAR sensor lifts off from its pad.</figcaption></figure>
+    <figure><a href="/images/lidar/lidar-height.jpg" data-zoom-group="lidar"><img src="{{ thumbs["/images/lidar/lidar-height.jpg"]|enc }}" alt="Simulated forest point clouds coloured by height, from blue at the ground to red at the treetops" loading="lazy"></a><figcaption>Its points show height: blue near the ground, red at the top.</figcaption></figure>
+    <figure><a href="/images/lidar/lidar-plot.jpg" data-zoom-group="lidar"><img src="{{ thumbs["/images/lidar/lidar-plot.jpg"]|enc }}" alt="Simulated forest plot seen from above, each tree in its own colour with a number" loading="lazy"></a><figcaption>Then every tree gets its own color and number.</figcaption></figure>
+    <figure><a href="/images/lidar/lidar-trees.jpg" data-zoom-group="lidar"><img src="{{ thumbs["/images/lidar/lidar-trees.jpg"]|enc }}" alt="Simulated point clouds of eight trees, each in its own colour" loading="lazy"></a><figcaption>Up close, you can see trunks, branches and crowns.</figcaption></figure>
+    <p class="scan-cap">Drawn and simulated for this site, in the style of my own LiDAR work. <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7364124285025628161/" target="_blank" rel="noopener">Watch a real LiDAR drone</a> or <a href="/linkedin/">see my posts</a>.</p>
+  </div>
+</section>
+
+<section class="band tint" id="biomass-game" aria-labelledby="game-h">
+  <div class="wrap game">
+    <div class="game-side">
+      <h2 id="game-h">Can you beat the Random Forest?</h2>
+      <p>Here is a forest plot the way a laser scanner sees it: a side view of the point cloud. Guess how much aboveground biomass it holds, then see how a machine-learning model did with the same points.</p>
+      <p>Five plots a round. Lowest total error wins.</p>
+      <p class="small">A toy version of the question in my <a href="/publications/#theme-1">thesis research</a>. The trees here are simulated; real models learn from thousands of measured trees, use dozens of height and density metrics, and still make mistakes.</p>
+      <ul class="game-key">
+        <li><i style="background:#234734"></i>Low returns</li>
+        <li><i style="background:#b58b45"></i>Canopy top</li>
+        <li><i style="background:#7ca08a"></i>Model</li>
+      </ul>
+    </div>
+    <div class="board" id="board">
+      <canvas id="plot-canvas" aria-label="Side view of a simulated LiDAR point cloud for one forest plot" role="img"></canvas>
+      <div class="board-prompt"><span id="round-label">Plot 1 of 5: make your guess</span></div>
+      <div class="board-bar guess-bar">
+        <label class="guess">
+          <span>Your guess</span>
+          <input type="range" id="guess" min="0" max="500" step="5" value="150" aria-describedby="guess-out">
+          <output id="guess-out">150 Mg/ha</output>
+        </label>
+        <div class="board-actions">
+          <button class="btn gold" type="button" id="check">Check</button>
+          <button class="btn ghost" type="button" id="next" disabled>Next plot</button>
+        </div>
+      </div>
+      <div class="board-bar">
+        <div class="score"><span>Your total error</span><strong id="you-score">0</strong></div>
+        <div class="score best"><span>Model's total error</span><strong id="model-score">0</strong></div>
+        <p class="verdict" id="verdict" aria-live="polite">Biomass is in megagrams (tonnes) per hectare.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/assets/game.js?v={{ asset_version }}" defer></script>{% endblock %}

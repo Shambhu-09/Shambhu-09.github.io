@@ -105,16 +105,17 @@
     }
     radiusOf(p) { return (1.9 + 5.2 * Math.sqrt(p.n / this.max)) * Math.max(0.65, Math.min(1.15, this.radius / 260)); }
     kick() {
+      if (!this.heard) { this.heard = true; addEventListener("motionchange", () => this.kick()); }
       if (this.raf || !this.visible || document.hidden) return;
       let last = performance.now();
       const step = (t) => {
         this.raf = 0;
         const dt = Math.min(0.1, (t - last) / 1000); last = t;
-        const moving = this.spin && !this.dragging && t > this.resumeAt;
+        const moving = this.spin && !(window.Motion && Motion.paused) && !this.dragging && t > this.resumeAt;
         if (moving) this.rot[0] = (this.rot[0] + this.spin * dt) % 360;
         this.t = t / 1000;
         this.draw();
-        if (this.visible && !document.hidden && (moving || this.dragging || t <= this.resumeAt || !reduce)) this.raf = requestAnimationFrame(step);
+        if (this.visible && !document.hidden && (moving || this.dragging || t <= this.resumeAt || !(reduce || (window.Motion && Motion.paused)))) this.raf = requestAnimationFrame(step);
       };
       this.raf = requestAnimationFrame(step);
     }
@@ -134,13 +135,13 @@
 
       // atmosphere and ocean
       let g = ctx.createRadialGradient(cx, cy, R * 0.94, cx, cy, R * 1.16);
-      g.addColorStop(0, "rgba(96,170,255,.55)"); g.addColorStop(.35, "rgba(70,140,255,.2)"); g.addColorStop(1, "rgba(60,120,255,0)");
+      g.addColorStop(0, "rgba(139, 212, 171,.55)"); g.addColorStop(.35, "rgba(120, 205, 157,.2)"); g.addColorStop(1, "rgba(113, 202, 152,0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.16, 0, TAU); ctx.fill();
       g = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.45, R * 0.05, cx, cy, R);
-      g.addColorStop(0, "#1b4587"); g.addColorStop(.55, "#0d2752"); g.addColorStop(1, "#071630");
+      g.addColorStop(0, "#386a4e"); g.addColorStop(.55, "#203f2d"); g.addColorStop(1, "#12251a");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
       if (this.borders) {
-        ctx.strokeStyle = "rgba(150,205,255,.2)"; ctx.lineWidth = 0.7; ctx.beginPath(); this.path(this.borders); ctx.stroke();
+        ctx.strokeStyle = "rgba(178, 227, 199,.2)"; ctx.lineWidth = 0.7; ctx.beginPath(); this.path(this.borders); ctx.stroke();
       }
 
       // land as laser returns, brightest just behind the sweeping scan line
@@ -158,8 +159,8 @@
           list.push(cx + x * R, cy - y * R);
         }
         const put = (list, color, size) => { ctx.fillStyle = color; for (let i = 0; i < list.length; i += 2) ctx.fillRect(list[i] - size / 2, list[i + 1] - size / 2, size, size); };
-        put(shade[0], "#3472b8", s * 0.9); put(shade[1], "#4a9ae0", s * 1.1); put(shade[2], "#66bdf5", s * 1.25); put(shade[3], "#8ad6ff", s * 1.4);
-        put(lit[2], "#a6e6ff", s * 1.4); put(lit[1], "#c9f8f8", s * 1.5); put(lit[0], "#ffffff", s * 1.7);
+        put(shade[0], "#589472", s * 0.9); put(shade[1], "#73b890", s * 1.1); put(shade[2], "#8dcea9", s * 1.25); put(shade[3], "#aadfc1", s * 1.4);
+        put(lit[2], "#d9e0c5", s * 1.4); put(lit[1], "#c9f8f8", s * 1.5); put(lit[0], "#ffffff", s * 1.7);
       }
 
       // lines of light to the home beacon
@@ -198,9 +199,9 @@
 
       // light from the top left, then the edge of the atmosphere
       g = ctx.createRadialGradient(cx - R * 0.45, cy - R * 0.5, 0, cx, cy, R * 1.02);
-      g.addColorStop(0, "rgba(190,225,255,.12)"); g.addColorStop(.5, "rgba(20,50,110,0)"); g.addColorStop(1, "rgba(3,12,36,.45)");
+      g.addColorStop(0, "rgba(227, 232, 213,.12)"); g.addColorStop(.5, "rgba(44, 86, 62,0)"); g.addColorStop(1, "rgba(12, 27, 18,.45)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
-      ctx.strokeStyle = "rgba(140,205,255,.5)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = "rgba(171, 224, 194,.5)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
 
       // home beacon
       const q = this.view(homeV);
@@ -216,9 +217,9 @@
         ctx.font = `600 ${size}px "Bricolage Grotesque", "Segoe UI", sans-serif`;
         const tw = ctx.measureText(HOME.label).width, bx = x + 16 * f, by = y - 30 * f;
         ctx.globalAlpha = Math.min(1, (q[2] - 0.12) * 4);
-        ctx.fillStyle = "rgba(6,18,42,.82)"; ctx.strokeStyle = "rgba(150,230,255,.45)"; ctx.lineWidth = 1;
+        ctx.fillStyle = "rgba(16, 32, 23,.82)"; ctx.strokeStyle = "rgba(178, 227, 199,.45)"; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.roundRect(bx, by - size * 0.5, tw + 18, size + 11, 9); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#e6f7ff"; ctx.textBaseline = "middle"; ctx.fillText(HOME.label, bx + 9, by + 6);
+        ctx.fillStyle = "#f4f6ef"; ctx.textBaseline = "middle"; ctx.fillText(HOME.label, bx + 9, by + 6);
         ctx.globalAlpha = 1;
       }
     }

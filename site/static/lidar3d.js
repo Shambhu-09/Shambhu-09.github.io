@@ -121,7 +121,7 @@
     var gap = (now - last) / 1000 || .016, dt = Math.min(.05, gap); last = now;
     if (gap < 1.5 && ++frames > 4) { spent += gap; if (frames === 24) { if (spent / 20 > .045) { if (cap > 1) { cap = 1; size(); } else lazy = true; } if (!lazy) { frames = 4; spent = 0; } } }  /* slow device: fewer pixels, then no idle turning */
     var k = calm ? 1 : 1 - Math.exp(-dt * 6);
-    if (!calm && !lazy && now - touched > 2500 && !pick) az += dt * .09;
+    if (!calm && !lazy && !(window.Motion && Motion.paused) && now - touched > 2500 && !pick) az += dt * .09;
     for (var i = 0; i < 3; i++) w[i] = ease(w[i], wg[i], k);
     sl = ease(sl, slg, k); dist = ease(dist, goal, k);
     if (scanning) { sweep += Math.min(.25, gap) * 10.5; if (sweep > R + 3) { sweep = R + 3; scanning = false; } }

@@ -12,8 +12,9 @@ tagline: I work with LiDAR to study forest structure, aboveground biomass, and c
 footer_line: Airborne LiDAR, forest biomass and carbon, from Nepal's farms to Maine's forests.
 email: shambhu.katel@maine.edu
 portrait: /images/profile.jpg        # headshot, used in link previews and for search engines
-home_photo: /images/home-photo.jpg   # the photo beside the introduction on the home page
-home_photo_alt: Shambhu Katel outside the stadium at the FIFA World Cup 2026
+home_photo: /images/field-portrait.jpg   # the photo beside the introduction on the home page
+home_photo_alt: "Fieldwork in an orange safety vest beside a GNSS receiver in a Maine spruce forest"
+home_photo_caption: "GNSS fieldwork in a Maine spruce forest, July 2025"
 links:
   - {label: Google Scholar, url: "https://scholar.google.com/citations?user=fa235RAAAAAJ"}
   - {label: ResearchGate, url: "https://www.researchgate.net/profile/Shambhu-Katel"}
@@ -31,6 +32,7 @@ nav:
     children:
       - {label: "People", url: "/people/", note: "Mentors and collaborators"}
       - {label: "Awards", url: "/awards/", note: "Grants, selections and honors", needs: awards}
+      - {label: "The road so far", url: "/journey/", note: "Timeline and map"}
       - {label: "News", url: "/news/", note: "Latest papers and updates"}
       - {label: "Gallery", url: "/photographs/", note: "Photos from the field", needs: photos}
       - {label: "LinkedIn", url: "/linkedin/", note: "Drone, LiDAR and field posts", needs: linkedin}
@@ -43,6 +45,7 @@ nav:
       - {label: "First-author papers", url: "/writing/?show=first", note: "Papers I led"}
       - {label: "Theses", url: "/writing/?show=thesis", note: "Master's and bachelor's"}
       - {label: "Talks", url: "/talks/", note: "Conferences and posters", needs: talks}
+      - {label: "Explore LiDAR", url: "/explore/", note: "Pictures and a biomass game"}
   - {label: "Teaching", url: "/teaching/", needs: teaching}
   - {label: "Contact", url: "/#contact"}
 

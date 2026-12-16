@@ -8,7 +8,7 @@
   const pop = document.getElementById("atlas-pop");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const onlyTalks = Boolean(window.MAP_ONLY_TALKS);
-  const COLORS = { Talk: "#e9a92c", Fieldwork: "#5f9e6e", Study: "#5fa8c8", Visited: "#b98ac0" };
+  const COLORS = { Talk: "#b58b45", Fieldwork: "#234734", Study: "#7bac90", Visited: "#b98ac0" };
   // rings must run clockwise for d3-geo, otherwise the box means "everything except this box"
   const box = (w, s, e, n) => ({ type: "Polygon", coordinates: [[[w, s], [w, n], [e, n], [e, s], [w, s]]] });
   const REGIONS = {
@@ -169,15 +169,16 @@
       if (reveal < legs.length) reveal = Math.min(legs.length, reveal + dt * 1.6);   // draw-in at ~0.6 s per leg
       else clock += dt;
       drawRoute();
-      if (onScreen && !document.hidden) raf = requestAnimationFrame(tick);
+      if (onScreen && !document.hidden && !(window.Motion && Motion.paused)) raf = requestAnimationFrame(tick);
     }
     function run() {
-      if (raf || reduce || !legs.length || !onScreen || document.hidden) return;
+      if (raf || reduce || (window.Motion && Motion.paused) || !legs.length || !onScreen || document.hidden) return;
       last = performance.now(); raf = requestAnimationFrame(tick);
     }
     if (legs.length && !reduce) {
       new IntersectionObserver((seen) => { const e = seen[seen.length - 1]; onScreen = e.isIntersecting; if (onScreen) run(); }, { threshold: 0.25 }).observe(svg);
       document.addEventListener("visibilitychange", run);
+      addEventListener("motionchange", run);
       // a little legend entry for the route
       const legend = document.querySelector(".atlas-legend");
       if (legend) { const s = document.createElement("span"); s.innerHTML = '<i class="route-key"></i>My path'; legend.append(s); }

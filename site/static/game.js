@@ -164,7 +164,7 @@
     }
     if (revealed && plot) {                                       // comparison bars
       const x0 = W - padR + 18, bw = padR - 34, max = Math.max(500, plot.agb, guess, pred);
-      const rows = [["Measured", plot.agb, col("--ink")], ["You", guess, "#e9a92c"], ["Model", pred, "#5fa8c8"]];
+      const rows = [["Measured", plot.agb, col("--ink")], ["You", guess, "#b58b45"], ["Model", pred, "#7bac90"]];
       ctx.font = "600 13px " + col("--display");
       rows.forEach(([label, v, c], i) => {
         const y = padT + 14 + i * 58;

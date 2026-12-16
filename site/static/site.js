@@ -31,10 +31,10 @@
   });
 
   // things glide into view as you scroll (skipped for people who prefer less motion)
-  const motionOK = !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window;
+  const motionOK = !matchMedia("(prefers-reduced-motion: reduce)").matches && !(window.Motion && Motion.paused) && "IntersectionObserver" in window;
   if (motionOK) {
     const SELECT = [".intro .portrait", ".intro-text", ".section-head", ".outlets li", ".game-side", ".board", ".themes-side", ".theme",
-      ".atlas-wrap", ".road-year", ".pstrip", ".strip-track", ".numbers li", ".contact .wrap > *", ".r-card", ".entries > li",
+      ".atlas-wrap", ".pstrip", ".strip-track", ".numbers li", ".contact .wrap > *", ".r-card", ".entries > li",
       ".pchapter .prail", ".pcard", ".aw-year", ".vcards li", ".vtable", ".bsky-profile", ".album", ".cv-section", ".year-block",
       ".latest-list li", ".vhome-text", ".vglobe-box"].join(",");
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
@@ -47,11 +47,11 @@
       if (el.closest(".hero, .nav, .palette, .lightbox")) return;
       const parent = el.parentElement, i = seen.get(parent) || 0;   // stagger siblings: 0, 70, 140 ms...
       seen.set(parent, i + 1);
-      el.style.setProperty("--rv-d", Math.min(i, 6) * 70 + "ms");
+      el.style.setProperty("--rv-d", "0ms");
       el.classList.add("rv");
       // once it has arrived, give the element back its own hover effects
       el.addEventListener("transitionend", function done(ev) {
-        if (ev.target !== el || ev.propertyName !== "opacity") return;
+        if (ev.target !== el || ev.propertyName !== "transform") return;
         el.classList.remove("rv", "in"); el.style.removeProperty("--rv-d"); el.removeEventListener("transitionend", done);
       });
       io.observe(el);
@@ -90,7 +90,7 @@
   if (themeBtn) themeBtn.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch (e) { /* private mode */ }
+    try { localStorage.setItem("look", next); } catch (e) { /* private mode */ }
     dispatchEvent(new Event("themechange"));
   });
 
@@ -269,11 +269,14 @@
   }).catch(() => {});
 })();
 
-// Behind the page: Katahdin everywhere, with Everest fading in for the sections marked data-backdrop="everest"
+// Pause button: stops every moving picture on the site, and remembers the choice
 (() => {
-  const marks = [...document.querySelectorAll('[data-backdrop="everest"]')], root = document.documentElement;
-  if (!marks.length || !("IntersectionObserver" in window)) return;
-  const near = new IntersectionObserver((seen) => { if (seen.some((e) => e.isIntersecting)) { near.disconnect(); root.classList.add("everest-ready"); } }, { rootMargin: "1500px 0px" });
-  const on = new Set(), io = new IntersectionObserver((seen) => { seen.forEach((e) => (e.isIntersecting ? on.add(e.target) : on.delete(e.target))); root.classList.toggle("everest-on", on.size > 0); }, { rootMargin: "-45% 0px -45% 0px" });
-  marks.forEach((m) => { near.observe(m); io.observe(m); });
+  const root = document.documentElement, btns = [...document.querySelectorAll(".motion-btn")];
+  const label = () => btns.forEach((b) => { b.querySelector("span").textContent = root.classList.contains("motion-off") ? "Play animations" : "Pause animations"; });
+  btns.forEach((b) => b.addEventListener("click", () => {
+    const off = root.classList.toggle("motion-off");
+    try { localStorage.setItem("motion", off ? "off" : "on"); } catch (e) { /* private mode */ }
+    label(); dispatchEvent(new Event("motionchange"));
+  }));
+  label();
 })();

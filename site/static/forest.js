@@ -271,7 +271,7 @@
       if (f.y > H - 8) flakes[i] = newFlake(false);
     }
     const growing = draw(now);
-    if ((visible && (flakes.length || (summit && !reduce))) || growing) raf = requestAnimationFrame(tick);
+    if ((visible && !(window.Motion && Motion.paused) && (flakes.length || (summit && !reduce))) || growing) raf = requestAnimationFrame(tick);
   }
   function run() { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } }
 
@@ -288,6 +288,7 @@
   const soon = new IntersectionObserver((seen) => { const e = seen[seen.length - 1]; if (!e.isIntersecting) return; soon.disconnect(); near = true; loadAll(); }, { rootMargin: "900px" });
   soon.observe(grove);
   document.addEventListener("visibilitychange", run);
+  addEventListener("motionchange", run);
   addEventListener("themechange", () => { if (near) makeScene(); draw(); });
   if (document.fonts) document.fonts.ready.then(() => { if (near) { makeScene(); draw(); } });
   addEventListener("resize", size);
