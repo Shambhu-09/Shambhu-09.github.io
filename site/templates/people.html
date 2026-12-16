@@ -57,6 +57,7 @@
       {% set accent = "sap" %}
       {% for p in people.collaborators %}{% include "_person.html" %}{% endfor %}
     </div>
+    {% if people.more_coauthors %}<div class="more-co"><h3>I have also written with</h3><p>{{ people.more_coauthors|join(", ") }}.</p></div>{% endif %}
   </div>
 </section>
 {% endif %}

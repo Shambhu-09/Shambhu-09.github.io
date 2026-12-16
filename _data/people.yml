@@ -118,7 +118,7 @@ collaborators:
     url: https://doi.org/10.26832/24566632.2023.080107
     link: Our cardamom paper
   - name: Benson Turyasingura
-    title: "Assistant Lecturer, Kabale University, Uganda"
+    title: "Research Fellow, Institute of Policy Analysis and Research, Rwanda"
     text: Co-author on Salicornia, soil laboratory analysis, and climate change and crop pests.
     url: https://doi.org/10.53663/turjfas.1280239
     link: Our review
@@ -144,11 +144,72 @@ collaborators:
     link: Our paper
   - name: Shrawan Sah
     title: "Professor of Agronomy"
-    text: Co-author on nitrogen management in strawberry and spring rice.
-    url: https://doi.org/10.1016/j.heliyon.2023.e16334
-    link: Our strawberry paper
+    text: Co-author on leaf color charts for nitrogen in spring rice.
+    url: https://doi.org/10.5455/faa.99074
+    link: Our rice paper
   - name: Lakshya Bahadur Chaudhary
     title: "Ministry of Agriculture and Livestock Development, Nepal"
     text: Co-author on botanical pesticides for large cardamom in Sankhuwasabha.
     url: https://doi.org/10.26832/24566632.2023.080107
     link: Our paper
+  - name: Sumit Kumar Sah
+    title: "Researcher, Biratnagar, Nepal"
+    text: Co-author on nitrogen in strawberry and on soil fertility in Rupani, Saptari.
+    url: https://doi.org/10.1016/j.heliyon.2023.e16334
+    link: Our strawberry paper
+  - name: Roshani Adhikari
+    title: "Himalayan College of Agricultural Sciences and Technology, Nepal"
+    text: Lead author of our cabbage fertilizer study, and co-author on cucumber and Salicornia papers.
+    url: https://doi.org/10.11594/jaab.04.01.09
+    link: Our cabbage paper
+  - name: Shreeya Adhikari
+    title: "PhD student, Mississippi State University, United States"
+    text: Co-author on nitrogen in spring rice and on our Salicornia review.
+    url: https://doi.org/10.5455/faa.99074
+    link: Our rice paper
+  - name: Abhishek Khadka
+    title: "PhD candidate, Asian Institute of Technology, Thailand"
+    text: Co-author on two finger millet chapters and our review of cereal imports in Nepal.
+  - name: Sagar Koirala
+    title: "Agriculture and climate researcher, Kathmandu, Nepal"
+    text: Co-author on climate-smart agriculture, okra seed priming and beekeeping.
+    url: https://doi.org/10.24925/turjaf.v10i8.1558-1564.5162
+    link: Our review
+  - name: Dikshya Subedi
+    title: "Founder, Youth Action for Sustainable and Eco Nepal"
+    text: Co-author on our review of climate-smart agriculture.
+    url: https://doi.org/10.24925/turjaf.v10i8.1558-1564.5162
+    link: Our review
+  - name: Abichal Poudel
+    title: "FFAR Fellow, University of Illinois Urbana-Champaign, United States"
+    text: Co-author on our review of climate-smart agriculture.
+    url: https://doi.org/10.24925/turjaf.v10i8.1558-1564.5162
+    link: Our review
+  - name: Monika Parajuli
+    title: "Graduate Research Assistant, Montana State University, United States"
+    text: Co-author on our review of cereal biofortification.
+    url: https://doi.org/10.26480/ppsc.01.2022.01.07
+    link: Our review
+  - name: Samikshya Pandey
+    title: "PhD student, Oregon State University, United States"
+    text: Co-author on our review of cereal biofortification.
+    url: https://doi.org/10.26480/ppsc.01.2022.01.07
+    link: Our review
+  - name: Ranjana Sedhai
+    title: "Kathmandu, Nepal"
+    text: Lead author of our African marigold pinching study.
+    url: https://doi.org/10.5455/faa.198151
+    link: Our marigold paper
+  - name: Shreesha Khatri
+    title: "Agriculture and Forestry University, Nepal"
+    text: Lead author of our cucumber cultivar study.
+    url: https://doi.org/10.53663/turjfas.1378743
+    link: Our cucumber paper
+  - name: Rijan Dahal
+    title: "G.P. Koirala College of Agriculture and Research Centre, Nepal"
+    text: Co-author on our review of nanotechnology in agriculture.
+    url: https://doi.org/10.5455/faa.127296
+    link: Our review
+
+# Co-authors without a card, as their names are written in the papers
+more_coauthors: ["A. Abebe", "A. Adhikari", "B. Adhikari", "E. A. Ali", "S. Baidhya", "M. Basnet", "P. Belbase", "R. Bhandari", "S. Bhandari", "M. S. B. Bhaskar", "N. Bhattarai", "N. Bista", "P. Chaudhari", "M. K. Chaudhary", "P. Chavula", "P. K. Chhetri", "G. D. Chilumpha", "B. Dahal", "S. Devkota", "S. Dhimal", "P. Gautam", "S. Gautam", "R. Gelal", "N. P. Ghimire", "T. Girma", "P. Gyawali", "G. C. Hurtt", "K. Kafle", "N. Karki", "R. Karki", "A. Katuwal", "S. Khadka", "S. Khanal", "A. Kharel", "B. S. Lamshal", "L. Ma", "S. Mansingh", "D. K. Mehata", "A. Mehta", "P. Neupane", "S. Neupane", "K. Oli", "S. Oli", "A. Owen", "A. Padhan", "K. R. Pant", "P. Pokhrel", "S. Pokhrel", "T. Regmi", "S. Rijal", "K. Sadeso", "D. Sandilands", "S. K. Shah", "B. Sharma", "R. Sharma", "S. Shentema", "S. Shrestha", "P. Simkhada", "A. Soti", "A. Subedi", "S. Subedi", "N. Thapa", "S. B. Thapa", "U. Timilsina", "J. C. White", "B. Yadav", "S. Yadav", "M. Yasin", "C. Zhang"]

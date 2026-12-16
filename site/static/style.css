@@ -932,3 +932,6 @@ body.lb-open, body.pal-open { overflow: hidden; }
 .cloud-modes button { white-space: nowrap; }
 @media (max-width: 760px) { .cloud { height: 380px; } .cloud-modes button { font-size: .95rem; } .outlets li:nth-child(n+5) { display: none; } }
 .citation { overflow-wrap: anywhere; }
+.more-co { margin-top: 44px; max-width: 980px; }
+.more-co h3 { font-size: 1.5rem; margin-bottom: 10px; }
+.more-co p { margin: 0; color: var(--ink-soft); font-size: 1.06rem; line-height: 1.75; }
