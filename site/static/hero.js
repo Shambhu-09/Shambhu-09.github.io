@@ -29,8 +29,9 @@
 
   let W = 0, H = 0, dpr = 1, trees = [], surface = null, under = null, points = [];
   let total = 0, tallest = 0, mPx = 10;
-  const plane = { x: 0, tx: 0, y: 0, dir: 1 };
-  const drone = { x: 0, y: 0, tilt: 0 };
+  const plane = { x: 0, tx: 0, y: 0, dir: 1, face: 1, pitch: 0 };
+  const drone = { x: 0, y: 0, home: 0, tilt: 0 };
+  const Craft = window.Craft;
   let pointerActive = false, lastMove = 0, t0 = performance.now(), last = t0;
   const MAX_POINTS = 11000;
 
@@ -83,8 +84,8 @@
       for (const t of lower) { const c = crownAt(t, px - t.x); if (c > low) low = c; }
       surface[px] = top; under[px] = low;
     }
-    plane.y = Math.max(54, H * 0.09);
-    drone.y = Math.max(96, H * (W > 760 ? 0.27 : 0.155));
+    plane.y = Math.max(62, H * 0.105);
+    drone.y = drone.home = Math.max(W > 760 ? 180 : 128, H * (W > 760 ? 0.3 : 0.19));
     drone.x = W * 0.84;
     if (!plane.x) { plane.x = plane.tx = W * 0.62; }
     points = [];
@@ -126,48 +127,18 @@
     }
   }
 
-  function drawPlane(now) {
-    const x = plane.x, y = plane.y, d = plane.dir;
-    const ink = `rgb(${C.ink.join(",")})`;
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(d, 1);
-    ctx.fillStyle = ink;
-    ctx.beginPath();                                    // fuselage
-    ctx.ellipse(0, 0, 26, 5.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();                                    // wing
-    ctx.moveTo(-4, -1); ctx.lineTo(-14, -15); ctx.lineTo(-8, -15); ctx.lineTo(8, -1); ctx.closePath(); ctx.fill();
-    ctx.beginPath();                                    // tail
-    ctx.moveTo(-20, -2); ctx.lineTo(-27, -13); ctx.lineTo(-23, -13); ctx.lineTo(-15, -2); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = `rgb(${C.beam.join(",")})`;         // sensor pod
-    ctx.beginPath(); ctx.arc(2, 5.5, 3, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-  }
+  const droneW = () => (W > 1100 ? 196 : W > 760 ? 150 : 98), planeW = () => (W > 760 ? 158 : 92);
 
-  function drawDrone(now) {
-    const ink = `rgb(${C.ink.join(",")})`, s = W > 760 ? 1 : 0.72;
-    ctx.save();
-    ctx.translate(drone.x, drone.y + (reduce ? 0 : Math.sin(now / 420) * 2.5));
-    ctx.rotate(drone.tilt);
-    ctx.scale(s, s);
-    ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineCap = "round";
-    ctx.lineWidth = 3.4;                                // arms
-    ctx.beginPath(); ctx.moveTo(-36, -5); ctx.lineTo(-10, 0); ctx.lineTo(10, 0); ctx.lineTo(36, -5); ctx.stroke();
-    ctx.lineWidth = 2;                                  // landing legs
-    ctx.beginPath(); ctx.moveTo(-9, 5); ctx.lineTo(-15, 17); ctx.moveTo(-20, 17); ctx.lineTo(-9, 17);
-    ctx.moveTo(9, 5); ctx.lineTo(15, 17); ctx.moveTo(9, 17); ctx.lineTo(20, 17); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(0, 0, 15, 8, 0, 0, Math.PI * 2); ctx.fill();   // body
-    for (const mx of [-36, 36]) {                       // motors and spinning rotors
-      ctx.fillRect(mx - 2.5, -13, 5, 9);
-      ctx.globalAlpha = 0.22; ctx.beginPath(); ctx.ellipse(mx, -14, 23, 3.6, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.globalAlpha = 1;
-      const w = reduce ? 20 : 22 * Math.abs(Math.cos(now / 38 + mx));
-      ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(mx - w, -14); ctx.lineTo(mx + w, -14); ctx.stroke();
-    }
-    ctx.fillStyle = `rgb(${C.beam.join(",")})`;         // LiDAR sensor
-    ctx.beginPath(); ctx.arc(0, 10, 4, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
+  // The drone's scan: a see-through fan of light with a bright line sweeping across the ground
+  function drawBeam(now) {
+    const x = drone.x, y = drone.y, half = 0.3, gl = x + Math.tan(-half + drone.tilt) * (groundY(x) - y), gr = x + Math.tan(half + drone.tilt) * (groundY(x) - y);
+    const yl = groundY(gl), yr = groundY(gr), dark = document.documentElement.dataset.theme === "dark", m = W > 760 ? 1 : 0.5, c = dark ? "120,220,245" : "28,140,190";
+    const g = ctx.createLinearGradient(0, y, 0, Math.max(yl, yr));
+    g.addColorStop(0, `rgba(${c},${(dark ? 0.42 : 0.36) * m})`); g.addColorStop(0.35, `rgba(${c},${0.16 * m})`); g.addColorStop(1, `rgba(${c},.07)`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(gl, yl); ctx.lineTo(gr, yr); ctx.closePath(); ctx.fill();
+    ctx.lineWidth = 1; ctx.strokeStyle = `rgba(${c},${0.34 * m})`; ctx.beginPath(); ctx.moveTo(gl, yl); ctx.lineTo(x, y); ctx.lineTo(gr, yr); ctx.stroke();
+    const u = reduce ? 0.8 : (now / 2600) % 1, a = Math.sin(u * Math.PI), at = (p, q) => p + (q - p) * u;   // the scan line travels down the fan
+    ctx.strokeStyle = `rgba(${dark ? "225,248,255" : "16,110,160"},${0.6 * a})`; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(at(x, gl), at(y, yl)); ctx.lineTo(at(x, gr), at(y, yr)); ctx.stroke();
   }
 
   function frame(now) {
@@ -181,9 +152,12 @@
     const vx = (plane.tx - plane.x) * Math.min(1, dt * 1.6);
     if (Math.abs(vx) > 0.05) plane.dir = vx > 0 ? 1 : -1;
     plane.x += vx;
-    const dk = (now - t0) / 1000 * 0.16, lo = W > 760 ? 0.6 : 0.78, hi = W > 760 ? 0.95 : 0.88;   // the drone's own survey lines
+    plane.face += (plane.dir - plane.face) * Math.min(1, dt * 2.6);
+    plane.pitch = Math.sin(now / 1900) * 0.018;
+    const dk = (now - t0) / 1000 * 0.16, lo = W > 760 ? 0.68 : 0.76, hi = W > 1100 ? 0.92 : 0.85;   // the drone's own survey lines
     drone.x = W * ((lo + hi) / 2 + (hi - lo) / 2 * Math.cos(dk));
-    drone.tilt = -Math.sin(dk) * 0.1;
+    drone.tilt = -Math.sin(dk) * 0.07 + Math.sin(now / 900) * 0.008;
+    drone.y = drone.home + Math.sin(now / 760) * 3 + Math.sin(now / 1310 + 1) * 2;
 
     // scanning mirror: the beam sweeps side to side many times a second
     const fan = [];
@@ -206,12 +180,13 @@
 
   function draw(now, fan) {
     ctx.clearRect(0, 0, W, H);
+    drawBeam(now);
     // laser beams for this frame
     ctx.lineWidth = 1;
     for (const r of fan || []) {
       const y = groundY(r.gx) - r.top * mPx;
-      ctx.strokeStyle = `rgba(${C.beam.join(",")},0.28)`;
-      ctx.beginPath(); ctx.moveTo(r.from.x, r.from.y + (r.from === drone ? 10 : 6)); ctx.lineTo(r.gx, y); ctx.stroke();
+      ctx.strokeStyle = r.from === drone ? "rgba(150,225,245,.22)" : `rgba(${C.beam.join(",")},0.28)`;
+      ctx.beginPath(); ctx.moveTo(r.from.x, r.from.y); ctx.lineTo(r.gx, y); ctx.stroke();
     }
     // the point cloud; the newest points glow a little
     for (const p of points) {
@@ -233,8 +208,7 @@
       ctx.fillRect(0, H * 0.28, W * 0.7, H);
       ctx.globalCompositeOperation = "source-over";
     }
-    drawPlane(now);
-    drawDrone(now);
+    if (Craft) { Craft.plane(ctx, plane.x, plane.y, planeW(), plane.face, plane.pitch); Craft.drone(ctx, drone.x, drone.y, droneW(), drone.tilt, now); }
   }
 
   // Reduced motion: scan the whole forest once and show the finished point cloud.
@@ -273,6 +247,7 @@
   });
 
   layout();
+  if (reduce && Craft) Craft.onload(() => draw(performance.now(), []));
   if (reduce) still();
   else requestAnimationFrame((n) => { last = n; frame(n); });
 })();

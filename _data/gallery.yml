@@ -198,14 +198,6 @@ groups:
     - /images/life/life-22.jpg
     - /images/life/life-23.jpg
     - /images/life/life-24.jpg
-- group: Portraits
-  albums:
-  - title: Headshots
-    text: For event programs and talk announcements.
-    photos:
-    - /images/portraits/portraits-03.jpg
-    - /images/portraits/portraits-01.jpg
-    - /images/portraits/portraits-02.jpg
 
 # Where to centre the crop of a tall photo in the gallery grid (0% = top, 100% = bottom).
 positions:
