@@ -114,7 +114,8 @@
     (function () {
       try { if (localStorage.getItem("visitors-ignore") === "1") return; } catch (e) {}
       var u = window.VISITORS_API.replace(/\/$/, "") + "/hit";
-      try { if (!(navigator.sendBeacon && navigator.sendBeacon(u, ""))) fetch(u, { method: "POST", body: "", keepalive: true, mode: "no-cors" }); } catch (e) {}
+      // a plain request, not sendBeacon: Brave and some blockers silently drop beacons
+      try { fetch(u, { method: "POST", body: "", keepalive: true }).catch(function () {}); } catch (e) {}
     })();
   </script>
   {% endif %}
