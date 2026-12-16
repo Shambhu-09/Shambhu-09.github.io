@@ -1151,3 +1151,5 @@ main + .grove { margin-top: 0; }
 [data-theme="light"] .btn:not(.ghost):not(.gold) { color: #fff; }
 [data-theme="light"] .grove::before { display: none; }
 [data-theme="light"] .bento-card, [data-theme="light"] .groups a { border-color: rgba(28, 95, 184, .16); }
+.road-link { margin: 8px 0 0; font: 600 .96rem var(--display); }
+.road-link a { color: var(--forest); }

@@ -18,6 +18,7 @@
               <h3>{{ j.title }}</h3>
               <p class="road-where">{{ j.where }}</p>
               {% if j.text %}<p class="road-text">{{ j.text }}</p>{% endif %}
+              {% if j.url %}<p class="road-link"><a href="{{ j.url }}" target="_blank" rel="noopener">{{ j.link or "Read more" }}</a></p>{% endif %}
             </div>
             {% if j.photo %}<img src="{{ (thumbs.get(j.photo) or j.photo)|enc }}" alt="" loading="lazy"{% if j.photo_position %} style="object-position: {{ j.photo_position }}"{% endif %}>{% endif %}
 

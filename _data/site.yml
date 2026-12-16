@@ -21,6 +21,7 @@ links:
   - {label: ORCID, url: "https://orcid.org/0000-0001-6956-3934"}
   - {label: LinkedIn, url: "https://www.linkedin.com/in/shambhukatel/"}
   - {label: GitHub, url: "https://github.com/Shambhu-09"}
+  - {label: Real Food Systems, url: "https://www.realfoodsystems.org/shambhu-katel-page"}
 # Visitor counter (globe on the home page + /visitors/ page). Runs on Cloudflare; set to "" to switch off.
 visitors_api: "https://visitors.shambhu-katel.workers.dev"
 # Bluesky handle for a "Bluesky" page. Leave it empty ("") to hide that page.
@@ -115,6 +116,7 @@ journey:
       - {kind: Award, title: "Seed Fund, USD 2,000", where: "International Republican Institute", when: "February 2023", text: "One of the top five projects selected."}
       - {kind: Conference, title: "HPAIR Harvard Conference", where: "New York, virtual", when: "February 17 to 19, 2023", text: "Attended online."}
       - {kind: Work, title: "Managing Director", where: "Kamana Agriculture Solution and Research Center, Biratnagar", when: "April 2023 to February 2024", text: "Ran composting and waste-management training."}
+      - {kind: Leadership, title: "Youth Ambassador", where: "Real Food Systems", when: "For Nepal", text: "One of their youth ambassadors, with interests in agriculture, crop science, entomology and beekeeping.", photo: /images/ambassador.jpg, photo_position: "50% 22%", url: "https://www.realfoodsystems.org/shambhu-katel-page", link: "See my profile"}
   - year: "2024"
     items:
       - {kind: Work, title: "Agriculture Consultant, agrivoltaics", where: "G.I. Solar Limited, Nepal", when: "April to December 2024", text: "Planned and ran projects growing fruits, vegetables and herbs alongside solar panels."}
