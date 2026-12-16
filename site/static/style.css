@@ -965,3 +965,13 @@ body.lb-open, body.pal-open { overflow: hidden; }
 @media (max-width: 700px) { .bd-maine { background-image: url("/images/scene/bg-katahdin-small.webp") !important; } }
 @media (prefers-reduced-motion: reduce) { .bd-everest { transition: none; } }
 @media print { .backdrop { display: none; } }
+
+/* The laser-scan section and the latest-news bar show the same photograph as the rest of the page */
+.scan-pic { background: none; color: var(--ink); }
+.latest { background: var(--veil-tint); }
+.scan-text h2, .cloud-head h3, .lidar-pics h3 { color: var(--ink); }
+.scan-text p, .cloud-head p, .lidar-pics figcaption { color: var(--ink); }
+.scan-text .scan-cap, .cloud-sec .scan-cap, .lidar-pics .scan-cap { color: var(--ink-soft); }
+.lidar-pics a { color: var(--forest); }
+.cloud-wrap { color: #ebf3fd; box-shadow: 0 24px 60px -24px rgba(5, 10, 20, .7); }
+.lidar-pics figure a { box-shadow: 0 16px 40px -20px rgba(5, 10, 20, .7); }
