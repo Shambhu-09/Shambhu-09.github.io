@@ -123,13 +123,14 @@ async function hit(request, env, ctx) {
 
 async function summary(env) {
   const today = utcDay(0);
-  const [tot, tod, first, pts] = await Promise.all([
+  const [tot, tod, first, pts, top] = await Promise.all([
     env.DB.prepare("SELECT COALESCE(SUM(n), 0) AS n, COUNT(DISTINCT cc) AS countries FROM places").first(),
     env.DB.prepare("SELECT COALESCE(SUM(n), 0) AS n FROM daily WHERE day = ?").bind(today).first(),
     env.DB.prepare("SELECT MIN(day) AS d FROM daily").first(),
     env.DB.prepare("SELECT lat, lon, SUM(n) AS n FROM places WHERE lat IS NOT NULL GROUP BY lat, lon ORDER BY n DESC LIMIT 2000").all(),
+    env.DB.prepare("SELECT cc, SUM(n) AS n FROM places GROUP BY cc ORDER BY n DESC LIMIT 5").all(),
   ]);
-  return { total: tot.n, today: tod.n, countries: tot.countries, since: first.d, points: pts.results,
+  return { total: tot.n, today: tod.n, countries: tot.countries, since: first.d, points: pts.results, top: top.results,
            generated: new Date().toISOString() };
 }
 

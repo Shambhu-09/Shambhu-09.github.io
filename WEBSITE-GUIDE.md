@@ -79,9 +79,11 @@ crowns, biomass from the Jenkins et al. (2003) equations, and a LiDAR point clou
 Forest is trained in the visitor's browser on 400 simulated plots and predicts biomass from
 height metrics (p95, p75, p50, mean, standard deviation, canopy cover).
 
-## Visitor globe (optional, off for now)
-The spinning visitor globe needs a small free counter on Cloudflare (see
-`visitors-counter/README.md`). Once it runs, paste its address into `visitors_api:` in `_data/site.yml`.
+## Visitor globe
+The globe on the home page and the `/visitors/` page get their numbers from a small free counter
+named `visitors` in your Cloudflare account (see `visitors-counter/README.md`). To switch the globe
+off, set `visitors_api: ""` in `_data/site.yml`. If the site moves to a new domain, add the new
+address to `ALLOWED_ORIGINS` at the top of the counter's code in Cloudflare.
 
 ## Citation counts and link previews
 - "Cited by N" comes from OpenAlex (free) each time the site is rebuilt, for papers whose link is a DOI.

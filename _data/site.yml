@@ -19,9 +19,8 @@ links:
   - {label: ORCID, url: "https://orcid.org/0000-0001-6956-3934"}
   - {label: LinkedIn, url: "https://www.linkedin.com/in/shambhukatel/"}
   - {label: GitHub, url: "https://github.com/Shambhu-09"}
-# Visitor counter (globe on the home page + /visitors/ page). Off for now.
-# To switch it on, set up the small Cloudflare counter (visitors-counter/README.md) and paste its address here.
-visitors_api: ""
+# Visitor counter (globe on the home page + /visitors/ page). Runs on Cloudflare; set to "" to switch off.
+visitors_api: "https://visitors.shambhu-katel.workers.dev"
 # Bluesky handle for a "Bluesky" page. Leave it empty ("") to hide that page.
 bluesky: ""
 # Main menu. Items with "children" open a dropdown; "note" is the small line under each choice.

@@ -1,4 +1,4 @@
-// Spinning visitor globe (home page) and the full visitors page.
+// Visitor globe (home page) and the full visitors page.
 // Data comes from the visitor counter (see visitors-counter/worker.js);
 // the map itself uses d3-geo + the world outline stored on this site.
 (() => {
@@ -18,28 +18,60 @@
   const getJSON = (path) => fetch(API + path).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
 
   // ------------------------------------------------------------------ globe
+  // The land is drawn as a point cloud, the way a laser scanner would see it, and a
+  // scan line sweeps across it. Every gold light is a place with visitors; lines of
+  // light travel from there to the home beacon (Orono, Maine).
+  const RAD = Math.PI / 180, TAU = 2 * Math.PI;
+  const HOME = { lat: 44.88, lon: -68.67, label: "Orono, Maine" };
+  const dots = fetch(base + "/assets/geo/land-dots.json").then((r) => r.json());
+  const vec = (lon, lat) => [Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD), Math.cos(lat * RAD) * Math.cos(lon * RAD)];
+  const homeV = vec(HOME.lon, HOME.lat);
+
+  function glowSprite(rgb) {
+    const c = document.createElement("canvas"); c.width = c.height = 64;
+    const x = c.getContext("2d"), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, `rgba(${rgb},.95)`); g.addColorStop(.25, `rgba(${rgb},.45)`); g.addColorStop(1, `rgba(${rgb},0)`);
+    x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+    return c;
+  }
+  // a raised curve between two places, as points in space
+  function arcBetween(a, b) {
+    const dot = Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])), d = Math.acos(dot);
+    if (d < 0.05 || d > 3.1) return null;
+    const n = Math.max(10, Math.round(d * 26)), lift = 0.04 + 0.19 * d / Math.PI, s = Math.sin(d), pts = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, p = Math.sin((1 - t) * d) / s, q = Math.sin(t * d) / s, h = 1 + lift * Math.sin(Math.PI * t);
+      pts.push([(a[0] * p + b[0] * q) * h, (a[1] * p + b[1] * q) * h, (a[2] * p + b[2] * q) * h]);
+    }
+    return { pts, d };
+  }
+
   class Globe {
     constructor(canvas, opts = {}) {
       this.canvas = canvas;
       this.ctx = canvas.getContext("2d");
       this.opts = opts;
       this.points = [];
-      this.rot = [opts.lon != null ? -opts.lon : 70, -18];
+      this.arcs = [];
+      this.rot = [opts.lon != null ? -opts.lon : 62, -24];
       this.spin = reduce ? 0 : (opts.speed || 4);   // degrees per second
       this.visible = true;
       this.dragging = false;
       this.resumeAt = 0;
+      this.gold = glowSprite("255,196,84");
+      this.cyan = glowSprite("126,232,255");
       this.proj = d3.geoOrthographic().clipAngle(90).precision(0.4);
       this.path = d3.geoPath(this.proj, this.ctx);
-      this.grat = d3.geoGraticule10();
       this.resize();
       new ResizeObserver(() => { this.resize(); this.draw(); }).observe(canvas);
       new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; this.kick(); }).observe(canvas);
       document.addEventListener("visibilitychange", () => this.kick());
       this.bindPointer();
-      world.then((w) => {
-        this.land = topojson.feature(w, w.objects.land);
+      Promise.all([world, dots]).then(([w, d]) => {
         this.borders = topojson.mesh(w, w.objects.countries, (a, b) => a !== b);
+        const n = d.length / 2, v = new Float32Array(n * 3);
+        for (let i = 0; i < n; i++) v.set(vec(d[2 * i] / 10, d[2 * i + 1] / 10), i * 3);
+        this.land = v;
         this.draw();
         this.kick();
       });
@@ -51,21 +83,27 @@
       this.canvas.width = Math.round(r.width * dpr);
       this.canvas.height = Math.round(r.height * dpr);
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      this.radius = (Math.min(r.width, r.height) / 2) * 0.87;   // leaves room for the glow
+      this.radius = (Math.min(r.width, r.height) / 2) * 0.83;   // leaves room for the glow and the arcs
       this.proj.translate([r.width / 2, r.height / 2]).scale(this.radius);
     }
     setPoints(points) {
-      this.points = points || [];
+      this.points = (points || []).map((p) => Object.assign({}, p, { v: vec(p.lon, p.lat) }));
       this.max = Math.max(1, ...this.points.map((p) => p.n));
+      this.arcs = [];
+      for (const p of this.points.slice().sort((a, b) => b.n - a.n)) {
+        if (this.arcs.length >= 46) break;
+        const a = arcBetween(p.v, homeV);
+        if (a) { a.phase = (this.arcs.length * 0.618) % 1; this.arcs.push(a); }
+      }
       if (!this.turned && this.points.length) {        // start facing where most visitors are
         let x = 0, y = 0;
-        for (const p of this.points) { x += p.n * Math.cos(p.lon * Math.PI / 180); y += p.n * Math.sin(p.lon * Math.PI / 180); }
-        this.rot[0] = -Math.atan2(y, x) * 180 / Math.PI;
+        for (const p of this.points) { const k = Math.sqrt(p.n); x += k * Math.cos(p.lon * RAD); y += k * Math.sin(p.lon * RAD); }
+        this.rot[0] = -Math.atan2(y, x) / RAD;
         this.turned = true;
       }
       this.draw();
     }
-    radiusOf(p) { return (2.2 + 8 * Math.sqrt(p.n / this.max)) * Math.max(0.6, Math.min(1.1, this.radius / 260)); }
+    radiusOf(p) { return (1.9 + 5.2 * Math.sqrt(p.n / this.max)) * Math.max(0.65, Math.min(1.15, this.radius / 260)); }
     kick() {
       if (this.raf || !this.visible || document.hidden) return;
       let last = performance.now();
@@ -80,44 +118,109 @@
       };
       this.raf = requestAnimationFrame(step);
     }
+    // turn a place (unit vector) into view space: x right, y up, z toward the viewer
+    view(v) {
+      const x = v[0] * this.cl + v[2] * this.sl, z = v[2] * this.cl - v[0] * this.sl;
+      return [x, v[1] * this.cp - z * this.sp, v[1] * this.sp + z * this.cp];
+    }
     draw() {
       const { ctx, w, h, radius: R } = this;
       if (!w || !h) return;
-      const cx = w / 2, cy = h / 2;
+      const cx = w / 2, cy = h / 2, t = this.t || 0;
       this.proj.rotate(this.rot);
+      this.cl = Math.cos(this.rot[0] * RAD); this.sl = Math.sin(this.rot[0] * RAD);
+      this.cp = Math.cos(-this.rot[1] * RAD); this.sp = Math.sin(-this.rot[1] * RAD);
       ctx.clearRect(0, 0, w, h);
-      // soft atmosphere
-      let g = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.12);
-      g.addColorStop(0, "rgba(228, 239, 254,0.45)"); g.addColorStop(1, "rgba(228, 239, 254,0)");
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.12, 0, 2 * Math.PI); ctx.fill();
-      // ocean
-      g = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
-      g.addColorStop(0, "#436fad"); g.addColorStop(1, "#234068");
-      ctx.fillStyle = g; ctx.beginPath(); this.path({ type: "Sphere" }); ctx.fill();
-      ctx.strokeStyle = "rgba(255,255,255,0.06)"; ctx.lineWidth = 0.6; ctx.beginPath(); this.path(this.grat); ctx.stroke();
-      if (this.land) {
-        ctx.fillStyle = "#8bb6f3"; ctx.beginPath(); this.path(this.land); ctx.fill();
-        ctx.strokeStyle = "rgba(35, 64, 104,0.55)"; ctx.lineWidth = 0.6; ctx.beginPath(); this.path(this.borders); ctx.stroke();
+
+      // atmosphere and ocean
+      let g = ctx.createRadialGradient(cx, cy, R * 0.94, cx, cy, R * 1.16);
+      g.addColorStop(0, "rgba(96,170,255,.55)"); g.addColorStop(.35, "rgba(70,140,255,.2)"); g.addColorStop(1, "rgba(60,120,255,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.16, 0, TAU); ctx.fill();
+      g = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.45, R * 0.05, cx, cy, R);
+      g.addColorStop(0, "#1b4587"); g.addColorStop(.55, "#0d2752"); g.addColorStop(1, "#071630");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+      if (this.borders) {
+        ctx.strokeStyle = "rgba(150,205,255,.2)"; ctx.lineWidth = 0.7; ctx.beginPath(); this.path(this.borders); ctx.stroke();
       }
+
+      // land as laser returns, brightest just behind the sweeping scan line
+      const scan = reduce ? 9 : ((t * 0.3) % 2.9) - 1.2;
+      if (this.land) {
+        const L = this.land, s = Math.max(1.1, R / 165), shade = [[], [], [], []], lit = [[], [], []];
+        const { cl, sl, cp, sp } = this;
+        for (let i = 0; i < L.length; i += 3) {
+          const a = L[i], b = L[i + 1], c = L[i + 2];
+          const z0 = c * cl - a * sl, z = b * sp + z0 * cp;
+          if (z < 0.04) continue;
+          const x = a * cl + c * sl, y = b * cp - z0 * sp;
+          const back = scan - x;
+          const list = back > 0 && back < 0.3 ? lit[back < 0.035 ? 0 : back < 0.13 ? 1 : 2] : shade[z > 0.72 ? 3 : z > 0.45 ? 2 : z > 0.2 ? 1 : 0];
+          list.push(cx + x * R, cy - y * R);
+        }
+        const put = (list, color, size) => { ctx.fillStyle = color; for (let i = 0; i < list.length; i += 2) ctx.fillRect(list[i] - size / 2, list[i + 1] - size / 2, size, size); };
+        put(shade[0], "#3472b8", s * 0.9); put(shade[1], "#4a9ae0", s * 1.1); put(shade[2], "#66bdf5", s * 1.25); put(shade[3], "#8ad6ff", s * 1.4);
+        put(lit[2], "#a6e6ff", s * 1.4); put(lit[1], "#c9f8f8", s * 1.5); put(lit[0], "#ffffff", s * 1.7);
+      }
+
+      // lines of light to the home beacon
+      ctx.lineCap = "round";
+      for (const a of this.arcs) {
+        const P = a.pts.map((v) => { const q = this.view(v); return [cx + q[0] * R, cy - q[1] * R, q[2] > 0 || q[0] * q[0] + q[1] * q[1] > 1]; });
+        ctx.strokeStyle = "rgba(255,205,110,.2)"; ctx.lineWidth = 1; ctx.beginPath();
+        for (let i = 1; i < P.length; i++) if (P[i][2] && P[i - 1][2]) { ctx.moveTo(P[i - 1][0], P[i - 1][1]); ctx.lineTo(P[i][0], P[i][1]); }
+        ctx.stroke();
+        if (reduce) continue;
+        const n = P.length - 1, head = ((t / (2.6 + a.d * 1.6) + a.phase) % 1.35) * n, tail = Math.max(4, n * 0.28);
+        for (let i = Math.max(1, Math.ceil(head - tail)); i <= Math.min(n, head); i++) {
+          if (!P[i][2] || !P[i - 1][2]) continue;
+          ctx.strokeStyle = `rgba(255,226,160,${(0.9 * (1 - (head - i) / tail)).toFixed(3)})`; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(P[i - 1][0], P[i - 1][1]); ctx.lineTo(P[i][0], P[i][1]); ctx.stroke();
+        }
+      }
+
       // visitors
-      const center = [-this.rot[0], -this.rot[1]];
-      const t = this.t || 0;
       this.onscreen = [];
+      ctx.globalCompositeOperation = "lighter";
       for (let i = 0; i < this.points.length; i++) {
-        const p = this.points[i];
-        if (d3.geoDistance([p.lon, p.lat], center) > Math.PI / 2 - 0.12) continue;   // hide dots right at the edge
-        const [x, y] = this.proj([p.lon, p.lat]);
-        const r = this.radiusOf(p);
-        const pulse = reduce ? 1 : 1 + 0.25 * Math.sin(t * 2 + i * 1.7);
-        ctx.fillStyle = "rgba(255,206,98,0.35)"; ctx.beginPath(); ctx.arc(x, y, r * 2.1 * pulse, 0, 2 * Math.PI); ctx.fill();
-        ctx.fillStyle = p === this.hover ? "#fff3cf" : "#f6b93b"; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
-        ctx.strokeStyle = "rgba(92,56,0,0.55)"; ctx.lineWidth = 1; ctx.stroke();
+        const p = this.points[i], q = this.view(p.v);
+        if (q[2] < 0.1) continue;                       // hide lights right at the edge
+        const x = cx + q[0] * R, y = cy - q[1] * R, r = this.radiusOf(p);
+        const halo = r * 3.4 * (reduce ? 1 : 1 + 0.18 * Math.sin(t * 2 + i * 1.7));
+        const atHome = p.v[0] * homeV[0] + p.v[1] * homeV[1] + p.v[2] * homeV[2] > 0.9995;
+        ctx.globalAlpha = atHome ? 0.25 : 0.75; ctx.drawImage(this.gold, x - halo, y - halo, halo * 2, halo * 2);
         this.onscreen.push({ p, x, y, r });
       }
-      // light from the top left
-      g = ctx.createRadialGradient(cx - R * 0.45, cy - R * 0.5, 0, cx, cy, R * 1.05);
-      g.addColorStop(0, "rgba(255,255,255,0.10)"); g.addColorStop(0.5, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(0,0,0,0.25)");
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.fill();
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+      for (const o of this.onscreen) {
+        ctx.fillStyle = o.p === this.hover ? "#ffffff" : "#ffc04d"; ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, TAU); ctx.fill();
+        ctx.fillStyle = "rgba(255,250,230,.95)"; ctx.beginPath(); ctx.arc(o.x, o.y, o.r * 0.42, 0, TAU); ctx.fill();
+      }
+
+      // light from the top left, then the edge of the atmosphere
+      g = ctx.createRadialGradient(cx - R * 0.45, cy - R * 0.5, 0, cx, cy, R * 1.02);
+      g.addColorStop(0, "rgba(190,225,255,.12)"); g.addColorStop(.5, "rgba(20,50,110,0)"); g.addColorStop(1, "rgba(3,12,36,.45)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+      ctx.strokeStyle = "rgba(140,205,255,.5)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+
+      // home beacon
+      const q = this.view(homeV);
+      if (q[2] > 0.12) {
+        const x = cx + q[0] * R, y = cy - q[1] * R, f = Math.max(0.7, Math.min(1.1, R / 250));
+        ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.7; ctx.drawImage(this.cyan, x - 18 * f, y - 18 * f, 36 * f, 36 * f); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+        for (let k = 0; k < (reduce ? 1 : 2); k++) {
+          const u = reduce ? 0.5 : (t * 0.45 + k * 0.5) % 1;
+          ctx.strokeStyle = `rgba(150,240,255,${(0.9 * (1 - u)).toFixed(3)})`; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x, y, (5 + 20 * u) * f, 0, TAU); ctx.stroke();
+        }
+        ctx.fillStyle = "#e9fdff"; ctx.beginPath(); ctx.arc(x, y, 3.6 * f, 0, TAU); ctx.fill();
+        const size = Math.round(12 + 2 * f);
+        ctx.font = `600 ${size}px "Bricolage Grotesque", "Segoe UI", sans-serif`;
+        const tw = ctx.measureText(HOME.label).width, bx = x + 16 * f, by = y - 30 * f;
+        ctx.globalAlpha = Math.min(1, (q[2] - 0.12) * 4);
+        ctx.fillStyle = "rgba(6,18,42,.82)"; ctx.strokeStyle = "rgba(150,230,255,.45)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.roundRect(bx, by - size * 0.5, tw + 18, size + 11, 9); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#e6f7ff"; ctx.textBaseline = "middle"; ctx.fillText(HOME.label, bx + 9, by + 6);
+        ctx.globalAlpha = 1;
+      }
     }
     bindPointer() {
       const c = this.canvas;
@@ -156,6 +259,19 @@
       extra.textContent = s.total
         ? `from ${fmt.format(s.countries)} ${s.countries === 1 ? "country" : "countries"} since ${niceDay(s.since)}`
         : "Counting has just started.";
+      document.getElementById("v-word").textContent = s.total === 1 ? "visit" : "visits";
+      const top = document.getElementById("v-top"), list = (s.top || []).slice(0, 5);
+      if (list.length) {
+        const max = Math.max(...list.map((c) => c.n));
+        top.replaceChildren(...list.map((c) => {
+          const li = document.createElement("li"), name = document.createElement("span"), bar = document.createElement("i"), n = document.createElement("b");
+          name.textContent = country(c.cc); n.textContent = fmt.format(c.n);
+          bar.style.setProperty("--p", Math.max(4, Math.round(100 * c.n / max)) + "%");
+          li.append(name, bar, n);
+          return li;
+        }));
+        top.hidden = false;
+      }
       globe.setPoints(s.points);
       homeBox.classList.add("ready");
       dispatchEvent(new CustomEvent("visitors:summary", { detail: s }));

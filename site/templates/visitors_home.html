@@ -3,13 +3,14 @@
   <div class="wrap vhome">
     <div class="vhome-text">
       <h2 id="visitors-h">Visitors around the world</h2>
-      <p class="vhome-count"><strong id="v-total">–</strong> visits <span aria-hidden="true">·</span> <strong id="v-today">–</strong> today</p>
+      <p class="vhome-count"><strong id="v-total">–</strong> <span id="v-word">visits</span> <span aria-hidden="true">·</span> <strong id="v-today">–</strong> today</p>
       <p class="vhome-extra" id="v-extra">&nbsp;</p>
-      <p>Every gold light is a place someone opened this site from. Drag the globe to spin it.</p>
-      <a class="btn gold" href="/visitors/">View the visitor map <span aria-hidden="true">»</span></a>
+      <ul class="vtop" id="v-top" aria-label="Countries with the most visits" hidden></ul>
+      <p>The land is drawn as laser points, like my forest scans. Each gold light is a place someone opened this site, with a line back to Orono, Maine. Drag to turn it.</p>
+      <a class="btn gold" href="/visitors/">See the full visitor map <span aria-hidden="true">→</span></a>
     </div>
     <div class="vglobe-box">
-      <canvas id="visit-globe" class="vglobe" role="img" aria-label="Spinning globe with gold dots where visitors come from"></canvas>
+      <canvas id="visit-globe" class="vglobe" role="img" aria-label="Turning globe made of points, with gold lights where visitors come from and lines leading to Orono, Maine"></canvas>
     </div>
   </div>
 </section>
