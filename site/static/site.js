@@ -268,3 +268,12 @@
     requestAnimationFrame(step);
   }).catch(() => {});
 })();
+
+// Behind the page: Katahdin everywhere, with Everest fading in for the sections marked data-backdrop="everest"
+(() => {
+  const marks = [...document.querySelectorAll('[data-backdrop="everest"]')], root = document.documentElement;
+  if (!marks.length || !("IntersectionObserver" in window)) return;
+  const near = new IntersectionObserver((seen) => { if (seen.some((e) => e.isIntersecting)) { near.disconnect(); root.classList.add("everest-ready"); } }, { rootMargin: "1500px 0px" });
+  const on = new Set(), io = new IntersectionObserver((seen) => { seen.forEach((e) => (e.isIntersecting ? on.add(e.target) : on.delete(e.target))); root.classList.toggle("everest-on", on.size > 0); }, { rootMargin: "-45% 0px -45% 0px" });
+  marks.forEach((m) => { near.observe(m); io.observe(m); });
+})();

@@ -949,3 +949,19 @@ body.lb-open, body.pal-open { overflow: hidden; }
 .more-co { margin-top: 44px; max-width: 980px; }
 .more-co h3 { font-size: 1.5rem; margin-bottom: 10px; }
 .more-co p { margin: 0; color: var(--ink-soft); font-size: 1.06rem; line-height: 1.75; }
+
+/* Photographs behind the page: Katahdin, and Everest for the journey sections */
+:root { --veil: rgba(249, 250, 252, .80); --veil-tint: rgba(226, 237, 251, .45); }
+[data-theme="dark"] { --veil: rgba(13, 21, 34, .58); --veil-tint: rgba(13, 22, 37, .34); --ink-soft: #c3cede; }
+:root:not([data-theme="dark"]) { --ink-soft: #3f4b5d; }
+.backdrop { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; background: var(--paper); }
+.backdrop i { position: absolute; inset: 0; background: center / cover no-repeat; }
+.bd-maine { background-image: url("/images/scene/bg-katahdin.webp") !important; }
+.bd-everest { opacity: 0; transition: opacity 1.1s ease; background-position: 40% 50% !important; }
+.everest-ready .bd-everest { background-image: url("/images/scene/bg-everest.webp") !important; }
+.everest-on .bd-everest { opacity: 1; }
+.backdrop::after { content: ""; position: absolute; inset: 0; background: var(--veil); transition: background .3s; }
+.band.tint, .pchapter:nth-child(even) { background: var(--veil-tint); }
+@media (max-width: 700px) { .bd-maine { background-image: url("/images/scene/bg-katahdin-small.webp") !important; } }
+@media (prefers-reduced-motion: reduce) { .bd-everest { transition: none; } }
+@media print { .backdrop { display: none; } }
