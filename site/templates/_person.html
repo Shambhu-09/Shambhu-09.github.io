@@ -7,7 +7,7 @@
   <div class="pbody">
     <span class="ptag">{{ p.tag }}</span>
     <h3>{{ p.name }}</h3>
-    <p class="ptitle">{{ p.title }}</p>
+    {% if p.title %}<p class="ptitle">{{ p.title }}</p>{% endif %}
     {% if p.text %}<p class="ptext">{{ p.text }}</p>{% endif %}
     {{ link }}
   </div>
@@ -18,7 +18,7 @@
     {{ photo }}
     <div>
       <h3>{{ p.name }}</h3>
-      <p class="ptitle">{{ p.title }}</p>
+      {% if p.title %}<p class="ptitle">{{ p.title }}</p>{% endif %}
     </div>
   </div>
   {% if p.text %}<p class="ptext">{{ p.text }}</p>{% endif %}
