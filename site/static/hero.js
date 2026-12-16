@@ -36,7 +36,7 @@
   const Craft = window.Craft;
   let pointerActive = false, lastMove = 0, faded = 0, t0 = performance.now(), last = t0;
   const photo = new Image(); photo.decoding = "async"; photo.src = (window.SITE_BASE || "") + "/images/scene/forest.webp";     // the same trees cut out: tells the laser where each tree is
-  const view = new Image(); view.decoding = "async"; view.src = (window.SITE_BASE || "") + "/images/scene/hero-trees.webp";   // the photograph itself
+  const view = new Image(); view.decoding = "async"; view.src = (window.SITE_BASE || "") + "/images/scene/hero-dusk.webp";   // the photograph itself
   const PH = { w: 1900, h: 634, shore: 583, tallest: 595 };   // in the photo's own pixels: the waterline, and the tallest tree above it
 
   // Small deterministic random generator so the forest is the same on every visit.
@@ -71,7 +71,7 @@
     ground = top + PV.shore * s;
     const make = (k) => { const c = document.createElement("canvas"); c.width = Math.ceil(W * k); c.height = Math.ceil(H * k); const x = c.getContext("2d", { willReadFrequently: k === 1 }); x.setTransform(k, 0, 0, k, 0, 0); return [c, x]; };
     const [pic, p] = make(dpr); p.imageSmoothingQuality = "high"; p.drawImage(view, left, top, w, h);
-    if (dark) { p.globalCompositeOperation = "source-atop"; p.fillStyle = "rgba(8,20,13,.3)"; p.fillRect(0, 0, W, H); }
+    if (dark) { p.globalCompositeOperation = "source-atop"; p.fillStyle = "rgba(6,16,38,.12)"; p.fillRect(0, 0, W, H); }
     p.globalCompositeOperation = "destination-out"; fade(p, top); woods = pic;
     const [, m] = make(1); m.drawImage(photo, left, top + PV.cut * s, w, PV.cutH * s);
     const cw = Math.ceil(W), ch = Math.ceil(H), d = m.getImageData(0, 0, cw, ch).data, gy = groundY();
@@ -104,8 +104,8 @@
   function fade(x, top) {
     if (W > 760) {
       const a = edge(), b = a + 0.22, g = x.createLinearGradient(0, 0, W * b, 0);
-const from = a - 0.1; g.addColorStop(0, "rgba(0,0,0,1)");
-      for (let k = 0; k <= 16; k++) { const t = k / 16, e = t * t * t * (t * (t * 6 - 15) + 10); g.addColorStop(Math.min(1, (from + (b - from) * t) / b), `rgba(0,0,0,${1 - e})`); }
+const from = a - 0.1; g.addColorStop(0, "rgba(0,0,0,.93)");
+      for (let k = 0; k <= 16; k++) { const t = k / 16, e = t * t * t * (t * (t * 6 - 15) + 10); g.addColorStop(Math.min(1, (from + (b - from) * t) / b), `rgba(0,0,0,${(1 - e) * 0.93})`); }
       x.fillStyle = g; x.fillRect(0, 0, W * b, H);
       mist(x, Math.min(150, H * 0.2));
     } else {

@@ -8,7 +8,7 @@
   const pop = document.getElementById("atlas-pop");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const onlyTalks = Boolean(window.MAP_ONLY_TALKS);
-  const COLORS = { Talk: "#b58b45", Fieldwork: "#234734", Study: "#7bac90", Visited: "#b98ac0" };
+  const COLORS = { Talk: "#e9a92c", Fieldwork: "#5f9e6e", Study: "#5fa8c8", Visited: "#b98ac0" };
   // rings must run clockwise for d3-geo, otherwise the box means "everything except this box"
   const box = (w, s, e, n) => ({ type: "Polygon", coordinates: [[[w, s], [w, n], [e, n], [e, s], [w, s]]] });
   const REGIONS = {

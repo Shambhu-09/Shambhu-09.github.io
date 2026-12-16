@@ -21,7 +21,7 @@
   <p class="hero-bar"><span>Demo laser scan over my photo of the forest below Katahdin, Maine</span><button type="button" class="motion-btn"><i aria-hidden="true"></i><span>Pause animations</span></button></p>
 </section>
 
-<section class="band wood about" aria-labelledby="about-h">
+<section class="band wood about" data-bg="spruce" aria-labelledby="about-h">
   <span class="sprig right" aria-hidden="true"></span>
   <div class="wrap intro">
     <figure class="portrait">
@@ -38,7 +38,7 @@
   <div class="treeline" aria-hidden="true"></div>
 </section>
 
-<section class="band deep" id="research" aria-labelledby="themes-h">
+<section class="band deep" data-bg="katahdin" id="research" aria-labelledby="themes-h">
   <div class="wrap">
     <div class="section-head">
       <h2 id="themes-h">Selected research</h2>
@@ -61,9 +61,9 @@
   </div>
 </section>
 
-<figure class="photo-break after-deep"><img src="/images/scene/band-katahdin.webp" alt="Chimney Pond and the mountain walls of Katahdin, Maine, in autumn" width="2000" height="877" loading="lazy"></figure>
+<div class="window" data-bg="katahdin" role="img" aria-label="Katahdin, Maine, above its pond at dusk"></div>
 
-<section class="band wood" aria-labelledby="demo-h">
+<section class="band wood" data-bg="cirque" aria-labelledby="demo-h">
   <span class="sprig left" aria-hidden="true"></span>
   <div class="wrap cloud-sec" id="lidar-3d">
     <div class="cloud-head">
@@ -100,7 +100,9 @@
   </div>
 </section>
 
-<section class="band wood" aria-labelledby="pubs-h">
+<div class="window" data-bg="everest" role="img" aria-label="Last light on Mount Everest, Nepal"></div>
+
+<section class="band wood" data-bg="everest" aria-labelledby="pubs-h">
   <span class="sprig right" aria-hidden="true"></span>
   <div class="wrap">
     <div class="section-head"><h2 id="pubs-h">Recent publications</h2><p>The newest papers and preprints. The full list has {{ counts.scholarly }}.</p></div>
@@ -113,7 +115,7 @@
   </div>
 </section>
 
-<section class="band wood contact" id="contact">
+<section class="band wood contact" data-bg="ridge" id="contact">
   <div class="wrap contact-grid">
     <div>
     <h2>Let's talk forests.</h2>

@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 W, H = 1200, 630
 PAD = 80
-INK, SOFT, GOLD, MINT = (255, 253, 244), (188, 195, 180), (210, 169, 95), (163, 204, 174)
+INK, SOFT, GOLD, MINT = (255, 255, 255), (170, 182, 200), (242, 190, 85), (131, 180, 249)
 VERSION = "2"  # bump to redraw every image after a design change
 
 
@@ -64,8 +64,8 @@ class ShareImages:
         return lines
 
     def _background(self) -> Image.Image:
-        base = Image.new("RGB", (W, H), (16, 32, 23))
-        glow = Image.new("RGB", (W, H), (44, 84, 60))
+        base = Image.new("RGB", (W, H), (9, 20, 34))
+        glow = Image.new("RGB", (W, H), (39, 67, 107))
         mask = ImageOps.invert(Image.radial_gradient("L")).resize((1700, 1300)).crop((150, 230, 150 + W, 230 + H))
         img = Image.composite(glow, base, mask.point(lambda v: int(v * 0.95)))
         # faint contour rings, like a topographic map, in the top-right corner
@@ -104,7 +104,7 @@ class ShareImages:
         with Image.open(photo) as im:
             im = ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (W, H), centering=(0.5, 0.45))
         # dark forest-green wash, strongest on the left where the title sits
-        shade = Image.new("RGB", (W, H), (16, 32, 23))
+        shade = Image.new("RGB", (W, H), (9, 20, 34))
         ramp = Image.linear_gradient("L").rotate(-90, expand=True).resize((W, H))  # 255 on the left -> 0 on the right
         mask = ramp.point(lambda v: int(120 + v * 0.47))                           # 120..240 of 255
         return Image.composite(shade, im, mask)
@@ -117,7 +117,7 @@ class ShareImages:
         # header: monogram + name
         d.ellipse((PAD, 62, PAD + 58, 120), fill=MINT)
         mono = self._font("bricolage.woff2", 24, 800)
-        d.text((PAD + 29, 91), self.initials, font=mono, fill=(18, 26, 21), anchor="mm")
+        d.text((PAD + 29, 91), self.initials, font=mono, fill=(16, 25, 38), anchor="mm")
         d.text((PAD + 76, 74), self.name, font=self._font("bricolage.woff2", 28, 700), fill=INK)
         d.text((PAD + 76, 106), self.role, font=self._font("bricolage.woff2", 22, 500), fill=SOFT)
 
@@ -155,7 +155,7 @@ class ShareImages:
         if sub_lines:
             y += 24
             for ln in sub_lines:
-                d.text((PAD, y), ln, font=sf, fill=(220, 222, 208))
+                d.text((PAD, y), ln, font=sf, fill=(202, 211, 225))
                 y += 38
 
         # footer: gold rule + address

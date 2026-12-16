@@ -273,3 +273,35 @@
   }));
   label();
 })();
+
+// The photograph behind the page follows the section in the middle of the screen
+(() => {
+  const box = document.querySelector(".backdrop"); if (!box) return;
+  const layers = Object.fromEntries([...box.children].map((el) => [el.dataset.bg, el])), small = innerWidth < 760 && innerHeight > innerWidth;
+  const load = (name) => {
+    const el = layers[name]; if (el.ready) return el.ready;
+    const url = `${window.SITE_BASE || ""}/images/scene/night-${name}${small ? "-s" : ""}.webp`, img = new Image(); img.src = url;
+    return el.ready = (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => { el.style.backgroundImage = `url(${url})`; });
+  };
+  let now = null, want = null, timer = 0;
+  const show = (name) => {
+    if (!layers[name] || name === want) return; want = name;
+    load(name).then(() => {
+      if (want !== name || now === name) return;
+      Object.values(layers).forEach((el) => el.classList.remove("was", "on"));
+      if (now) layers[now].classList.add("was");
+      void box.offsetWidth; layers[name].classList.add("on"); now = name;
+      clearTimeout(timer); timer = setTimeout(() => Object.values(layers).forEach((el) => el.classList.remove("was")), 1300);
+    });
+  };
+  show(box.dataset.first);
+  const parts = [...document.querySelectorAll("main [data-bg]")]; if (!parts.length) return;
+  const pick = () => {
+    const mid = innerHeight * 0.55; let name = box.dataset.first;
+    for (const p of parts) if (p.getBoundingClientRect().top < mid) name = p.dataset.bg;
+    show(name);
+  };
+  let due = 0; addEventListener("scroll", () => { if (!due) due = requestAnimationFrame(() => { due = 0; pick(); }); }, { passive: true });
+  addEventListener("resize", pick); pick();
+  addEventListener("load", () => setTimeout(() => new Set(parts.map((p) => p.dataset.bg)).forEach(load), 1500));
+})();
