@@ -1086,8 +1086,6 @@ main { position: relative; isolation: isolate; overflow-x: clip; }
 @media (max-width: 760px) { .sprig.top { display: none; } .sprig { --v: 70px; } }
 
 /* dark only; the opening scene is forest from edge to edge, with firs in front */
-.fir-front { position: absolute; left: 0; right: 0; bottom: 0; z-index: 0; height: clamp(120px, 12.5vw, 240px); background: url(/images/scene/fir-front.webp) 50% 100% / auto 100% repeat-x; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 33%, #000 60%); mask-image: linear-gradient(90deg, transparent 33%, #000 60%); }
-@media (max-width: 760px) { .fir-front { height: 120px; -webkit-mask-image: none; mask-image: none; } }
 
 /* ---------- behind the page: Katahdin and Mount Everest at dusk. One photograph at a time, held still while the page moves over it ---------- */
 html { background: var(--paper); }
@@ -1148,10 +1146,8 @@ main + .grove { margin-top: 0; }
 [data-theme="light"] .ground-card { background: rgba(255, 255, 255, .95); }
 [data-theme="light"] .band.tint, [data-theme="light"] .pchapter:nth-child(even) { background: rgba(200, 220, 245, .3); }
 [data-theme="light"] .treeline { background-image: url(/images/scene/treeline-day.webp); }
-[data-theme="light"] .fir-front { background-image: url(/images/scene/fir-front-day.webp); -webkit-mask-image: linear-gradient(90deg, transparent 43%, #000 66%); mask-image: linear-gradient(90deg, transparent 43%, #000 66%); }
 [data-theme="light"] .ground-bg { filter: none; }
 [data-theme="light"] .ground::after { display: none; }
 [data-theme="light"] .btn:not(.ghost):not(.gold) { color: #fff; }
 [data-theme="light"] .grove::before { display: none; }
 [data-theme="light"] .bento-card, [data-theme="light"] .groups a { border-color: rgba(28, 95, 184, .16); }
-@media (max-width: 760px) { [data-theme="light"] .fir-front { -webkit-mask-image: none; mask-image: none; } }
