@@ -13,7 +13,7 @@ Content stays where it always was:
     _talks/          talks and posters
     _posts/          essays / blog posts
     _teaching/       teaching
-    _pages/cv.md     CV text
+    _data/awards.yml grants and awards
     _data/site.yml   name, tagline, links, research themes, journey
     _data/gallery.yml  photo albums
     _data/places.yml   map coordinates for talk locations
@@ -187,23 +187,6 @@ def outlet_name(venue: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# CV
-# ---------------------------------------------------------------------------
-def load_cv() -> list[dict]:
-    """Split _pages/cv.md into its sections (headings underlined with ======)."""
-    body = read_doc(ROOT / "_pages" / "cv.md")["_body"]
-    body = LIQUID.sub("", body)
-    parts = re.split(r"^(.+)\n=+\s*$", body, flags=re.M)
-    sections = []
-    for i in range(1, len(parts), 2):
-        title = parts[i].strip().title().replace("&", "and").replace("And", "and")
-        content = parts[i + 1]
-        content = re.sub(r"<ul>\s*</ul>|<br>|<a [^>]*btn[^>]*>.*?</a>", "", content, flags=re.S).strip()
-        sections.append({"title": title, "html": md_to_html(content) if content else "", "key": slugify(title)})
-    return sections
-
-
-# ---------------------------------------------------------------------------
 # Images: shrink big photos, keep the same file names so every old link works
 # ---------------------------------------------------------------------------
 RASTER = {".jpg", ".jpeg", ".png", ".webp"}
@@ -358,31 +341,12 @@ def build_news(pubs: list[dict], posts: list[dict], talks: list[dict]) -> list[d
     return sorted(news, key=lambda n: n["date"], reverse=True)
 
 
-AWARD = re.compile(r"^\*\s+\*\*(?P<year>[\d\-–]+):\s*(?P<title>.+?)\*\*,?\s*(?P<rest>.*)$")
-MONEY = re.compile(r"\(([^()]*(?:\$|NRs|JPY|£|€|%)[^()]*)\)\s*\.?\s*$")
-
-
 def load_awards() -> list[dict]:
-    """Reads the "Awards & Grants" list from _pages/cv.md, so the CV and the Awards page always match."""
-    body = read_doc(ROOT / "_pages" / "cv.md")["_body"]
-    m = re.search(r"^AWARDS[^\n]*\n=+\s*\n(.*?)(?=^\S[^\n]*\n=+\s*$)", body, flags=re.M | re.S)
-    if not m:
-        return []
-    awards = []
-    for line in m.group(1).splitlines():
-        a = AWARD.match(line.strip())
-        if not a:
-            continue
-        title, rest = a.group("title").strip(), a.group("rest").strip()
-        money = MONEY.search(rest)
-        amount = re.sub(r"^NRs[.:]?\s*", "NRs ", money.group(1).strip()) if money else ""
-        org = (rest[: money.start()] if money else rest).strip().rstrip(".,").strip()
-        t = title.lower()
-        kind = ("Fellowship" if re.search(r"fellowship|scholarship", t) else
-                "Award" if re.search(r"award|place|runner|prize|competition", t) else
-                "Grant" if re.search(r"grant|fund", t) else "Award")
-        awards.append({"year": a.group("year"), "title": title, "org": org, "amount": amount, "kind": kind})
-    return awards
+    """Grants and awards from _data/awards.yml (the Awards page)."""
+    path = ROOT / "_data" / "awards.yml"
+    rows = (yaml.safe_load(path.read_text(encoding="utf-8")) or []) if path.exists() else []
+    return [{"year": str(a.get("year", "")), "title": a.get("title", ""), "org": a.get("org", ""),
+             "amount": a.get("amount", ""), "kind": a.get("kind", "Award")} for a in rows]
 
 
 def load_people() -> dict | None:
@@ -605,7 +569,7 @@ def main() -> None:
     env.filters["enc"] = encode_path
     env.filters["month"] = lambda d: d.strftime("%B %Y")
     env.filters["nice"] = lambda d: d.strftime("%b %-d, %Y")
-    env.globals.update(cv_pdf_ok=(ROOT / str(site.get("cv_pdf", "")).lstrip("/")).is_file(), site=site, year=date.today().year, thumbs=thumbs, base=BASE, people=people, linkedin=linkedin,
+    env.globals.update(site=site, year=date.today().year, thumbs=thumbs, base=BASE, people=people, linkedin=linkedin,
                        asset_version=hashlib.sha1(b"".join(p.read_bytes() for p in sorted((THEME / "static").glob("*.*")) if p.is_file())).hexdigest()[:8])
 
     shares = ShareImages(THEME, ROOT / ".cache" / "og", ROOT / str(site.get("portrait", "")).lstrip("/"),
@@ -672,8 +636,6 @@ def main() -> None:
     if photo_count:
         render("gallery.html", "/photographs/", title="Gallery", gallery=gallery, photo_count=photo_count,
                description=f"{photo_count} photos from forests in Maine, fields in Nepal, the lab, conferences and days outside.")
-    render("cv.html", "/cv/", title="CV", sections=load_cv(),
-           description="Education, research experience, publications, awards and skills. Forest remote sensing researcher at the University of Maine.", pubs=pubs, talks=talks, teaching=teaching)
     for p in pubs:
         render("item.html", p["url"], title=p["title"], item=p, section=("Publications", "/writing/"), share=True)
     for t in talks:
@@ -727,7 +689,7 @@ def main() -> None:
     index += [{"title": t["title"], "url": t["url"], "kind": "Teaching", "year": t["date"].year,
                "text": " ".join([t["title"], t["venue"]]).lower()} for t in teaching]
     index += [{"title": label, "url": url, "kind": "Page", "year": "", "text": label.lower()} for label, url in
-              [("Research", "/publications/"), ("Publications", "/writing/"), ("CV", "/cv/"),
+              [("Research", "/publications/"), ("Publications", "/writing/"),
                ("Can you beat the Random Forest? (game)", "/#biomass-game")]
               + ([("Talks", "/talks/")] if talks else []) + ([("Teaching", "/teaching/")] if teaching else [])
               + ([("Gallery", "/photographs/")] if photo_count else [])

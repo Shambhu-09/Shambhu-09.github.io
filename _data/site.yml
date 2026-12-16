@@ -14,7 +14,6 @@ email: shambhu.katel@maine.edu
 portrait: /images/profile.jpg        # headshot, used in link previews and for search engines
 home_photo: /images/home-photo.jpg   # the photo beside the introduction on the home page
 home_photo_alt: Shambhu Katel outside the stadium at the FIFA World Cup 2026
-cv_pdf: /files/Katel_CV.pdf
 links:
   - {label: Google Scholar, url: "https://scholar.google.com/citations?user=fa235RAAAAAJ"}
   - {label: ResearchGate, url: "https://www.researchgate.net/profile/Shambhu-Katel"}
@@ -30,7 +29,6 @@ bluesky: ""
 nav:
   - label: About
     children:
-      - {label: "CV", url: "/cv/", note: "Education, positions and awards"}
       - {label: "People", url: "/people/", note: "Mentors and collaborators"}
       - {label: "Awards", url: "/awards/", note: "Grants, selections and honors", needs: awards}
       - {label: "News", url: "/news/", note: "Latest papers and updates"}
