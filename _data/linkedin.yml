@@ -1,0 +1,16 @@
+# Posts shown on the LinkedIn page (/linkedin/), in this order. Nothing is loaded from LinkedIn:
+# each card uses a picture from images/ and the post's words, with a link to the real post.
+#   id:    open the post on LinkedIn, choose "Embed this post", copy the part like urn:li:ugcPost:123...
+#   image: a picture from images/ (optional)      note: a small line under the picture (optional)
+profile: https://www.linkedin.com/in/shambhukatel/
+followers: more than 21,000 people   # December 2026
+posts:
+  - {id: "urn:li:ugcPost:7364124285025628161", date: 2025-08-21, title: "Flying a drone with LiDAR", image: /images/lidar/drone-takeoff.jpg, note: "Illustration. The real video is on LinkedIn.", text: "Flying through the canopy, LiDAR sees what eyes can't.", button: "Watch the real video"}
+  - {id: "urn:li:ugcPost:7510814558580963568", date: 2026-09-29, title: "One color for every tree", image: /images/lidar/lidar-trees.jpg, note: "Simulated point cloud", text: "A closer look at forest structure through LiDAR."}
+  - {id: "urn:li:ugcPost:7458294653436481536", date: 2026-05-07, title: "Inside LiDAR point clouds", image: /images/lidar/lidar-plot.jpg, note: "Simulated forest plot with 26 numbered trees", text: "Millions of points transformed into spatial patterns that help us better understand structure, variation, and complexity across landscapes."}
+  - {id: "urn:li:ugcPost:7527447514904625152", date: 2026-11-14, title: "Master's thesis defended", image: /images/defense/defense-03.jpg, position: "50% 70%", text: "From late nights to this proud moment. One chapter completed, another begins."}
+  - {id: "urn:li:ugcPost:7525840450226884610", date: 2026-11-10, title: "NEMO & SOMENS talk", image: /images/nemo-somens/nemo-somens-02.jpg, text: "A valuable experience to share my research, exchange ideas, and learn from researchers and professionals working in forest inventory, remote sensing, and forest mensuration."}
+  - {id: "urn:li:ugcPost:7440506717949280257", date: 2026-03-19, title: "NESAF flash talk", image: /images/nesaf/nesaf-04.jpg, position: "50% 88%", text: "Presented my research at the 2026 NESAF Annual Winter Meeting in South Portland, Maine."}
+  - {id: "urn:li:share:7413735615667597312", date: 2026-01-05, title: "Measuring trees across Maine", image: /images/fieldwork/fieldwork-02.jpg, text: "Hands on forest science. We are part of a field team collecting detailed tree level measurements across Maine."}
+  - {id: "urn:li:ugcPost:7331081773461721089", date: 2025-05-21, title: "One dataset at a time", image: /images/fieldwork/fieldwork-01.jpg, position: "50% 35%", text: "Looking forward to the discoveries ahead, one dataset at a time."}
+  - {id: "urn:li:ugcPost:7323826382797520896", date: 2025-05-01, title: "Teaching Biology of Organisms", text: "It taught me more than I expected, not just about biology, but about patience, communication, and the joy of guiding others through discovery."}

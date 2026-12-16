@@ -1,0 +1,10 @@
+# News that isn't a paper or a talk: a new position, an award, a defense, a media mention...
+# Papers and talks appear in the news on their own.
+#
+# Add one line per item, newest anywhere (the site sorts them). "url" is optional.
+#   kind: news, award or media
+items:
+  - {date: 2026-11-13, kind: news, text: "Passed my MS thesis defense at the University of Maine", url: "/talks/2026-11-13-ms-thesis-defense/"}
+  - {date: 2026-06-30, kind: news, text: "Attended the Wheatland workshop on unoccupied aircraft systems in the forest environment, Orono, Maine"}
+  - {date: 2026-05-18, kind: news, text: "Attended the Maine Forest Carbon Workshop, Orono, Maine"}
+  - {date: 2025-01-15, kind: news, text: "Started an MS in Forest Resources at the University of Maine"}

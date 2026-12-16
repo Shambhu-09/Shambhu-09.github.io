@@ -1,0 +1,8 @@
+{% if people and people.all %}
+<a class="pstrip" href="/people/">
+  <span class="pstrip-faces" aria-hidden="true">
+    {% for p in people.all[:9] %}<span class="pface" data-accent="{{ p.accent }}">{{ p.initials }}{% if p.photo %}<img src="{{ p.photo|enc }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"{% if p.photo_position %} style="object-position: {{ p.photo_position }}"{% endif %}>{% endif %}</span>{% endfor %}
+  </span>
+  <span class="pstrip-text"><strong>The people I work with</strong> Advisors in Maine and Nepal, and the colleagues I write with <span aria-hidden="true">→</span></span>
+</a>
+{% endif %}

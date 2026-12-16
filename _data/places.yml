@@ -1,0 +1,45 @@
+# Coordinates for places on the map. Talk "location" values are matched to these names.
+# Add a city here when you add a talk in a new place, e.g.  Portland, Maine: [43.661, -70.255]
+Orono, Maine: [44.901, -68.672]
+Portland, Maine: [43.661, -70.255]
+South Portland, Maine: [43.633, -70.330]
+
+Gothgaun, Morang: [26.660, 87.400]
+
+# Places that are not talks (fieldwork, study) - shown with their own label.
+extra:
+  - {name: "Gothgaun, Morang, Nepal", latlng: [26.660, 87.400], kind: Study, text: "BSc in Agriculture (Hons.), G.P. Koirala College of Agriculture and Research Centre"}
+  - {name: "University of Maine, Orono", latlng: [44.901, -68.668], kind: Study, text: "MS in Forest Resources, Wheatland Geospatial Laboratory"}
+  - {name: "Howland Research Forest, Maine", latlng: [45.204, -68.740], kind: Fieldwork, text: "Repeat airborne laser scanning, 2012–2026, and field plots for biomass change"}
+  - {name: "Dwight B. Demeritt Forest, Maine", latlng: [44.925, -68.690], kind: Fieldwork, text: "Field plots and leaf-on / leaf-off laser scans for model validation"}
+  - {name: "Katahari, Morang, Nepal", latlng: [26.420, 87.300], kind: Fieldwork, text: "Leafminer insecticide trial on cucumber"}
+  - {name: "Jhapa, Nepal", latlng: [26.640, 87.900], kind: Fieldwork, text: "Yellow stem borer insecticide trial in rice"}
+  - {name: "Chitwan, Nepal", latlng: [27.680, 84.430], kind: Fieldwork, text: "Rice blast fungicide trials in a farmer's field"}
+  - {name: "Jumla, Karnali, Nepal", latlng: [29.270, 82.180], kind: Fieldwork, text: "Organic fertilizers for cabbage"}
+  - {name: "Sankhuwasabha, Nepal", latlng: [27.370, 87.220], kind: Fieldwork, text: "Botanical pesticides on large cardamom"}
+  - {name: "Saptari, Nepal", latlng: [26.620, 86.700], kind: Fieldwork, text: "Soil fertility survey and GIS maps"}
+  - {name: "Rajbiraj, Nepal", latlng: [26.540, 86.750], kind: Fieldwork, text: "Soil tests at the provincial soil and fertilizer laboratory, 2022"}
+  - {name: "Dhanusha, Nepal", latlng: [26.830, 86.030], kind: Fieldwork, text: "GPS and GIS soil fertility mapping"}
+  - {name: "Bardiya, Nepal", latlng: [28.300, 81.430], kind: Fieldwork, text: "Leaf color chart nitrogen management in spring rice"}
+  - {name: "Rolpa, Nepal", latlng: [28.380, 82.650], kind: Fieldwork, text: "Maize seed production survey"}
+  - {name: "Nawalpur, Nepal", latlng: [27.650, 84.100], kind: Fieldwork, text: "Seed priming of okra"}
+  - {name: "Dang, Nepal", latlng: [28.050, 82.490], kind: Fieldwork, text: "Fertilizers for cucumber"}
+
+  # Places I have visited
+  - {name: "Boston, Massachusetts", latlng: [42.358, -71.064], kind: Visited, text: "Beacon Hill in the snow, December 2025"}
+  - {name: "New York City", latlng: [40.713, -74.006], kind: Visited, text: "City days in 2026, and a World Cup match across the river"}
+  - {name: "Vermont", latlng: [44.260, -72.575], kind: Visited, text: "New England travels"}
+  - {name: "New Hampshire", latlng: [43.980, -71.480], kind: Visited, text: "New England travels"}
+  - {name: "Katahdin, Baxter State Park", latlng: [45.904, -68.921], kind: Visited, text: "Baxter Peak, Hamlin Peak and Chimney Pond, September 2026"}
+  - {name: "Acadia National Park", latlng: [44.328, -68.174], kind: Visited, text: "Sunrise on the coast, November 2026"}
+  - {name: "Borestone Mountain", latlng: [45.377, -69.404], kind: Visited, text: "June 2026"}
+  - {name: "Rockland Breakwater", latlng: [44.104, -69.078], kind: Visited, text: "August 2026"}
+  - {name: "Ogunquit", latlng: [43.249, -70.599], kind: Visited, text: "November 2026"}
+  - {name: "Nubble Light, York", latlng: [43.165, -70.593], kind: Visited, text: "November 2026"}
+  - {name: "Chicago, Illinois", latlng: [41.887, -87.635], kind: Visited, text: "Chicago River, August 2025"}
+
+# The journey drawn as moving arcs on the home-page map, in order. "place" must match a name above.
+route:
+  - {place: "Gothgaun, Morang, Nepal", label: "2017 · GPCAR, Nepal"}
+  - {place: "University of Maine, Orono", label: "2025 · University of Maine"}
+  - {place: "Howland Research Forest, Maine", label: "Now · Howland Forest"}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head wrap">
+  <h1>Publications</h1>
+  <p class="lede">{{ counts.scholarly }} publications so far{% if counts.citations %}, cited {{ counts.citations }} times{% endif %}: peer-reviewed papers, book chapters and preprints, written with {{ counts.coauthors }} co-authors. Newest first.</p>
+  <p class="follow">Follow new pieces:
+    <a href="/feed.xml"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="18.5" r="2.5"/><path d="M3 10.5a10.5 10.5 0 0 1 10.5 10.5h-3A7.5 7.5 0 0 0 3 13.5zM3 4a17 17 0 0 1 17 17h-3A14 14 0 0 0 3 7z"/></svg>RSS feed</a>
+    {% for l in site.links if l.label in ("ResearchGate", "ORCID", "Google Scholar") %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
+  </p>
+  <div class="filters" role="group" aria-label="Show">
+    {% set own = writing|rejectattr("kind", "equalto", "contribution")|list %}
+    {% set kinds = [("", "Everything"), ("first", "First author"), ("article", "Journal articles"), ("chapter", "Book chapters"), ("preprint", "Preprints"), ("conference", "Conference papers"), ("dataset", "Datasets"), ("thesis", "Theses"), ("essay", "Notes")] %}
+    {% for k, label in kinds %}
+    {% set n = own|length if not k else (own|selectattr("first")|list|length if k == "first" else own|selectattr("kind", "equalto", k)|list|length) %}
+    {% if n %}<button type="button" class="filter" data-filter="{{ k }}" aria-pressed="{{ 'true' if not k else 'false' }}">{{ label }} <span>{{ n }}</span></button>{% endif %}
+    {% endfor %}
+  </div>
+</section>
+<section class="wrap">
+  <ol class="entries" data-filterable>
+    {% for w in own %}
+    {% set label = {"article": "Peer-reviewed article", "chapter": "Book chapter", "preprint": "Preprint (in review)", "dataset": "Dataset", "conference": "Conference paper", "thesis": "Thesis", "oped": "Op-ed", "essay": "Note"}[w.kind] %}
+    <li class="entry{% if w.image or w.figure %} has-pic{% endif %}" data-kind="{{ w.kind }}{% if w.first %} first{% endif %}">
+      <span class="entry-year">{{ w.date.year }}</span>
+      {% include "_entry_pic.html" %}
+      <div class="entry-main">
+        <span class="entry-kind k-{{ w.kind }}">{{ label }}{% if w.first %} · First author{% endif %}{% if w.review %} · Review{% endif %}</span>
+        <a class="entry-title" href="{{ w.url }}">{{ w.title }}</a>
+        {% if w.kind != "essay" %}<span class="entry-venue">{{ w.venue }}</span>{% set p = w %}{% include "_cited.html" %}{% endif %}
+        <p class="entry-sum">{{ w.summary }}</p>
+      </div>
+      {% if w.link %}<a class="entry-out" href="{{ w.link }}" target="_blank" rel="noopener">{{ "Read thesis" if w.kind == "thesis" else ("Read chapter" if w.kind == "chapter" else ("Read preprint" if w.kind == "preprint" else "Open dataset" if w.kind == "dataset" else "Read paper")) }}</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}

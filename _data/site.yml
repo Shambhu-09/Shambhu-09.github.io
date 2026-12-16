@@ -1,0 +1,130 @@
+# Settings for the website (used by build.py). Edit this file to change the home page.
+name: Shambhu Katel
+short: Shambhu
+initials: SK
+surname: Katel
+role: Forest remote sensing scientist
+title: Shambhu Katel | Forest Remote Sensing and Biomass
+# The site's main address. Change this if you move the site to your own domain later.
+url: https://shambhu-09.github.io
+description: Forest remote sensing researcher at the University of Maine using airborne LiDAR and machine learning to estimate forest biomass and carbon, and how they change over time.
+tagline: I measure forests from the air. Airborne LiDAR and machine learning to estimate how much biomass Maine's forests hold, and how fast it changes.
+footer_line: Airborne LiDAR, forest biomass and carbon, from Nepal's farms to Maine's forests.
+email: shambhukatel07@gmail.com
+portrait: /images/profile.jpg
+cv_pdf: /files/Katel_CV.pdf
+links:
+  - {label: Google Scholar, url: "https://scholar.google.com/citations?user=fa235RAAAAAJ"}
+  - {label: ResearchGate, url: "https://www.researchgate.net/profile/Shambhu-Katel"}
+  - {label: ORCID, url: "https://orcid.org/0000-0001-6956-3934"}
+  - {label: LinkedIn, url: "https://www.linkedin.com/in/shambhukatel/"}
+  - {label: GitHub, url: "https://github.com/Shambhu-09"}
+# Visitor counter (globe on the home page + /visitors/ page). Off for now.
+# To switch it on, set up the small Cloudflare counter (visitors-counter/README.md) and paste its address here.
+visitors_api: ""
+# Bluesky handle for a "Bluesky" page. Leave it empty ("") to hide that page.
+bluesky: ""
+# Main menu. Items with "children" open a dropdown; "note" is the small line under each choice.
+# "needs: ..." hides a choice while that setting or list is empty.
+nav:
+  - label: About
+    children:
+      - {label: "CV", url: "/cv/", note: "Education, positions and awards"}
+      - {label: "People", url: "/people/", note: "Mentors and collaborators"}
+      - {label: "Awards", url: "/awards/", note: "Grants, selections and honors", needs: awards}
+      - {label: "News", url: "/news/", note: "Latest papers and updates"}
+      - {label: "Gallery", url: "/photographs/", note: "Photos from the field", needs: photos}
+      - {label: "LinkedIn", url: "/linkedin/", note: "Drone, LiDAR and field posts", needs: linkedin}
+      - {label: "Bluesky", url: "/bluesky/", note: "Short notes, live", needs: bluesky}
+      - {label: "Visitors", url: "/visitors/", note: "Readers around the world", needs: visitors_api}
+  - label: Research
+    children:
+      - {label: "Research themes", url: "/publications/", note: "What I work on and why"}
+      - {label: "All publications", url: "/writing/", note: "Papers, chapters and preprints"}
+      - {label: "First-author papers", url: "/writing/?show=first", note: "Papers I led"}
+      - {label: "Theses", url: "/writing/?show=thesis", note: "Master's and bachelor's"}
+      - {label: "Talks", url: "/talks/", note: "Conferences and posters", needs: talks}
+  - {label: "Teaching", url: "/teaching/", needs: teaching}
+  - {label: "Contact", url: "/#contact"}
+
+# Research themes shown on the home page and the Research page.
+# "papers" are words matched against publication titles; each paper goes to the first theme it matches.
+# "in_progress" lists unpublished work: keep it to a working title and a stage, no results.
+themes:
+  - title: Forest biomass from airborne LiDAR
+    short: Can laser scans from an airplane tell us how much wood and carbon a forest holds, even where no field plot sits underneath?
+    text: Airborne laser scanning (ALS) maps the height and structure of every patch of forest, but turning those point clouds into biomass normally needs field plots measured at exactly the same spot. My thesis builds Random Forest models that link public Forest Inventory and Analysis (FIA) tree records to ALS structure without that coregistration, trained across nine northeastern states and tested at Howland Research Forest and Dwight B. Demeritt Forest in Maine.
+    image: /images/fieldwork/fieldwork-05.jpg
+    image_alt: "A GNSS receiver on a tripod in a mossy spruce forest, with the field crew behind it"
+    papers: [DigiSylva]
+    in_progress:
+      - {title: "Coregistration-free calibration of airborne laser scanning biomass models with public FIA data (thesis Chapter 1)", stage: "Manuscript in preparation"}
+  - title: Watching forest carbon change
+    short: When the same forest is scanned again and again, how small a change in biomass can we really detect?
+    text: Howland Research Forest has been scanned by different aircraft and sensors from 2012 to 2026, in leaf-on and leaf-off seasons and at very different pulse densities. I apply biomass models to each scan and difference the predictions to track growth and loss, and test where the signal ends and sensor noise begins.
+    card_image: /images/fieldwork/fieldwork-01.jpg   # picture on the home page card
+    card_alt: "Setting up a GNSS receiver at a field plot in Howland Research Forest"
+    card_position: "50% 30%"
+    image: /images/drone-lidar-forest.jpg
+    image_alt: "Illustration of a drone scanning a forest with a laser"
+    papers: []
+    in_progress:
+      - {title: "Monitoring aboveground biomass change with repeat airborne laser scanning at Howland Research Forest (thesis Chapter 2)", stage: "Manuscript in preparation"}
+  - title: Crop pests, diseases and invasive plants
+    short: Field trials in Nepal on which treatments actually protect rice, maize, vegetables and cardamom.
+    text: Before forests, I worked on farms. With colleagues in Nepal I ran and analysed field trials of insecticides, fungicides and botanical pesticides against yellow stem borer, fall armyworm, leafminer, rice blast and Alternaria blight, and reviewed nematodes, desert locust, invasive Banmara weeds and how a changing climate shifts pests and diseases.
+    card_position: "50% 22%"
+    image: /images/rice/rice-03.jpg
+    image_alt: "Shambhu Katel checking rice panicles in a field in Nepal"
+    papers: [insecticide, fungicide, pesticides, nematodes, desert locust, banmara, plant diseases]
+  - title: Soils, nutrients and crop production
+    short: How fertilizers, soil fertility and nutrient management shape yields, mapped with GPS and GIS.
+    text: Experiments and surveys on organic and inorganic fertilizers, nitrogen management in rice and strawberry, seed priming and pinching, and GIS maps of soil fertility for municipalities in Nepal; plus a recent review of phosphorus across food and water systems. These GIS soil maps were my first step toward geospatial science.
+    image: /images/soil-lab/soil-lab-01.jpg
+    image_alt: "Shambhu Katel testing soil samples in a laboratory in Rajbiraj, Nepal"
+    papers: [fertiliz, soil, nitrogen, phosphorus, biofortification, seed priming, pinching, cucumber cultivars]
+  - title: Horticulture and climate-smart farming
+    short: Reviews and book chapters on strawberry, kiwifruit, salt-tolerant Salicornia and farming under climate change.
+    text: Reviews and book chapters on plant growth regulators and postharvest disorders in strawberry and kiwifruit, the salt-tolerant halophyte Salicornia, nanotechnology and climate-smart agriculture, plus oyster mushroom cultivation, beekeeping, finger millet, medicinal plants and the economics of maize seed and cereal imports in Nepal.
+    image: /images/strawberry/strawberry-02.jpg
+    image_alt: "Shambhu Katel beside rows of ripe strawberries in Nepal"
+    papers: [wheat genotypes, cereal, finger millet, mushroom, apiculture, strawberry, salicornia, climate smart, kiwifruit, nanotechnology, medicinal, maize seed]
+
+# Journey shown on the home page (oldest first). "photo" is optional.
+journey:
+  - {year: "2017", place: "Gothgaun, Morang, Nepal", text: "Started a BSc in Agriculture (Hons.) at G.P. Koirala College of Agriculture and Research Centre, Purbanchal University."}
+  - {year: "2021", place: "Soil surveyor", text: "Dug soil profiles and sampled fields across Nepal's hills for land resource maps. First peer-reviewed papers.", photo: /images/soil-survey/soil-survey-04.jpg}
+  - {year: "2022", place: "BSc thesis", text: "Tested insecticides against yellow stem borer in spring rice, and finished the degree.", photo: /images/rice/rice-04.jpg}
+  - {year: "2023", place: "Kamana Agriculture Solution", text: "Managing Director, running composting and waste-management training. Won seed funding from the International Republican Institute."}
+  - {year: "2025", place: "University of Maine", text: "Moved to Maine for an MS in Forest Resources, taught biology labs and began measuring forest plots.", photo: /images/fieldwork/fieldwork-06.jpg, photo_position: "50% 96%"}
+  - {year: "2026", place: "Orono, Maine", text: "Passed my MS thesis defense on November 13, on biomass models from airborne laser scanning.", photo: /images/defense/defense-03.jpg, photo_position: "50% 70%"}
+
+# Photos in the moving strip on the home page (any photo from images/).
+strip:
+  - /images/fieldwork/fieldwork-03.jpg
+  - /images/rice/rice-03.jpg
+  - /images/fieldwork/fieldwork-02.jpg
+  - /images/strawberry/strawberry-02.jpg
+  - /images/life/life-09.jpg
+  - /images/soil-survey/soil-survey-02.jpg
+  - /images/nesaf/nesaf-01.jpg
+  - /images/fieldwork/fieldwork-04.jpg
+  - /images/life/life-06.jpg
+  - /images/soil-lab/soil-lab-03.jpg
+  - /images/defense/defense-08.jpg
+  - /images/life/life-20.jpg
+
+# Labs and projects that list me, shown on the home page and the People page.
+groups:
+  - {name: "Wheatland Geospatial Laboratory", note: "Forest remote sensing, University of Maine", url: "https://umaine.edu/wheatland-lab/wgl-team/"}
+  - {name: "The Zhang Lab", note: "Plant physiology, University of Maine", url: "https://sites.google.com/view/the-zhang-lab/zhang-lab/lab-members"}
+  - {name: "DigiSylva", note: "Digital forest intelligence for the Northeast", url: "https://digisylva.com/pages/team-info.html"}
+
+# Methods and tools shown on the Research page.
+tools:
+  - title: Remote sensing and LiDAR
+    items: [Airborne laser scanning (ALS), Point cloud processing, Individual tree detection, Canopy height models, UAS / drones, NDVI and land cover classification]
+  - title: Data science and modeling
+    items: [Python (laspy, scipy, scikit-image, scikit-learn), Random Forest and machine learning, R, Model validation and transferability, Large datasets]
+  - title: Forest and field science
+    items: [FIA inventory data, Allometric biomass equations, Field plot measurement, ArcGIS Pro, Experimental design (RCBD), Soil sampling and analysis]

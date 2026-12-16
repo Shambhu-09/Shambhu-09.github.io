@@ -1,0 +1,109 @@
+# Mentors and collaborators, shown on the "People" page (/people/) and as small
+# portraits on the home page. People appear in the order written here.
+#
+# How to add a photo:
+#   Put it in images/people/ and name it after the person, like this:  xinyuan-wei.jpg
+#   (small letters, hyphens, .jpg or .png). It appears by itself. Square head-and-shoulders
+#   photos work best. Without a photo the page shows the person's initials instead.
+#
+# Fields: name, title (their job), tag (short label, optional), text (one or two sentences),
+#         url (their website), link (what the button says), photo (optional)
+
+intro: >-
+  Research is a team sport. These are the advisors who taught me, first in Nepal and then in Maine,
+  and the colleagues I research and write with, in Maine and in Nepal.
+
+# Photos that start with https:// are shown straight from the University of Maine website.
+# If one ever disappears, the initials show instead. A file in images/people/ needs no "photo:" line.
+photo_credit: "Portraits of University of Maine faculty: University of Maine."
+
+chapters:
+  - place: Purbanchal University
+    short: GPCAR
+    years: "2017 – 2022"
+    unit: Gothgaun, Morang, Nepal
+    lab: G.P. Koirala College of Agriculture and Research Centre
+    role: BSc in Agriculture (Hons.)
+    text: Where I learned to run field trials, dig soil profiles and write papers.
+    people:
+      - name: Biplov Oli
+        title: Assistant Professor of Soil Science, Agriculture and Forestry University, Nepal · PhD student, Florida International University
+        tag: BSc advisor
+        text: Soil science. Co-author on GIS soil-fertility mapping in Nepal and the 2026 phosphorus stewardship review.
+        url: https://doi.org/10.3390/agronomy16181858
+        link: Our 2026 paper
+      - name: Koshraj Upadhyay
+        title: Assistant Professor of Plant Breeding, Tribhuvan University, Nepal
+        tag: BSc advisor
+        text: Plant breeding. Co-author on our review of nanotechnology in agriculture and our wheat heat-tolerance study.
+        url: https://doi.org/10.5455/faa.127296
+        link: Our review
+      - name: Nirmal Adhikari
+        title: Assistant Professor of Plant Pathology, Purbanchal University (GPCAR), Nepal
+        tag: BSc advisor
+        text: Plant pathology. Co-author on trials of fungicides and insecticides in rice and radish.
+        url: https://doi.org/10.1080/23311932.2023.2218254
+        link: Our rice paper
+
+  - place: University of Maine
+    short: UMaine
+    years: "2025 – now"
+    unit: School of Forest Resources
+    lab: Wheatland Geospatial Laboratory
+    role: MS in Forest Resources · Research and Teaching Assistant
+    text: Where I moved from crop fields to forests, and learned to turn airborne laser scans into estimates of forest biomass and carbon.
+    people:
+      - name: Xinyuan Wei
+        photo: https://umaine.edu/directory/wp-content/uploads/sites/1042/2026/05/Xinyuan-Wei_Nutting.jpg
+        photo_position: "40% 10%"
+        title: Assistant Research Professor in Forest Ecosystem Modeling, School of Forest Resources
+        tag: MS co-advisor
+        text: Works on forest biometrics, the forest carbon cycle, ecosystem models and remote sensing. Advisor and co-author on my thesis.
+        url: https://forest.umaine.edu/xinyuan-wei
+        link: Faculty profile
+      - name: Daniel Hayes
+        photo: https://umaine.edu/directory/wp-content/uploads/sites/1042/2026/04/new-new-profile-pic.jpg
+        photo_position: "50% 35%"
+        title: Barbara Wheatland Professor of Geospatial Analysis and Remote Sensing · Director, Wheatland Geospatial Laboratory
+        tag: MS co-advisor
+        text: Leads the Wheatland Geospatial Laboratory, where the lab's LiDAR and forest carbon work happens. Co-advisor on my thesis.
+        url: https://umaine.edu/wheatland-lab/
+        link: Wheatland Lab
+      - name: Aaron Weiskittel
+        photo: https://umaine.edu/space/wp-content/uploads/sites/624/2022/02/Weiskittel-423x510.png
+        photo_position: "50% 15%"
+        title: Professor of Forest Biometrics and Modeling · Director, Center for Research on Sustainable Forests
+        tag: Committee member
+        text: Forest biometrics and growth modeling for the Acadian region. Member of my thesis committee.
+        url: https://forest.umaine.edu/aaron-weiskittel
+        link: Faculty profile
+      - name: Yongjiang (John) Zhang
+        photo: https://sbe.umaine.edu/wp-content/uploads/sites/92/2022/11/ZhangYJ-Faculty-Photo-2022-768x1151.jpg
+        photo_position: "50% 18%"
+        title: Associate Professor of Plant Physiology, School of Biology and Ecology
+        tag: Zhang Lab
+        text: Leads the Zhang Lab, where I am listed as a Research Fellow.
+        url: https://sites.google.com/view/the-zhang-lab/zhang-lab/lab-members
+        link: Zhang Lab
+
+collaborators:
+  - name: Jianheng Zhao
+    title: University of Maine
+    text: Co-author on DigiSylva, the northeastern US plot dataset that pairs field inventory with airborne laser scanning.
+    url: https://umaine.edu/forestpolicy/labmembers/
+    link: Lab page
+  - name: Grant Daniels
+    title: Wheatland Geospatial Laboratory, University of Maine
+    text: Labmate and co-author on DigiSylva.
+    url: https://umaine.edu/wheatland-lab/wgl-team/
+    link: Lab page
+  - name: Honey Raj Mandal
+    title: Nepal
+    text: My most frequent co-author from Nepal, on reviews and field studies from strawberry and nematodes to soil fertility.
+    url: https://doi.org/10.1016/j.heliyon.2022.e11959
+    link: Our review
+  - name: Shubh Pravat Singh Yadav
+    title: Nepal
+    text: Co-author on many crop-protection, invasive-species and Salicornia papers.
+    url: https://doi.org/10.1016/j.jafr.2024.101031
+    link: Our review

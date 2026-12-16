@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head wrap">
+  <h1>LinkedIn</h1>
+  <p class="lede">Drones, point clouds, field plots and classrooms: highlights from the posts I share with {{ linkedin.followers }}.</p>
+  <p class="hero-actions"><a class="btn" href="{{ linkedin.profile }}" target="_blank" rel="noopener">Follow me on LinkedIn</a></p>
+</section>
+<section class="wrap li-grid">
+  {% for p in linkedin.posts %}
+  <article class="li-card">
+    {% if p.image %}<a class="li-pic" href="{{ p.image|enc }}" data-zoom-group="li"><img src="{{ (thumbs.get(p.image) or p.image)|enc }}" alt="{{ p.note or p.title }}" loading="lazy"{% if p.position %} style="object-position: {{ p.position }}"{% endif %}></a>{% endif %}
+    <div class="li-body">
+      <p class="li-when"><time datetime="{{ p.date }}">{{ p.date|month }}</time></p>
+      <h2>{{ p.title }}</h2>
+      <p>{{ p.text }}</p>
+      {% if p.note %}<p class="li-note">{{ p.note }}</p>{% endif %}
+      <a href="https://www.linkedin.com/feed/update/{{ p.id }}/" target="_blank" rel="noopener">{{ p.button or "Read the post" }}<span class="sr"> (opens LinkedIn)</span></a>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}
