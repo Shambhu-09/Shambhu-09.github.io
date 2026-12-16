@@ -393,6 +393,7 @@ def load_people() -> dict | None:
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     data.setdefault("chapters", [])
     data["collaborators"] = data.get("collaborators") or []
+    data["fieldwork"] = data.get("fieldwork") or []
     accents = ["forest", "sap", "sky"]
     everyone = []
     for i, chapter in enumerate(data["chapters"]):
@@ -400,7 +401,7 @@ def load_people() -> dict | None:
         for p in chapter["people"]:
             p["accent"] = accents[i % 3]
             everyone.append(p)
-    for p in data["collaborators"]:
+    for p in data["collaborators"] + data["fieldwork"]:
         p["accent"] = "sap"
         everyone.append(p)
     for p in everyone:

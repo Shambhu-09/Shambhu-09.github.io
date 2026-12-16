@@ -289,6 +289,9 @@ collaborators:
     text: Co-author on our review of the invasive plant Banmara.
     url: https://doi.org/10.1016/j.jafr.2024.101031
     link: Our review
+
+# People who helped measure the field plots. Add more the same way.
+fieldwork:
   - name: Christian West-McCauley
     title: "Student in geography and data science, Bucknell University, United States"
-    text: Helped with data collection for my research.
+    text: Contributed to field inventory data collection at Howland Research Forest and Dwight B. Demeritt Forest for my forest biomass research.

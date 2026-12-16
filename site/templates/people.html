@@ -7,6 +7,7 @@
     <li><strong>{{ people.chapters|length }}</strong> {{ "university" if people.chapters|length == 1 else "universities" }}</li>
     <li><strong>{{ people.mentor_count }}</strong> mentors</li>
     <li><strong>{{ people.collaborators|length }}</strong> collaborators</li>
+    {% if people.fieldwork %}<li><strong>{{ people.fieldwork|length }}</strong> fieldwork contributor{{ "" if people.fieldwork|length == 1 else "s" }}</li>{% endif %}
   </ul>
 </section>
 
@@ -57,6 +58,20 @@
       {% for p in people.collaborators %}{% include "_person.html" %}{% endfor %}
     </div>
     {% if people.more_coauthors %}<div class="more-co"><h3>I have also written with</h3><p>{{ people.more_coauthors|join(", ") }}.</p></div>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if people.fieldwork %}
+<section class="band" aria-labelledby="field-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="field-h">Fieldwork Contributors</h2>
+    </div>
+    <div class="pgrid three field">
+      {% set accent = "forest" %}
+      {% for p in people.fieldwork %}{% include "_person.html" %}{% endfor %}
+    </div>
   </div>
 </section>
 {% endif %}

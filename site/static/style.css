@@ -975,3 +975,7 @@ body.lb-open, body.pal-open { overflow: hidden; }
 .lidar-pics a { color: var(--forest); }
 .cloud-wrap { color: #ebf3fd; box-shadow: 0 24px 60px -24px rgba(5, 10, 20, .7); }
 .lidar-pics figure a { box-shadow: 0 16px 40px -20px rgba(5, 10, 20, .7); }
+
+/* Fieldwork contributors: two wider cards in a row, one on a phone */
+.pgrid.three.field { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .pgrid.three.field { grid-template-columns: 1fr; } }
