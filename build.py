@@ -720,38 +720,6 @@ def main() -> None:
         index += [{"title": p["name"], "url": "/people/", "kind": "Person", "year": "",
                    "text": " ".join([p["name"], p.get("title", ""), p.get("text", "")]).lower()} for p in people["all"]]
     (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
-    # Atom feed of new writing (essays, op-eds, papers) at /feed.xml, the same address the old site used
-    def absolute(html_text: str) -> str:
-        return re.sub(r'((?:href|src)=")/(?!/)', lambda m: m.group(1) + site["url"] + BASE + "/", html_text)
-    feed_items = [w for w in writing if w["kind"] in ("essay", "oped", "article", "chapter", "preprint")][:30]
-    esc = html.escape
-    entries = []
-    for w in feed_items:
-        link = site["url"] + BASE + encode_path(w["url"])
-        kind = kind_label.get(w["kind"], "")
-        where = w.get("outlet") or w.get("venue") or ""
-        body = ""
-        if w.get("image"):
-            body += f'<p><img src="{site["url"] + BASE + encode_path(w["image"])}" alt="{esc(w.get("image_alt") or "")}"></p>'
-        if w["kind"] == "essay":
-            body += absolute(w["html"])
-        else:
-            body += f"<p>{esc(w['summary'])}</p>"
-            if w.get("link"):
-                body += f'<p><a href="{esc(w["link"])}">Read it in {esc(where or "full")}</a></p>'
-        stamp = w["date"].isoformat() + "T12:00:00Z"
-        entries.append(
-            f"<entry><title>{esc(w['title'].replace('Opinion: ', ''))}</title><link href=\"{esc(link)}\"/>"
-            f"<id>{esc(link)}</id><published>{stamp}</published><updated>{stamp}</updated>"
-            f"<category term=\"{esc(kind)}\"/><summary>{esc(' · '.join(x for x in [kind, where] if x) + ': ' + w['summary'])}</summary>"
-            f"<content type=\"html\">{esc(body)}</content></entry>")
-    updated = (feed_items[0]["date"].isoformat() if feed_items else date.today().isoformat()) + "T12:00:00Z"
-    (OUT / "feed.xml").write_text(
-        '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">'
-        f"<title>{esc(site['name'])}: publications</title><subtitle>New papers and notes on forest remote sensing, biomass and agriculture.</subtitle>"
-        f'<link href="{site["url"] + BASE}/feed.xml" rel="self"/><link href="{site["url"] + BASE}/writing/"/>'
-        f"<id>{site['url'] + BASE}/</id><updated>{updated}</updated><author><name>{esc(site['name'])}</name></author>"
-        + "".join(entries) + "</feed>\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['url']}{BASE}/sitemap.xml\n")
     urls = "".join(f"<url><loc>{site['url']}{BASE}{encode_path(u)}</loc></url>" for u in pages if u != "/404.html")
     (OUT / "sitemap.xml").write_text(

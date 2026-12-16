@@ -4,7 +4,6 @@
   <h1>Publications</h1>
   <p class="lede">{{ counts.scholarly }} publications so far{% if counts.citations %}, cited {{ counts.citations }} times{% endif %}: peer-reviewed papers, book chapters and preprints, written with {{ counts.coauthors }} co-authors. Newest first.</p>
   <p class="follow">Follow new pieces:
-    <a href="/feed.xml"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="18.5" r="2.5"/><path d="M3 10.5a10.5 10.5 0 0 1 10.5 10.5h-3A7.5 7.5 0 0 0 3 13.5zM3 4a17 17 0 0 1 17 17h-3A14 14 0 0 0 3 7z"/></svg>RSS feed</a>
     {% for l in site.links if l.label in ("ResearchGate", "ORCID", "Google Scholar") %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
   </p>
   <div class="filters" role="group" aria-label="Show">
