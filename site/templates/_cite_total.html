@@ -1,1 +1,2 @@
-<span class="cite-src"><b>{{ counts.citations }} citations</b> (source: <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>, last updated {{ counts.cited_on }})</span>
+{% set gs = (site.links|selectattr("label", "equalto", "Google Scholar")|list|first) -%}
+<span class="cite-src"><b>{{ counts.citations }} citations</b>{% if counts.h_index %}, h-index {{ counts.h_index }}{% endif %} (source: {% if counts.from_scholar and gs %}<a href="{{ gs.url }}" target="_blank" rel="noopener">Google Scholar</a>{% else %}<a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>{% endif %}, last updated {{ counts.cited_on }})</span>

@@ -154,6 +154,40 @@ def long_date(iso) -> str:
     return f"{d:%B} {d.day}, {d.year}"
 
 
+def scholar_profile(site: dict) -> dict:
+    """Total citations and h-index from the public Google Scholar profile linked in site.yml.
+
+    One polite request per build (Scholar's robots.txt allows /citations?user=...). When Google does not
+    answer, the last saved numbers in _data/scholar.json stay on the site together with their own date.
+    """
+    import urllib.request
+    store = ROOT / "_data" / "scholar.json"
+    old = json.loads(store.read_text()) if store.exists() else {}
+    link = next((l["url"] for l in site.get("links", []) if "scholar.google" in l["url"]), "")
+    if not link or os.environ.get("SITE_OFFLINE") == "1":
+        return old
+    try:
+        user = re.search(r"user=([\w-]+)", link).group(1)
+        req = urllib.request.Request(f"https://scholar.google.com/citations?user={user}&hl=en",
+                                     headers={"User-Agent": f"Mozilla/5.0 (compatible; personal-website-build; mailto:{site.get('email', '')})", "Accept-Language": "en"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            page = r.read().decode("utf-8", "replace")
+        cells = [int(n) for n in re.findall(r'class="gsc_rsb_std">(\d+)<', page)]      # all, since; three rows
+        if len(cells) < 6 or site["name"].split()[-1] not in page:
+            raise ValueError("the profile page did not show the numbers")
+        new = {"citations": cells[0], "h_index": cells[2], "i10_index": cells[4], "checked": date.today().isoformat()}
+        if new["citations"] < old.get("citations", 0) * 0.7:
+            raise ValueError(f"{new['citations']} looks too low next to {old['citations']}")
+    except Exception as exc:  # noqa: BLE001 - keep the last numbers
+        print(f"  ! Google Scholar: {exc.__class__.__name__}: {exc}; keeping {old.get('citations')} from {old.get('checked')}")
+        return old
+    print(f"  Google Scholar: {new['citations']} citations, h-index {new['h_index']}")
+    days = (date.today() - date.fromisoformat(old["checked"])).days if old.get("checked") else 99
+    if days > 6 or any(new[k] != old.get(k) for k in ("citations", "h_index", "i10_index")):
+        store.write_text(json.dumps(new, indent=1) + "\n")       # the workflow commits this file when it changes
+    return new
+
+
 def add_citations(pubs: list[dict], email: str) -> None:
     """Adds "cited_by" (a number) to papers with a DOI, using OpenAlex (free, no account needed).
 
@@ -447,6 +481,7 @@ def main() -> None:
     articles = [p for p in pubs if p["kind"] == "article"]
     scholarly = [p for p in pubs if p["kind"] in ("article", "chapter", "preprint", "conference")]
     total_citations = sum(p.get("cited_by", 0) for p in scholarly)
+    scholar = scholar_profile(site)
     checked = [p["cited_on"] for p in scholarly if p.get("cited_on")]
     cited_on = max(set(checked), key=checked.count) if checked else ""      # the day the numbers were fetched
     # journals and publishers my work appears in, with how many pieces each (home page + research page)
@@ -631,7 +666,8 @@ def main() -> None:
     chapters = [p for p in pubs if p["kind"] == "chapter"]
     first_author = [p for p in scholarly if p.get("first")]
     counts = dict(papers=len(articles), chapters=len(chapters), first=len(first_author), talks=len(talks),
-                  awards=len(awards), citations=total_citations, cited_on=cited_on, journals=len(journals), coauthors=len(coauthors),
+                  awards=len(awards), citations=scholar.get("citations") or total_citations, cited_on=long_date(scholar.get("checked")) if scholar.get("citations") else cited_on,
+                  h_index=scholar.get("h_index"), from_scholar=bool(scholar.get("citations")), paper_counts_on=cited_on, journals=len(journals), coauthors=len(coauthors),
                   scholarly=len(scholarly))
     render("home.html", "/", themes=site.get("themes", []), articles=articles, journals=journals[:8],
            recent=[w for w in writing if w["kind"] in ("article", "chapter", "preprint", "conference")][:5], strip=strip,
