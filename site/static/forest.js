@@ -32,7 +32,7 @@
 
   // ---- the photographs ----
   const winter = season === "winter";
-  const NAMES = { everest: "everest", temple: "pashupatinath", bull: "moose-bull", cow: "moose-cow", calf: "moose-calf" };
+  const NAMES = { everest: "everest", gold: "everest-gold", temple: "pashupatinath", bull: "moose-bull", cow: "moose-cow", calf: "moose-calf" };
   const TREES = winter ? ["spruce-snow-1", "spruce-snow-2", "spruce-snow-3"] : ["fir-1", "fir-2", "fir-1"];
   const pics = {};
   const load = (n) => new Promise((ok) => { const i = new Image(); i.onload = () => { pics[n] = i; ok(); redraw(); }; i.onerror = ok; i.src = (window.SITE_BASE || "") + "/images/scene/" + n + ".webp"; });
@@ -41,7 +41,7 @@
   const loadAll = () => Promise.all([...new Set([...Object.values(NAMES), ...TREES])].map(load));
   const isDark = () => document.documentElement.dataset.theme === "dark";
   const random = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  let scene = null, summit = null, muzzles = [];
+  let scene = null, peak = null, golden = null, summit = null, muzzles = [], dawn = 0;
 
   // stands a photo on the ground: x is its middle, h its height; returns its width
   function stand(c, name, x, ground, h, flip) {
@@ -69,11 +69,12 @@
     c.restore();
   }
   function makeScene() {
-    let c; [scene, c] = layer(); muzzles = []; summit = null;
+    let c, e; [scene, c] = layer(); [peak, e] = layer(); golden = null; muzzles = []; summit = null;
     const small = W < 700, base = H - GROUND + 3, R = random(21);
     // Mount Everest, with a piece of its own sky
-    const eh = small ? H * 0.7 : H * 0.98, ex = W * (small ? 0.5 : 0.4), ew = stand(c, NAMES.everest, ex, base + 8, eh);
-    summit = ew && { x: ex - ew / 2 + ew * 0.485, y: base + 8 - eh + eh * 0.2, w: ew };
+    const eh = small ? H * 0.7 : H * 0.98, ex = W * (small ? 0.5 : 0.4), ew = stand(e, NAMES.everest, ex, base + 8, eh);
+    if (ew && pics[NAMES.gold]) { let g; [golden, g] = layer(); stand(g, NAMES.gold, ex, base + 8, eh); }
+    summit = ew && { top: base + 8 - eh * 0.82, foot: base + 8, sun: ex + ew * (small ? 0.36 : 0.375), x: ex - ew / 2 + ew * 0.485, y: base + 8 - eh + eh * 0.2, w: ew };
     // the woods behind, fading into cold air: rows of the same trees, nearest last
     const from = small ? 0.62 : 0.575;
     [[0.3, 0.74, 20], [0.42, 0.5, 34], [0.56, 0.24, 58]].forEach(([size, haze, gap], row) => {
@@ -101,12 +102,56 @@
     if (!small) {
       animal(NAMES.cow, mx + big * 1.5, big * 0.84, foot - 3); animal(NAMES.calf, mx + big * 2.12, big * 0.47, foot);
     }
-    if (isDark()) { c.globalCompositeOperation = "source-atop"; c.fillStyle = "rgba(6,16,38,.26)"; c.fillRect(0, 0, W, H); c.globalCompositeOperation = "source-over"; }
+    if (isDark()) for (const k of [c, e]) { k.globalCompositeOperation = "source-atop"; k.fillStyle = "rgba(6,16,38,.26)"; k.fillRect(0, 0, W, H); k.globalCompositeOperation = "source-over"; }
     if (W >= 1000) {
       if (summit) label(c, "Mount Everest, Nepal", "8,849 m", summit.x + summit.w * 0.12, summit.y + 4, "left");
       label(c, "Pashupatinath Temple, Kathmandu", "", tx + th * 0.16, base - th - 8, "center");
       label(c, "Moose, Maine", "", mx + big * 0.42, foot - big - 6, "center");
     }
+  }
+  // Sunrise on Everest: the sun comes up beside the mountain, the summit turns gold first,
+  // and the light moves down the slopes. Then it fades to day and, after a while, dawns again.
+  const CYCLE = 36000, ease = (v, a, b) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+  let veil = null, light = null;
+  function warm() {                                  // a little of the morning sun on the woods, the temple and the snow
+    if (!light || light.glow <= 0) return;
+    const g = ctx.createRadialGradient(light.x, light.y, 0, light.x, light.y, W * 0.5);
+    g.addColorStop(0, `rgba(255,176,84,${0.34 * light.glow})`); g.addColorStop(0.4, `rgba(255,150,70,${0.12 * light.glow})`); g.addColorStop(1, "rgba(255,140,60,0)");
+    ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+  }
+  function mountain(now) {
+    if (!summit) return;
+    if (!dawn) dawn = now;
+    const t = reduce ? 18 : ((now - dawn) % CYCLE) / 1000;
+    const fade = 1 - ease(t, 28, 35), up = ease(t, 0.5, 13), glow = ease(t, 0, 7) * fade;
+    // dawn colours low in the sky
+    let g = ctx.createLinearGradient(0, H * 0.15, 0, H);
+    g.addColorStop(0, "rgba(255,150,110,0)"); g.addColorStop(0.55, `rgba(255,150,96,${0.3 * glow})`); g.addColorStop(1, `rgba(255,206,120,${0.62 * glow})`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // the sun
+    const sx = summit.sun, sy = summit.foot - (summit.foot - summit.top) * (0.1 + 0.36 * up), R = Math.max(150, summit.w * 0.42), sr = Math.max(10, summit.w * 0.024);
+    light = { x: sx, y: sy, glow };
+    g = ctx.createRadialGradient(sx, sy, 0, sx, sy, R);
+    g.addColorStop(0, `rgba(255,240,190,${0.95 * glow})`); g.addColorStop(0.12, `rgba(255,208,110,${0.6 * glow})`); g.addColorStop(0.45, `rgba(255,150,70,${0.24 * glow})`); g.addColorStop(1, "rgba(255,130,60,0)");
+    ctx.fillStyle = g; ctx.fillRect(sx - R, sy - R, R * 2, R * 2);
+    ctx.drawImage(peak, 0, 0, W, H);
+    if (!golden) return;
+    if (!veil || veil.width !== canvas.width || veil.height !== canvas.height) { veil = document.createElement("canvas"); veil.width = canvas.width; veil.height = canvas.height; }
+    const v = veil.getContext("2d"); v.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (glow > 0) {                                  // the sun itself, hidden by rock and snow until it clears the ridge
+      v.globalCompositeOperation = "source-over"; v.clearRect(0, 0, W, H);
+      const b = v.createRadialGradient(sx, sy, 0, sx, sy, sr * 6);
+      b.addColorStop(0, "rgba(255,255,240,1)"); b.addColorStop(0.15, "rgba(255,250,214,1)"); b.addColorStop(0.2, "rgba(255,226,130,.75)"); b.addColorStop(0.45, "rgba(255,184,80,.28)"); b.addColorStop(1, "rgba(255,150,60,0)");
+      v.fillStyle = b; v.fillRect(sx - sr * 6, sy - sr * 6, sr * 12, sr * 12);
+      v.globalCompositeOperation = "destination-out"; v.drawImage(golden, 0, 0, W, H);
+      ctx.globalAlpha = glow; ctx.drawImage(veil, 0, 0, W, H); ctx.globalAlpha = 1;
+    }
+    const reach = ease(t, 2, 14), soft = (summit.foot - summit.top) * 0.4, line = summit.top - soft * 0.2 + (summit.foot - summit.top + soft) * reach;
+    if (reach <= 0 || fade <= 0) return;
+    v.globalCompositeOperation = "source-over"; v.clearRect(0, 0, W, H); v.drawImage(golden, 0, 0, W, H);
+    const m = v.createLinearGradient(0, line - soft, 0, line); m.addColorStop(0, "rgba(0,0,0,1)"); m.addColorStop(1, "rgba(0,0,0,0)");
+    v.globalCompositeOperation = "destination-in"; v.fillStyle = m; v.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 0.94 * fade; ctx.drawImage(veil, 0, 0, W, H); ctx.globalAlpha = 1;
   }
   // the moose's breath on cold days
   function alive(now) {
@@ -145,7 +190,7 @@
 
   function draw(now = performance.now()) {
     ctx.clearRect(0, 0, W, H);
-    if (scene) { ctx.drawImage(scene, 0, 0, W, H); alive(now); }
+    if (scene) { mountain(now); ctx.drawImage(scene, 0, 0, W, H); warm(); alive(now); }
     let growing = false;
     for (const t of trees) {
       const g = reduce ? 1 : Math.min(1, (now - t.born) / 1100);
@@ -167,7 +212,7 @@
       if (f.y > H - 8) flakes[i] = newFlake(false);
     }
     const growing = draw(now);
-    if ((visible && flakes.length) || growing) raf = requestAnimationFrame(tick);
+    if ((visible && (flakes.length || (summit && !reduce))) || growing) raf = requestAnimationFrame(tick);
   }
   function run() { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } }
 
@@ -178,9 +223,9 @@
     run();
   });
   clearBtn.addEventListener("click", (e) => { e.stopPropagation(); trees = []; draw(); });
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) run(); }).observe(grove);
+  new IntersectionObserver((seen) => { const e = seen[seen.length - 1]; visible = e.isIntersecting; if (visible) run(); }).observe(grove);
   // the photos are only fetched when the reader gets close to the bottom of the page
-  const soon = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; soon.disconnect(); near = true; loadAll(); }, { rootMargin: "900px" });
+  const soon = new IntersectionObserver((seen) => { const e = seen[seen.length - 1]; if (!e.isIntersecting) return; soon.disconnect(); near = true; loadAll(); }, { rootMargin: "900px" });
   soon.observe(grove);
   document.addEventListener("visibilitychange", run);
   addEventListener("themechange", () => { if (near) makeScene(); draw(); });

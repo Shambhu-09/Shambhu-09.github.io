@@ -176,7 +176,7 @@
       last = performance.now(); raf = requestAnimationFrame(tick);
     }
     if (legs.length && !reduce) {
-      new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) run(); }, { threshold: 0.25 }).observe(svg);
+      new IntersectionObserver((seen) => { const e = seen[seen.length - 1]; onScreen = e.isIntersecting; if (onScreen) run(); }, { threshold: 0.25 }).observe(svg);
       document.addEventListener("visibilitychange", run);
       // a little legend entry for the route
       const legend = document.querySelector(".atlas-legend");

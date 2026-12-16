@@ -64,7 +64,7 @@
       this.path = d3.geoPath(this.proj, this.ctx);
       this.resize();
       new ResizeObserver(() => { this.resize(); this.draw(); }).observe(canvas);
-      new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; this.kick(); }).observe(canvas);
+      new IntersectionObserver((seen) => { const e = seen[seen.length - 1]; this.visible = e.isIntersecting; this.kick(); }).observe(canvas);
       document.addEventListener("visibilitychange", () => this.kick());
       this.bindPointer();
       Promise.all([world, dots]).then(([w, d]) => {
