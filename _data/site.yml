@@ -103,7 +103,6 @@ journey:
     items:
       - {kind: Work, title: "Soil Surveyor", where: "Cube Info Company, Rasuwa and Sindhupalchok", when: "January to August 2021", text: "Sampled soil and described profiles for municipal land resource maps.", photo: /images/soil-survey/soil-survey-04.jpg, photo_position: "70% 40%"}
       - {kind: Leadership, title: "Outreach Manager", where: "Scholastic Foundation Nepal", when: "2021 to 2023", text: "Volunteer outreach for the foundation."}
-      - {kind: Leadership, title: "Ambassador and Country Director", where: "Global Youth Assembly, Student Affairs", when: "April 2021 to May 2022", text: "Volunteer role with the youth network."}
       - {kind: Research, title: "First published reviews", where: "Desert locust, plant-parasitic nematodes and nanotechnology in agriculture", when: "2021", text: "My first peer-reviewed papers."}
   - year: "2022"
     items:
