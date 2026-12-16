@@ -10,4 +10,4 @@ image_position: "50% 35%"
 ---
 A short talk in the session on lidar, field inventory and disturbance monitoring, about tracking forest biomass with repeated laser scans and comparing several ways of modeling it.
 
-[See the photos](/photographs/#nemo-somens-portland-maine-2026).
+[See the photos](/photographs/#conferences).

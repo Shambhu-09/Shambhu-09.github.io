@@ -2,23 +2,30 @@
 {% block content %}
 <section class="page-head wrap">
   <h1>Gallery</h1>
-  <p class="lede">{{ photo_count }} photos from forests in Maine, fields and labs in Nepal, conferences, and days outside. Click any photo to see it full screen.</p>
-  <nav class="album-index" aria-label="Albums">
-    {% for g in gallery.groups %}{% for a in g.albums %}<a href="#{{ a.slug }}">{{ a.title }}</a>{% endfor %}{% endfor %}
-  </nav>
+  <p class="lede">Fieldwork, research and days outside, from Nepal to Maine. Choose an album, or scroll through all {{ photo_count }} photos.</p>
+  <div class="album-cards" role="navigation" aria-label="Albums">
+    {% for g in gallery.groups %}{% for a in g.albums %}
+    <a href="#{{ a.slug }}" class="album-card"><img src="{{ a.cover_thumb }}" alt="" width="720" height="480"><span><strong>{{ a.title }}</strong><em>{% if a.when %}{{ a.when }} · {% endif %}{{ a["items"]|length }} photos</em></span></a>
+    {% endfor %}{% endfor %}
+  </div>
 </section>
 {% for g in gallery.groups %}
 <section class="wrap group">
   <h2 class="group-title">{{ g.group }}</h2>
   {% for a in g.albums %}
-  <article class="album" id="{{ a.slug }}">
-    <div class="album-text">
+  <article class="galbum" id="{{ a.slug }}">
+    <header>
       <h3>{{ a.title }}</h3>
+      {% if a.when %}<span class="galbum-when">{{ a.when }}</span>{% endif %}
       {{ a.html|safe }}
-    </div>
-    <div class="album-grid">
-      {% for ph in a["items"] %}
-      <a href="{{ ph.full }}" data-zoom-group="{{ a.slug }}"><img src="{{ ph.thumb }}" alt="{{ a.title }}, photo {{ loop.index }}" loading="lazy"{% if ph.pos %} style="object-position: 50% {{ ph.pos }}"{% endif %}></a>
+    </header>
+    <div class="galbum-rows{% if a["items"]|length % 2 == 0 %} even{% endif %}">
+      {% set ns = namespace(i=0) %}
+      {% for row in a.rows %}
+      <div class="galbum-row">
+        {% for ph in row %}{% set ns.i = ns.i + 1 %}<a href="{{ ph.full }}" data-zoom-group="{{ a.slug }}" style="--r: {{ ph.ratio }}"><img src="{{ ph.thumb }}" srcset="{{ ph.thumb }} 720w, {{ ph.full }} 1600w" sizes="(max-width: 760px) 50vw, 420px" alt="{{ a.title }}, photo {{ ns.i }}" loading="lazy"{% if ph.pos %} style="object-position: 50% {{ ph.pos }}"{% endif %}></a>{% endfor %}
+
+      </div>
       {% endfor %}
     </div>
   </article>

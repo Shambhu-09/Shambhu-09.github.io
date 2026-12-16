@@ -543,7 +543,22 @@ def main() -> None:
     for t in talks:
         talk_years.setdefault(t["date"].year, []).append(t)
 
-    # Gallery: add thumbnails and encoded URLs
+    # Gallery: add thumbnails and encoded URLs, and set the photos of each album in even rows
+    def photo_rows(items: list[dict]) -> list[list[dict]]:
+        """Split an album into rows that fill the page width at about the same height, without reordering."""
+        best, n = None, len(items)
+        for cut in range(2 ** max(0, n - 1)):
+            rows, row = [], []
+            for i, it in enumerate(items):
+                row.append(it)
+                if i == n - 1 or cut >> i & 1:
+                    rows.append(row); row = []
+            heights = [(1150 - 12 * (len(r) - 1)) / sum(x["ratio"] for x in r) for r in rows]
+            cost = sum((h - 310) ** 2 for h in heights) / len(heights)
+            if best is None or cost < best[0]:
+                best = (cost, rows)
+        return best[1] if best else []
+    from PIL import Image
     photo_count = 0
     for g in gallery["groups"]:
         for a in g["albums"]:
@@ -555,7 +570,12 @@ def main() -> None:
                     print(f"  ! gallery photo not found: {ph}")
                     continue
                 a["items"].append({"full": encode_path(ph), "thumb": encode_path(thumbs[ph]), "pos": (gallery.get("positions") or {}).get(ph, "")})
+                with Image.open(OUT / thumbs[ph].lstrip("/")) as im:
+                    a["items"][-1]["ratio"] = round(im.width / im.height, 3)
                 photo_count += 1
+            a["rows"] = photo_rows(a["items"])
+            cover = a.get("cover") if a.get("cover") in thumbs else next((ph for ph in a["photos"] if ph in thumbs), "")
+            a["cover_thumb"] = encode_path(thumbs[cover]) if cover else ""
     album_of = {ph: a["title"].replace(" - ", ", ") for g in gallery["groups"] for a in g["albums"] for ph in a["photos"]}
     strip = []
     for want in (site.get("strip") or [ph for g in gallery["groups"] for a in g["albums"] for ph in a["photos"]])[:12]:

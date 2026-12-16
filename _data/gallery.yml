@@ -12,195 +12,100 @@
 #     photos:
 #     - /images/howland/plot-1.jpg
 #     - /images/howland/plot-2.jpg
+# "when" is the year shown on the album card; the first photo is the cover (or set cover: /images/...).
+# Photos that are not listed here stay in images/ and can be added back at any time.
 
 groups:
-- group: Maine forests
+- group: Research in Maine
   albums:
-  - title: Howland Research Forest (2025)
-    text: Setting up a GNSS receiver to fix the position of a field plot, May 2025.
-    photos:
-    - /images/fieldwork/fieldwork-01.jpg
-  - title: Forest and shoreline survey (2025)
-    text: Survey work with a GNSS receiver in spruce forest and along a rocky shore, July 2025.
+  - title: Fieldwork in Maine
+    when: "2025"
+    text: "GNSS plot positions at Howland Research Forest, and survey work in spruce forest and along the shore."
     photos:
     - /images/fieldwork/fieldwork-03.jpg
     - /images/fieldwork/fieldwork-02.jpg
-    - /images/fieldwork/fieldwork-04.jpg
+    - /images/fieldwork/fieldwork-01.jpg
     - /images/fieldwork/fieldwork-05.jpg
-    - /images/fieldwork/fieldwork-06.jpg
-- group: Talks and defense
-  albums:
-  - title: MS thesis defense (2026)
-    text: University of Maine, Orono, November 13, 2026.
+  - title: MS thesis defense
+    cover: /images/defense/defense-01.jpg
+    when: "2026"
+    text: "University of Maine, Orono, November 13, 2026."
     photos:
     - /images/defense/defense-03.jpg
     - /images/defense/defense-01.jpg
     - /images/defense/defense-02.jpg
-    - /images/defense/defense-04.jpg
-    - /images/defense/defense-05.jpg
-    - /images/defense/defense-06.jpg
-    - /images/defense/defense-07.jpg
-    - /images/defense/defense-08.jpg
-  - title: NEMO & SOMENS, Portland, Maine (2026)
-    text: Joint meeting of the Northeastern and Southern Mensurationists, November 9, 2026.
+  - title: Conferences
+    when: "2026"
+    text: "NESAF annual meeting in March, and the NEMO and SOMENS joint meeting in November, both in Portland, Maine."
     photos:
-    - /images/nemo-somens/nemo-somens-03.jpg
-    - /images/nemo-somens/nemo-somens-02.jpg
-    - /images/nemo-somens/nemo-somens-01.jpg
-    - /images/nemo-somens/nemo-somens-04.jpg
-    - /images/nemo-somens/nemo-somens-05.jpg
-    - /images/nemo-somens/nemo-somens-06.jpg
-    - /images/nemo-somens/nemo-somens-07.jpg
-    - /images/nemo-somens/nemo-somens-08.jpg
-  - title: NESAF annual meeting, Portland, Maine (2026)
-    text: Flash talk and friends at the New England Society of American Foresters, March 19, 2026.
-    photos:
-    - /images/nesaf/nesaf-15.jpg
     - /images/nesaf/nesaf-01.jpg
-    - /images/nesaf/nesaf-02.jpg
-    - /images/nesaf/nesaf-03.jpg
-    - /images/nesaf/nesaf-04.jpg
-    - /images/nesaf/nesaf-05.jpg
-    - /images/nesaf/nesaf-06.jpg
-    - /images/nesaf/nesaf-07.jpg
-    - /images/nesaf/nesaf-08.jpg
-    - /images/nesaf/nesaf-09.jpg
-    - /images/nesaf/nesaf-10.jpg
-    - /images/nesaf/nesaf-11.jpg
-    - /images/nesaf/nesaf-12.jpg
-    - /images/nesaf/nesaf-13.jpg
-    - /images/nesaf/nesaf-14.jpg
     - /images/nesaf/nesaf-16.jpg
-    - /images/nesaf/nesaf-17.jpg
-  - title: BSc thesis presentation (2022)
-    text: Presenting my rice research at GPCAR, Purbanchal University, Nepal, July 2022.
-    photos:
-    - /images/bsc-thesis/bsc-thesis-05.jpg
-    - /images/bsc-thesis/bsc-thesis-01.jpg
-    - /images/bsc-thesis/bsc-thesis-02.jpg
-    - /images/bsc-thesis/bsc-thesis-03.jpg
-    - /images/bsc-thesis/bsc-thesis-04.jpg
-    - /images/bsc-thesis/bsc-thesis-06.jpg
-    - /images/bsc-thesis/bsc-thesis-07.jpg
-    - /images/bsc-thesis/bsc-thesis-08.jpg
-- group: Field research in Nepal
+    - /images/nesaf/nesaf-03.jpg
+    - /images/nemo-somens/nemo-somens-03.jpg
+    - /images/nemo-somens/nemo-somens-08.jpg
+    - /images/nesaf/nesaf-13.jpg
+- group: Research and college in Nepal
   albums:
-  - title: Spring rice (2022)
-    text: Rice fields during my undergraduate research, April to June 2022.
+  - title: Rice research
+    cover: /images/rice/rice-02.jpg
+    when: "2022"
+    text: "Spring rice fields during my undergraduate research, and presenting the results at GPCAR."
     photos:
     - /images/rice/rice-03.jpg
-    - /images/rice/rice-01.jpg
     - /images/rice/rice-02.jpg
     - /images/rice/rice-04.jpg
-    - /images/rice/rice-05.jpg
-  - title: Strawberry (2021)
-    text: Field and lab work on strawberries in Morang, Nepal.
+    - /images/bsc-thesis/bsc-thesis-05.jpg
+  - title: Strawberry research
+    when: "2021"
+    text: "Field and lab work on strawberries in Morang."
     photos:
     - /images/strawberry/strawberry-02.jpg
     - /images/strawberry/strawberry-01.jpg
-    - /images/strawberry/strawberry-03.jpg
-    - /images/strawberry/strawberry-04.jpg
-    - /images/strawberry/strawberry-05.jpg
-    - /images/strawberry/strawberry-06.jpg
-    - /images/strawberry/strawberry-07.jpg
-    - /images/strawberry/strawberry-08.jpg
     - /images/strawberry/strawberry-09.jpg
-  - title: Soil survey (2021)
-    text: Digging profiles, logging GPS points and sampling soil in Nepal.
+  - title: Soil survey and laboratory
+    when: "2021 to 2022"
+    text: "Digging profiles and sampling soil, then testing the samples in Rajbiraj."
     photos:
     - /images/soil-survey/soil-survey-04.jpg
-    - /images/soil-survey/soil-survey-01.jpg
     - /images/soil-survey/soil-survey-02.jpg
-    - /images/soil-survey/soil-survey-03.jpg
-    - /images/soil-survey/soil-survey-05.jpg
-    - /images/soil-survey/soil-survey-06.jpg
     - /images/soil-survey/soil-survey-07.jpg
-    - /images/soil-survey/soil-survey-08.jpg
-    - /images/soil-survey/soil-survey-09.jpg
-    - /images/soil-survey/soil-survey-10.jpg
-    - /images/soil-survey/soil-survey-11.jpg
-  - title: Soil laboratory, Rajbiraj (2022)
-    text: Testing soil samples at the provincial soil and fertilizer testing laboratory, March 2022.
-    photos:
     - /images/soil-lab/soil-lab-01.jpg
     - /images/soil-lab/soil-lab-02.jpg
-    - /images/soil-lab/soil-lab-03.jpg
     - /images/soil-lab/soil-lab-04.jpg
-  - title: Oyster mushrooms
-    text: Chopping straw to grow mushrooms.
-    photos:
-    - /images/mushroom/mushroom-02.jpg
-    - /images/mushroom/mushroom-01.jpg
-    - /images/mushroom/mushroom-03.jpg
-- group: College and service
-  albums:
-  - title: GPCAR Youth Red Cross Circle
-    text: The committee I led as president.
-    photos:
-    - /images/college/college-11.jpg
-  - title: College program (February 2020)
-    text: With guests and classmates, Nepal.
-    photos:
-    - /images/college/college-04.jpg
-    - /images/college/college-01.jpg
-    - /images/college/college-02.jpg
-    - /images/college/college-03.jpg
-    - /images/college/college-05.jpg
-  - title: Inter-college football tournament (March 2020)
-    text: The first Purbanchal University inter-college football tournament, hosted by the GPCAR Student Team.
+  - title: College life
+    when: "2020"
+    text: "The first Purbanchal University inter-college football tournament, and a college program with guests."
     photos:
     - /images/college/college-06.jpg
-    - /images/college/college-07.jpg
     - /images/college/college-08.jpg
-    - /images/college/college-09.jpg
-    - /images/college/college-10.jpg
+    - /images/college/college-04.jpg
 - group: Outside work
   albums:
-  - title: Katahdin and Baxter State Park (2026)
-    text: Baxter Peak, Hamlin Peak and Chimney Pond, September 2026.
+  - title: Maine outdoors
+    cover: /images/life/life-09.jpg
+    when: "2026"
+    text: "Katahdin, Chimney Pond, Acadia, the coast and the night sky."
     photos:
-    - /images/life/life-06.jpg
-    - /images/life/life-09.jpg
     - /images/life/life-05.jpg
-    - /images/life/life-04.jpg
-    - /images/life/life-07.jpg
-    - /images/life/life-08.jpg
-    - /images/life/life-18.jpg
-  - title: Maine hills and lakes (2026)
-    text: Borestone Mountain and other Maine views, spring and summer 2026.
-    photos:
-    - /images/life/life-20.jpg
+    - /images/life/life-09.jpg
+    - /images/life/life-06.jpg
     - /images/life/life-21.jpg
-  - title: Maine coast (2026)
-    text: Acadia at sunrise, Rockland Breakwater, Ogunquit and Nubble Light.
-    photos:
-    - /images/life/life-13.jpg
     - /images/life/life-17.jpg
-    - /images/life/life-03.jpg
-    - /images/life/life-15.jpg
-    - /images/life/life-16.jpg
-    - /images/life/life-19.jpg
-  - title: Snow and stars
-    text: Winter sun and the Milky Way.
-    photos:
+    - /images/life/life-13.jpg
     - /images/life/life-02.jpg
-    - /images/life/life-01.jpg
-  - title: Chicago, Boston and New York
-    text: City days in 2025 and 2026.
-    photos:
-    - /images/life/life-10.jpg
-    - /images/life/life-14.jpg
-    - /images/life/life-11.jpg
-    - /images/life/life-12.jpg
-  - title: FIFA World Cup 2026
-    text: At New York New Jersey Stadium, June 2026.
+  - title: Cities and the World Cup
+    when: "2025 to 2026"
+    text: "Chicago, New York, and the FIFA World Cup at New York New Jersey Stadium."
     photos:
     - /images/life/life-22.jpg
     - /images/life/life-23.jpg
-    - /images/life/life-24.jpg
+    - /images/life/life-10.jpg
+    - /images/life/life-12.jpg
 
 # Where to centre the crop of a tall photo in the gallery grid (0% = top, 100% = bottom).
 positions:
+  /images/rice/rice-03.jpg: 22%
+  /images/bsc-thesis/bsc-thesis-05.jpg: 45%
   /images/nesaf/nesaf-04.jpg: 88%
   /images/nesaf/nesaf-05.jpg: 88%
   /images/nesaf/nesaf-06.jpg: 80%

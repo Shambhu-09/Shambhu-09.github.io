@@ -10,4 +10,4 @@ image_position: "50% 78%"
 ---
 A flash talk on predicting plot-level biomass from the vertical structure of the forest, across the ecoregions and stand ages of the northeastern United States. With Xinyuan Wei, Daniel J. Hayes, Jianheng Zhao and Aaron Weiskittel.
 
-[See the photos](/photographs/#nesaf-annual-meeting-portland-maine-2026).
+[See the photos](/photographs/#conferences).

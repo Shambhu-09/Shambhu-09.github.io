@@ -10,4 +10,4 @@ image_position: "50% 45%"
 ---
 My [undergraduate thesis](/publication/2022-bsc-thesis-purbanchal-university/) compared insecticides for controlling yellow stem borer in spring rice. It became a [paper in Cogent Food & Agriculture](/publication/2023-06-25-efficacy-of-different-insecticides-against-the-yellow/).
 
-[See the photos](/photographs/#bsc-thesis-presentation-2022).
+[See the photos](/photographs/#rice-research).
