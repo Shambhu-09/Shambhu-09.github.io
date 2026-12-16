@@ -1169,3 +1169,9 @@ main + .grove { margin-top: 0; }
 .by-theme { margin-top: 12px; align-items: center; }
 .by-label { font: 600 .98rem var(--display); color: var(--ink-soft); margin-right: 6px; }
 @media (max-width: 760px) { .by-label { flex: 1 0 100%; } }
+/* opening text: name, affiliation, one sentence, two buttons */
+.hero-role { margin: 14px 0 0; }
+.hero-line { margin: 24px 0 32px; max-width: 30em; font: 400 clamp(1.06rem, 1.3vw, 1.18rem)/1.55 var(--display); color: var(--ink); }
+.hero-text .hero-actions { margin: 0; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 22px 0 26px; font: 600 1.02rem var(--display); }
+.profile-links a { color: var(--forest); text-decoration-thickness: 2px; }

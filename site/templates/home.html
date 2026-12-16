@@ -9,13 +9,11 @@
       <p class="hello">Hi, I'm</p>
       <h1 class="hero-name">Shambhu <span class="hl">Katel</span></h1>
       <p class="hero-role"><strong>{{ site.position }}</strong>, <a href="{{ site.position_lab.url }}" target="_blank" rel="noopener">{{ site.position_lab.name }}</a><br>{{ site.position_at }}</p>
-      <p class="hero-focus">Forest remote sensing, LiDAR and biomass</p>
-      <p class="hero-line">I work with LiDAR to study forest structure, aboveground biomass, and carbon. My research combines airborne laser scanning, field measurements, and machine learning to understand how forests grow and change over time.</p>
+      <p class="hero-line">I combine LiDAR, field measurements, and machine learning to study forest structure, biomass, and carbon change.</p>
       <p class="hero-actions">
         <a class="btn" href="#research">Selected research</a>
         <a class="btn ghost" href="/writing/">Publications</a>
       </p>
-      <p class="hero-links">{% for l in site.links if l.label in ("Google Scholar", "ORCID", "ResearchGate", "LinkedIn") %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}</p>
     </div>
   </div>
   <p class="hero-bar"><span>Demo scan over my photo of the forest below Katahdin, Maine</span><button type="button" class="motion-btn"><i aria-hidden="true"></i><span>Pause animations</span></button></p>
@@ -31,7 +29,8 @@
     <div class="intro-text">
       <h2 id="about-h">Forests, measured from above</h2>
       <p>A laser on an airplane fires hundreds of thousands of pulses a second. Each one that bounces back from a leaf, a branch or the ground becomes a point in a 3-D cloud. I turn those clouds into numbers a forester can use.</p>
-      <p>I'm a researcher in the Wheatland Geospatial Laboratory at the University of Maine, where I passed my MS thesis defense in November 2026. Before Maine, I trained in agriculture in Nepal and published field research on crop pests, soils and horticulture.</p>
+      <p>I'm a researcher in the Wheatland Geospatial Laboratory, School of Forest Resources, at the University of Maine, where I passed my MS thesis defense in November 2026. Before Maine, I trained in agriculture in Nepal and published field research on crop pests, soils and horticulture.</p>
+      <p class="profile-links" aria-label="Academic profiles">{% for l in site.links if l.label in ("Google Scholar", "ORCID", "ResearchGate", "LinkedIn") %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}</p>
       {% if site.groups %}<ul class="groups" aria-label="Labs and projects">{% for g in site.groups %}<li><a href="{{ g.url }}" target="_blank" rel="noopener"><strong>{{ g.name }}</strong><span>{{ g.note }}</span></a></li>{% endfor %}</ul>{% endif %}
     </div>
   </div>
