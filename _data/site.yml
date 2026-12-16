@@ -10,7 +10,7 @@ url: https://shambhu-09.github.io
 description: Forest remote sensing researcher at the University of Maine using airborne LiDAR and machine learning to estimate forest biomass and carbon, and how they change over time.
 tagline: I measure forests from the air. Airborne LiDAR and machine learning to estimate how much biomass Maine's forests hold, and how fast it changes.
 footer_line: Airborne LiDAR, forest biomass and carbon, from Nepal's farms to Maine's forests.
-email: shambhukatel07@gmail.com
+email: shambhu.katel@maine.edu
 portrait: /images/profile.jpg
 cv_pdf: /files/Katel_CV.pdf
 links:
@@ -49,7 +49,7 @@ nav:
 
 # Research themes shown on the home page and the Research page.
 # "papers" are words matched against publication titles; each paper goes to the first theme it matches.
-# "in_progress" lists unpublished work: keep it to a working title and a stage, no results.
+# Optional: "in_progress" under a theme lists unpublished work (a title and a stage). None is shown now.
 themes:
   - title: Forest biomass from airborne LiDAR
     short: Can laser scans from an airplane tell us how much wood and carbon a forest holds, even where no field plot sits underneath?
@@ -57,8 +57,6 @@ themes:
     image: /images/fieldwork/fieldwork-05.jpg
     image_alt: "A GNSS receiver on a tripod in a mossy spruce forest, with the field crew behind it"
     papers: [DigiSylva]
-    in_progress:
-      - {title: "Coregistration-free calibration of airborne laser scanning biomass models with public FIA data (thesis Chapter 1)", stage: "Manuscript in preparation"}
   - title: Watching forest carbon change
     short: When the same forest is scanned again and again, how small a change in biomass can we really detect?
     text: Howland Research Forest has been scanned by different aircraft and sensors from 2012 to 2026, in leaf-on and leaf-off seasons and at very different pulse densities. I apply biomass models to each scan and difference the predictions to track growth and loss, and test where the signal ends and sensor noise begins.
@@ -68,8 +66,6 @@ themes:
     image: /images/drone-lidar-forest.jpg
     image_alt: "Illustration of a drone scanning a forest with a laser"
     papers: []
-    in_progress:
-      - {title: "Monitoring aboveground biomass change with repeat airborne laser scanning at Howland Research Forest (thesis Chapter 2)", stage: "Manuscript in preparation"}
   - title: Crop pests, diseases and invasive plants
     short: Field trials in Nepal on which treatments actually protect rice, maize, vegetables and cardamom.
     text: Before forests, I worked on farms. With colleagues in Nepal I ran and analysed field trials of insecticides, fungicides and botanical pesticides against yellow stem borer, fall armyworm, leafminer, rice blast and Alternaria blight, and reviewed nematodes, desert locust, invasive Banmara weeds and how a changing climate shifts pests and diseases.

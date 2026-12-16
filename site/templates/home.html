@@ -105,7 +105,7 @@
         <span class="bento-text">
           <h3>{{ t.title }}</h3>
           <span class="bento-p">{{ t.short }}</span>
-          <span class="theme-meta">{% if n_papers %}{{ n_papers }} {{ "output" if n_papers == 1 else "outputs" }}{% endif %}{% if n_papers and n_wip %} · {% endif %}{% if n_wip %}{{ n_wip }} in progress{% endif %}<span aria-hidden="true"> →</span></span>
+          <span class="theme-meta">{% if n_papers %}{{ n_papers }} {{ "output" if n_papers == 1 else "outputs" }}{% endif %}{% if n_papers and n_wip %} · {% endif %}{% if n_wip %}{{ n_wip }} in progress{% endif %}{% if not n_papers and not n_wip %}Read more{% endif %}<span aria-hidden="true"> →</span></span>
         </span>
       </a>
       {% endfor %}
