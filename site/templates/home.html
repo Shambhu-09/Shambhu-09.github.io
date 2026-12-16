@@ -8,6 +8,7 @@
     <div class="hero-text">
       <p class="hello">Hi, I'm</p>
       <h1 class="hero-name">Shambhu <span class="hl">Katel</span></h1>
+      <p class="hero-role"><strong>{{ site.position }}</strong>, <a href="{{ site.position_lab.url }}" target="_blank" rel="noopener">{{ site.position_lab.name }}</a><br>{{ site.position_at }}</p>
       <p class="hero-focus">Forest remote sensing, LiDAR and biomass</p>
       <p class="hero-line">I work with LiDAR to study forest structure, aboveground biomass, and carbon. My research combines airborne laser scanning, field measurements, and machine learning to understand how forests grow and change over time.</p>
       <p class="hero-actions">
@@ -41,7 +42,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2 id="themes-h">Selected research</h2>
-      <p>{{ counts.scholarly }} publications{% if counts.citations %}, cited {{ counts.citations }} times{% endif %}, from forest LiDAR in Maine back to crop and soil research in Nepal.</p>
+      <p>{{ counts.scholarly }} publications, from forest LiDAR in Maine back to crop and soil research in Nepal.{% if counts.citations %} {% include "_cite_total.html" %}{% endif %}</p>
     </div>
     <div class="selected">
       {% for t in themes[:3] %}

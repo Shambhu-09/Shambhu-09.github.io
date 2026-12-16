@@ -4,6 +4,10 @@ short: Shambhu
 initials: SK
 surname: Katel
 role: Forest remote sensing scientist
+# Shown under the name on the home page. Change these three lines when the position changes.
+position: Research Assistant
+position_lab: {name: "Wheatland Geospatial Laboratory", url: "https://umaine.edu/wheatland-lab/wgl-team/"}
+position_at: "School of Forest Resources, University of Maine"
 title: Shambhu Katel | Forest Remote Sensing and Biomass
 # The site's main address. Change this if you move the site to your own domain later.
 url: https://shambhu-09.github.io
@@ -77,8 +81,8 @@ themes:
     image_alt: "Shambhu Katel checking rice panicles in a field in Nepal"
     papers: [insecticide, fungicide, pesticides, nematodes, desert locust, banmara, plant diseases]
   - title: Soils, nutrients and crop production
-    short: How fertilizers, soil fertility and nutrient management shape yields, mapped with GPS and GIS.
-    text: Experiments and surveys on organic and inorganic fertilizers, nitrogen management in rice and strawberry, seed priming and pinching, and a GIS map of soil fertility for a municipality in Nepal; plus a recent review of phosphorus across food and water systems. These GIS soil maps were my first step toward geospatial science.
+    short: How fertilizers, soil fertility and nutrient management shape yields.
+    text: Experiments and surveys on organic and inorganic fertilizers, nitrogen management in rice and strawberry, seed priming and pinching; plus a recent review of phosphorus across food and water systems.
     image: /images/soil-lab/soil-lab-01.jpg
     image_alt: "Shambhu Katel testing soil samples in a laboratory in Rajbiraj, Nepal"
     papers: [fertiliz, soil, nitrogen, phosphorus, biofortification, seed priming, pinching, cucumber cultivars]

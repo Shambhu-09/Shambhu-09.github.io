@@ -2,7 +2,8 @@
 {% block content %}
 <section class="page-head wrap">
   <h1>Publications</h1>
-  <p class="lede">{{ counts.scholarly }} publications so far{% if counts.citations %}, cited {{ counts.citations }} times{% endif %}: peer-reviewed papers, book chapters and preprints, written with {{ counts.coauthors }} co-authors. Newest first.</p>
+  <p class="lede">{{ counts.scholarly }} publications so far: peer-reviewed papers, book chapters and preprints, written with {{ counts.coauthors }} co-authors. Newest first.</p>
+  {% if counts.citations %}<p class="cite-total">{% include "_cite_total.html" %}</p>{% endif %}
   <p class="follow">Follow new pieces:
     {% for l in site.links if l.label in ("ResearchGate", "ORCID", "Google Scholar") %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
   </p>
@@ -14,12 +15,17 @@
     {% if n %}<button type="button" class="filter" data-filter="{{ k }}" aria-pressed="{{ 'true' if not k else 'false' }}">{{ label }} <span>{{ n }}</span></button>{% endif %}
     {% endfor %}
   </div>
+  <div class="filters by-theme" role="group" aria-label="Show one research theme">
+    <span class="by-label">By theme</span>
+    {% for t in themes %}{% if t["items"] %}<button type="button" class="filter" data-filter="theme-{{ loop.index }}" aria-pressed="false">{{ t.title }} <span>{{ t["items"]|length }}</span></button>{% endif %}
+    {% endfor %}
+  </div>
 </section>
 <section class="wrap">
   <ol class="entries" data-filterable>
     {% for w in own %}
     {% set label = {"article": "Peer-reviewed article", "chapter": "Book chapter", "preprint": "Preprint (in review)", "dataset": "Dataset", "conference": "Conference paper", "thesis": "Thesis", "oped": "Op-ed", "essay": "Note"}[w.kind] %}
-    <li class="entry{% if w.image or w.figure %} has-pic{% endif %}" data-kind="{{ w.kind }}{% if w.first %} first{% endif %}">
+    <li class="entry{% if w.image or w.figure %} has-pic{% endif %}" data-kind="{{ w.kind }}{% if w.first %} first{% endif %}{% if w.theme %} theme-{{ w.theme }}{% endif %}">
       <span class="entry-year">{{ w.date.year }}</span>
       {% include "_entry_pic.html" %}
       <div class="entry-main">

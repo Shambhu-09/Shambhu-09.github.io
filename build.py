@@ -145,6 +145,15 @@ def load_collection(folder: str, default_prefix: str) -> list[dict]:
 DOI = re.compile(r"10\.\d{4,9}/[^\s?#]+")
 
 
+def long_date(iso) -> str:
+    """2026-12-16 -> December 16, 2026"""
+    try:
+        d = date.fromisoformat(str(iso))
+    except ValueError:
+        return ""
+    return f"{d:%B} {d.day}, {d.year}"
+
+
 def add_citations(pubs: list[dict], email: str) -> None:
     """Adds "cited_by" (a number) to papers with a DOI, using OpenAlex (free, no account needed).
 
@@ -175,6 +184,7 @@ def add_citations(pubs: list[dict], email: str) -> None:
         if doi in saved:
             p["cited_by"] = saved[doi]["n"]
             p["openalex"] = saved[doi].get("id", "")
+            p["cited_on"] = long_date(saved[doi].get("checked"))
     store.parent.mkdir(parents=True, exist_ok=True)
     store.write_text(json.dumps(saved, indent=1))
 
@@ -437,6 +447,8 @@ def main() -> None:
     articles = [p for p in pubs if p["kind"] == "article"]
     scholarly = [p for p in pubs if p["kind"] in ("article", "chapter", "preprint", "conference")]
     total_citations = sum(p.get("cited_by", 0) for p in scholarly)
+    checked = [p["cited_on"] for p in scholarly if p.get("cited_on")]
+    cited_on = max(set(checked), key=checked.count) if checked else ""      # the day the numbers were fetched
     # journals and publishers my work appears in, with how many pieces each (home page + research page)
     journals = {}
     for p in scholarly:
@@ -472,7 +484,10 @@ def main() -> None:
                 continue
             if any(k.lower() in p["title"].lower() for k in theme.get("papers", [])):
                 theme["items"].append(p)
+                p["theme"] = site["themes"].index(theme) + 1
                 placed.add(id(p))
+        # the three papers shown on the Research page: the most cited ones, newest first
+        theme["key"] = sorted(sorted(theme["items"], key=lambda p: (p.get("cited_by", 0), p["date"]), reverse=True)[:3], key=lambda p: p["date"], reverse=True)
 
     # Map points: talks grouped by place + extra places + study places
     points = {}
@@ -616,7 +631,7 @@ def main() -> None:
     chapters = [p for p in pubs if p["kind"] == "chapter"]
     first_author = [p for p in scholarly if p.get("first")]
     counts = dict(papers=len(articles), chapters=len(chapters), first=len(first_author), talks=len(talks),
-                  awards=len(awards), citations=total_citations, journals=len(journals), coauthors=len(coauthors),
+                  awards=len(awards), citations=total_citations, cited_on=cited_on, journals=len(journals), coauthors=len(coauthors),
                   scholarly=len(scholarly))
     render("home.html", "/", themes=site.get("themes", []), articles=articles, journals=journals[:8],
            recent=[w for w in writing if w["kind"] in ("article", "chapter", "preprint", "conference")][:5], strip=strip,
@@ -624,7 +639,7 @@ def main() -> None:
     render("research.html", "/publications/", title="Research", pubs=pubs, total_citations=total_citations,
            description="Airborne LiDAR and machine learning for forest biomass and carbon in Maine, and earlier field research on crop protection, soils and horticulture in Nepal.",
            themes=site.get("themes", []), articles=scholarly, counts=counts)
-    render("writing.html", "/writing/", title="Publications", writing=writing, counts=counts,
+    render("writing.html", "/writing/", title="Publications", writing=writing, counts=counts, themes=site.get("themes", []),
            description=f"{len(scholarly)} publications: peer-reviewed papers, book chapters and preprints on forest remote sensing, crop protection, soils and horticulture.")
     render("redirect.html", "/year-archive/", target="/writing/")
     if talks:
