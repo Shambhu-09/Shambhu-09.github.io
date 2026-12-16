@@ -5,7 +5,7 @@ on:
     branches: [master, main]
   workflow_dispatch:
   schedule:
-    - cron: "0 9 * * 1"
+    - cron: "20 9 * * *"     # every day: new citation counts
 
 permissions:
   contents: write
@@ -50,6 +50,16 @@ jobs:
         run: python build.py
         env:
           SITE_BASE: ${{ steps.pages.outputs.base_path }}
+      - name: Save the new Google Scholar numbers
+        continue-on-error: true
+        run: |
+          if [ -n "$(git status --porcelain _data/scholar.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add _data/scholar.json
+            git commit -m "Update Google Scholar citations"
+            git pull --rebase --autostash && git push
+          fi
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
@@ -66,13 +76,13 @@ jobs:
         uses: actions/deploy-pages@v5
 
   # GitHub switches off scheduled runs in repositories with no activity for 60 days.
-  # Re-enabling the workflow every week restarts that count, so the weekly refresh never stops.
+  # Re-enabling the workflow on every run restarts that count, so the daily refresh never stops.
   keepalive:
     runs-on: ubuntu-latest
     permissions:
       actions: write
     steps:
-      - name: Keep the weekly schedule switched on
+      - name: Keep the daily schedule switched on
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
