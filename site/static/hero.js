@@ -36,7 +36,7 @@
   const Craft = window.Craft;
   let pointerActive = false, lastMove = 0, faded = 0, t0 = performance.now(), last = t0;
   const photo = new Image(); photo.decoding = "async"; photo.src = (window.SITE_BASE || "") + "/images/scene/forest.webp";     // the same trees cut out: tells the laser where each tree is
-  const view = new Image(); view.decoding = "async"; view.src = (window.SITE_BASE || "") + "/images/scene/hero-forest.webp";   // the photograph itself
+  const view = new Image(); view.decoding = "async"; view.src = (window.SITE_BASE || "") + "/images/scene/hero-trees.webp";   // the photograph itself
   const PH = { w: 1900, h: 634, shore: 583, tallest: 595 };   // in the photo's own pixels: the waterline, and the tallest tree above it
 
   // Small deterministic random generator so the forest is the same on every visit.
@@ -45,7 +45,7 @@
 
   let ground = 0;
   const groundY = () => ground || H * 0.8;
-  const PV = { w: 2576, h: 1200, shore: 892, cut: 100, cutH: 860 };     // full photograph, in its own pixels
+  const PV = { w: 2576, h: 800, shore: 796, cut: 100, cutH: 860 };     // full photograph, in its own pixels
 
   function layout() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -66,12 +66,12 @@
     surface = null; fresh = [];
     if (!photo.complete || !photo.naturalWidth || !view.complete || !view.naturalWidth) return;
     const wide = W > 760, dark = document.documentElement.dataset.theme === "dark";
-    const s = wide ? Math.max(W / PV.w, H / PV.h) : Math.max(W / PV.w, (330 + W * 0.2) / PV.h), w = PV.w * s, h = PV.h * s;
-    const left = W - w, top = wide ? (H - h) * 0.45 : H - h;
+    const s = wide ? Math.max(W / PV.w, H * 0.94 / PV.h) : Math.max(W / PV.w, (330 + W * 0.2) / PV.h), w = PV.w * s, h = PV.h * s;
+    const left = W - w, top = wide ? Math.min(0, H * 0.94 - h) : H - h - 30;
     ground = top + PV.shore * s;
     const make = (k) => { const c = document.createElement("canvas"); c.width = Math.ceil(W * k); c.height = Math.ceil(H * k); const x = c.getContext("2d", { willReadFrequently: k === 1 }); x.setTransform(k, 0, 0, k, 0, 0); return [c, x]; };
     const [pic, p] = make(dpr); p.imageSmoothingQuality = "high"; p.drawImage(view, left, top, w, h);
-    if (dark) { p.globalCompositeOperation = "source-atop"; p.fillStyle = "rgba(8,20,13,.42)"; p.fillRect(0, 0, W, H); }
+    if (dark) { p.globalCompositeOperation = "source-atop"; p.fillStyle = "rgba(8,20,13,.3)"; p.fillRect(0, 0, W, H); }
     p.globalCompositeOperation = "destination-out"; fade(p, top); woods = pic;
     const [, m] = make(1); m.drawImage(photo, left, top + PV.cut * s, w, PV.cutH * s);
     const cw = Math.ceil(W), ch = Math.ceil(H), d = m.getImageData(0, 0, cw, ch).data, gy = groundY();

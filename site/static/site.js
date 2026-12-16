@@ -86,13 +86,6 @@
   });
 
   // light / dark mode
-  const themeBtn = document.querySelector(".theme-btn");
-  if (themeBtn) themeBtn.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("look", next); } catch (e) { /* private mode */ }
-    dispatchEvent(new Event("themechange"));
-  });
 
   // reading progress bar on long pages (essays)
   if (document.querySelector(".essay-page")) {

@@ -1124,3 +1124,7 @@ main { position: relative; isolation: isolate; overflow-x: clip; }
 .portrait img { border-radius: 46% 54% 24px 24px / 30% 34% 24px 24px; box-shadow: 0 30px 60px -28px rgba(24, 44, 30, .55); }
 @media (max-width: 1180px) { .sprig { --v: 84px; } .sprig::before { opacity: .12; } }
 @media (max-width: 760px) { .sprig.top { display: none; } .sprig { --v: 70px; } }
+
+/* dark only; the opening scene is forest from edge to edge, with firs in front */
+.fir-front { position: absolute; left: 0; right: 0; bottom: 0; z-index: 0; height: clamp(120px, 12.5vw, 240px); background: url(/images/scene/fir-front.webp) 50% 100% / auto 100% repeat-x; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 33%, #000 60%); mask-image: linear-gradient(90deg, transparent 33%, #000 60%); }
+@media (max-width: 760px) { .fir-front { height: 120px; -webkit-mask-image: none; mask-image: none; } }
