@@ -708,10 +708,10 @@ body.lb-open, body.pal-open { overflow: hidden; }
 [data-season="spring"] { --stand: #4f9f45; }
 [data-theme="dark"][data-season="spring"] { --stand: #98d98a; }
 .season-tag { font-weight: 600; color: var(--ink); }
-[data-season="autumn"] .season-tag::before { content: "🍂 Autumn in the Maine woods."; }
-[data-season="winter"] .season-tag::before { content: "❄️ Winter in the Maine woods."; }
-[data-season="spring"] .season-tag::before { content: "🌸 Spring in the Maine woods."; }
-[data-season="summer"] .season-tag::before { content: "🌲 Summer in the Maine woods."; }
+[data-season="autumn"] .season-tag::before { content: "🍂 From the roof of the world to the woods of Maine."; }
+[data-season="winter"] .season-tag::before { content: "❄️ From the roof of the world to the woods of Maine."; }
+[data-season="spring"] .season-tag::before { content: "🌸 From the roof of the world to the woods of Maine."; }
+[data-season="summer"] .season-tag::before { content: "🌲 From the roof of the world to the woods of Maine."; }
 
 /* ---------- scroll reveal (site.js adds .rv, then .in when the element is on screen) ---------- */
 .rv { opacity: 0; transform: translateY(22px); transition: opacity .75s cubic-bezier(.2, .7, .2, 1) var(--rv-d, 0ms), transform .75s cubic-bezier(.2, .7, .2, 1) var(--rv-d, 0ms); }
