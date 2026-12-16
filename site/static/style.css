@@ -1082,3 +1082,45 @@ body.lb-open, body.pal-open { overflow: hidden; }
 .selected .bento-pic img { width: 100%; height: 100%; object-fit: cover; }
 .hero-bar > span { background: rgba(20, 32, 25, .62); padding: 8px 14px; border-radius: 999px; text-shadow: none; }
 @media (max-width: 760px) { .hero-bar > span { font-size: .78rem; } .motion-btn { flex: none; } .section-head { grid-template-columns: 1fr; gap: 10px; } }
+
+/* ---------- living sections: fir branches, sun and shade, mist and a spruce line ---------- */
+main { position: relative; isolation: isolate; overflow-x: clip; }
+.wood { position: relative; isolation: isolate; overflow-x: clip; background:
+  radial-gradient(44% 36% at 86% 38%, rgba(255, 244, 209, .95), transparent 72%),
+  radial-gradient(40% 38% at 6% 58%, rgba(214, 224, 196, .62), transparent 72%),
+  var(--paper); }
+[data-theme="dark"] .wood { background: radial-gradient(44% 36% at 86% 38%, rgba(78, 98, 62, .3), transparent 72%), radial-gradient(40% 38% at 6% 58%, rgba(38, 66, 48, .55), transparent 72%), var(--paper); }
+.wood > .wrap { position: relative; z-index: 1; }
+.sprig { --v: max(96px, calc((100vw - 1104px) / 2 + 6px)); position: absolute; top: -30px; width: calc(var(--v) * 1.5); aspect-ratio: 930 / 730; pointer-events: none; z-index: -1; transform-origin: 30% 0; animation: sway 9s ease-in-out infinite alternate; }
+.sprig::before { content: ""; position: absolute; left: 4%; top: 12%; width: 210%; aspect-ratio: 700 / 620; background: url(/images/scene/fir-shadow.webp) 0 0 / 100% 100% no-repeat; opacity: .2; filter: blur(3px); }
+.sprig::after { content: ""; position: absolute; inset: 0; background: url(/images/scene/fir-branch.webp) 0 0 / 100% 100% no-repeat; }
+.sprig.left { left: calc(var(--v) * -.5); rotate: -4deg; }
+.sprig.right { right: calc(var(--v) * -.5); rotate: 4deg; transform-origin: 70% 0; }
+.sprig.right::before, .sprig.right::after { scale: -1 1; }
+.sprig.right::before { left: auto; right: 4%; }
+.about .sprig { top: 34px; }
+.sprig.page { top: clamp(150px, 20vw, 300px); }
+.sprig.top { left: calc(var(--v) * -.48); top: -14px; width: calc(var(--v) * 1.42); z-index: 1; }
+.sprig.top::before { width: 150%; opacity: .16; }
+[data-theme="dark"] .sprig::after { filter: brightness(.62) saturate(.85); }
+[data-theme="dark"] .sprig::before { opacity: .5; filter: blur(3px) brightness(.1); }
+@keyframes sway { from { transform: rotate(-.7deg); } to { transform: rotate(1.1deg); } }
+@media (prefers-reduced-motion: reduce) { .sprig { animation: none; } }
+.about { padding-bottom: 0; }
+.treeline { height: max(190px, 23.3vw); margin-top: 8px; background: url(/images/scene/treeline.webp) 50% 100% / cover no-repeat; position: relative; }
+[data-theme="dark"] .treeline { background-image: url(/images/scene/treeline-dark.webp); }
+.deep { --deep: #1d3a2b; background: radial-gradient(70% 60% at 50% 45%, #2a5140, transparent 75%), var(--deep); margin-top: -1px; padding-top: clamp(28px, 4vw, 56px); }
+[data-theme="dark"] .deep { --deep: #17261d; background: radial-gradient(70% 60% at 50% 45%, #20372a, transparent 75%), var(--deep); }
+.deep .section-head h2 { color: #fffdf4; }
+.deep .section-head p { color: #d6dfcd; }
+.deep .more-link a { color: #f0dcae; }
+.photo-break { --fade: linear-gradient(transparent, #000 24%, #000 74%, transparent); background: var(--paper); }
+.photo-break img { -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+.photo-break.after-deep { height: clamp(280px, 40vw, 600px); margin-top: -1px; background: linear-gradient(#1d3a2b 35%, var(--paper) 75%); }
+[data-theme="dark"] .photo-break.after-deep { background: linear-gradient(#17261d 35%, var(--paper) 75%); }
+.page-band { --fade: linear-gradient(#000 45%, transparent); height: clamp(140px, 19vw, 280px); }
+.ground { background: var(--paper); }
+.ground-bg { --fade: linear-gradient(transparent, #000 20%, #000 84%, transparent); -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+.portrait img { border-radius: 46% 54% 24px 24px / 30% 34% 24px 24px; box-shadow: 0 30px 60px -28px rgba(24, 44, 30, .55); }
+@media (max-width: 1180px) { .sprig { --v: 84px; } .sprig::before { opacity: .12; } }
+@media (max-width: 760px) { .sprig.top { display: none; } .sprig { --v: 70px; } }

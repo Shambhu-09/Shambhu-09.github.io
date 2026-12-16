@@ -3,6 +3,7 @@
 {% block content %}
 <section class="hero" aria-label="Introduction">
   <canvas id="scan" aria-hidden="true"></canvas>
+  <span class="sprig top" aria-hidden="true"></span>
   <div class="hero-inner">
     <div class="hero-text">
       <p class="hello">Hi, I'm</p>
@@ -19,7 +20,8 @@
   <p class="hero-bar"><span>Demo laser scan over my photo of the forest below Katahdin, Maine</span><button type="button" class="motion-btn"><i aria-hidden="true"></i><span>Pause animations</span></button></p>
 </section>
 
-<section class="band" aria-labelledby="about-h">
+<section class="band wood about" aria-labelledby="about-h">
+  <span class="sprig right" aria-hidden="true"></span>
   <div class="wrap intro">
     <figure class="portrait">
       <img src="{{ (portrait_small or site.portrait)|enc }}" alt="{{ site.home_photo_alt or site.name }}" width="1100" height="1128">
@@ -32,9 +34,10 @@
       {% if site.groups %}<ul class="groups" aria-label="Labs and projects">{% for g in site.groups %}<li><a href="{{ g.url }}" target="_blank" rel="noopener"><strong>{{ g.name }}</strong><span>{{ g.note }}</span></a></li>{% endfor %}</ul>{% endif %}
     </div>
   </div>
+  <div class="treeline" aria-hidden="true"></div>
 </section>
 
-<section class="band tint" id="research" aria-labelledby="themes-h">
+<section class="band deep" id="research" aria-labelledby="themes-h">
   <div class="wrap">
     <div class="section-head">
       <h2 id="themes-h">Selected research</h2>
@@ -57,9 +60,10 @@
   </div>
 </section>
 
-<figure class="photo-break"><img src="/images/scene/band-katahdin.webp" alt="Chimney Pond and the mountain walls of Katahdin, Maine, in autumn" width="2000" height="877" loading="lazy"></figure>
+<figure class="photo-break after-deep"><img src="/images/scene/band-katahdin.webp" alt="Chimney Pond and the mountain walls of Katahdin, Maine, in autumn" width="2000" height="877" loading="lazy"></figure>
 
-<section class="band" aria-labelledby="demo-h">
+<section class="band wood" aria-labelledby="demo-h">
+  <span class="sprig left" aria-hidden="true"></span>
   <div class="wrap cloud-sec" id="lidar-3d">
     <div class="cloud-head">
       <h2 id="demo-h">Step inside a laser scan</h2>
@@ -95,7 +99,8 @@
   </div>
 </section>
 
-<section class="band" aria-labelledby="pubs-h">
+<section class="band wood" aria-labelledby="pubs-h">
+  <span class="sprig right" aria-hidden="true"></span>
   <div class="wrap">
     <div class="section-head"><h2 id="pubs-h">Recent publications</h2><p>The newest papers and preprints. The full list has {{ counts.scholarly }}.</p></div>
     <ol class="pubs">
@@ -107,7 +112,7 @@
   </div>
 </section>
 
-<section class="band tint contact" id="contact">
+<section class="band wood contact" id="contact">
   <div class="wrap contact-grid">
     <div>
     <h2>Let's talk forests.</h2>

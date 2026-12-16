@@ -87,6 +87,19 @@
   const edge = () => Math.min(0.62, ((W - Math.min(W, 1200)) / 2 + Math.min(48, W * 0.04) + 560) / W);
   const clear = (x) => (W > 760 ? Math.max(0, Math.min(1, (x / W - edge() - 0.06) / 0.12)) : 1);
 
+  // Morning mist on the pond: the photograph thins out unevenly at its lower edge instead of stopping on a line.
+  function mist(x, deep) {
+    const g = x.createLinearGradient(0, H - deep * 0.62, 0, H);
+    for (let k = 0; k <= 10; k++) { const t = k / 10; g.addColorStop(t, `rgba(0,0,0,${t * t * (3 - 2 * t)})`); }
+    x.fillStyle = g; x.fillRect(0, H - deep, W, deep + 1);
+    const n = Math.ceil(W / 130);
+    for (let i = 0; i <= n; i++) {
+      const r = deep * (0.75 + 0.5 * Math.abs(Math.sin(i * 2.4))), cx = i / n * W, cy = H + deep * (0.02 + 0.12 * Math.sin(i * 1.7));
+      const c = x.createRadialGradient(0, 0, 0, 0, 0, r); c.addColorStop(0, "rgba(0,0,0,.55)"); c.addColorStop(0.5, "rgba(0,0,0,.24)"); c.addColorStop(1, "rgba(0,0,0,0)");
+      x.save(); x.translate(cx, cy); x.scale(2.3, 1); x.fillStyle = c; x.fillRect(-r, -r, r * 2, r * 2); x.restore();
+    }
+  }
+
   // A plain background behind the words: left on a computer, above on a phone.
   function fade(x, top) {
     if (W > 760) {
@@ -94,7 +107,9 @@
 const from = a - 0.1; g.addColorStop(0, "rgba(0,0,0,1)");
       for (let k = 0; k <= 16; k++) { const t = k / 16, e = t * t * t * (t * (t * 6 - 15) + 10); g.addColorStop(Math.min(1, (from + (b - from) * t) / b), `rgba(0,0,0,${1 - e})`); }
       x.fillStyle = g; x.fillRect(0, 0, W * b, H);
+      mist(x, Math.min(150, H * 0.2));
     } else {
+      mist(x, 70);
       const g = x.createLinearGradient(0, top, 0, top + 90); g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, W, top + 90);
     }
   }
