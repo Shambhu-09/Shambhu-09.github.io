@@ -154,38 +154,14 @@ def long_date(iso) -> str:
     return f"{d:%B} {d.day}, {d.year}"
 
 
-def scholar_profile(site: dict) -> dict:
-    """Total citations and h-index from the public Google Scholar profile linked in site.yml.
+def scholar_profile() -> dict:
+    """Total citations and h-index from my Google Scholar profile, as last read by hand or by my weekly task.
 
-    One polite request per build (Scholar's robots.txt allows /citations?user=...). When Google does not
-    answer, the last saved numbers in _data/scholar.json stay on the site together with their own date.
+    Google Scholar refuses requests from GitHub, so the numbers live in _data/scholar.json with the day
+    they were read. Change that file to change the numbers on the site. Without it, OpenAlex is used.
     """
-    import urllib.request
     store = ROOT / "_data" / "scholar.json"
-    old = json.loads(store.read_text()) if store.exists() else {}
-    link = next((l["url"] for l in site.get("links", []) if "scholar.google" in l["url"]), "")
-    if not link or os.environ.get("SITE_OFFLINE") == "1":
-        return old
-    try:
-        user = re.search(r"user=([\w-]+)", link).group(1)
-        req = urllib.request.Request(f"https://scholar.google.com/citations?user={user}&hl=en",
-                                     headers={"User-Agent": f"Mozilla/5.0 (compatible; personal-website-build; mailto:{site.get('email', '')})", "Accept-Language": "en"})
-        with urllib.request.urlopen(req, timeout=20) as r:
-            page = r.read().decode("utf-8", "replace")
-        cells = [int(n) for n in re.findall(r'class="gsc_rsb_std">(\d+)<', page)]      # all, since; three rows
-        if len(cells) < 6 or site["name"].split()[-1] not in page:
-            raise ValueError("the profile page did not show the numbers")
-        new = {"citations": cells[0], "h_index": cells[2], "i10_index": cells[4], "checked": date.today().isoformat()}
-        if new["citations"] < old.get("citations", 0) * 0.7:
-            raise ValueError(f"{new['citations']} looks too low next to {old['citations']}")
-    except Exception as exc:  # noqa: BLE001 - keep the last numbers
-        print(f"  ! Google Scholar: {exc.__class__.__name__}: {exc}; keeping {old.get('citations')} from {old.get('checked')}")
-        return old
-    print(f"  Google Scholar: {new['citations']} citations, h-index {new['h_index']}")
-    days = (date.today() - date.fromisoformat(old["checked"])).days if old.get("checked") else 99
-    if days > 6 or any(new[k] != old.get(k) for k in ("citations", "h_index", "i10_index")):
-        store.write_text(json.dumps(new, indent=1) + "\n")       # the workflow commits this file when it changes
-    return new
+    return json.loads(store.read_text()) if store.exists() else {}
 
 
 def add_citations(pubs: list[dict], email: str) -> None:
@@ -481,7 +457,7 @@ def main() -> None:
     articles = [p for p in pubs if p["kind"] == "article"]
     scholarly = [p for p in pubs if p["kind"] in ("article", "chapter", "preprint", "conference")]
     total_citations = sum(p.get("cited_by", 0) for p in scholarly)
-    scholar = scholar_profile(site)
+    scholar = scholar_profile()
     checked = [p["cited_on"] for p in scholarly if p.get("cited_on")]
     cited_on = max(set(checked), key=checked.count) if checked else ""      # the day the numbers were fetched
     # journals and publishers my work appears in, with how many pieces each (home page + research page)
