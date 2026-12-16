@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="page-head wrap">
-  <h1>People</h1>
+  <h1>{{ people.heading or "People" }}</h1>
   <p class="lede">{{ people.intro }}</p>
   <ul class="pstats" aria-label="At a glance">
     <li><strong>{{ people.chapters|length }}</strong> {{ "university" if people.chapters|length == 1 else "universities" }}</li>
@@ -21,7 +21,7 @@
         <h2 id="ch-{{ loop.index }}">{{ c.place }}</h2>
         <p class="plab">{{ c.lab }}<br><span>{{ c.unit }}</span></p>
         <p class="prole">{{ c.role }}</p>
-        <p class="ptextrail">{{ c.text }}</p>
+        {% if c.text %}<p class="ptextrail">{{ c.text }}</p>{% endif %}
       </header>
       <div class="pgrid">
         {% for p in c.people %}{% include "_person.html" %}{% endfor %}
@@ -51,7 +51,6 @@
   <div class="wrap">
     <div class="section-head">
       <h2 id="collab-h">Collaborators</h2>
-      <p>Colleagues I research and write with.</p>
     </div>
     <div class="pgrid three">
       {% set accent = "sap" %}

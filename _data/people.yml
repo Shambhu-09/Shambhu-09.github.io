@@ -9,9 +9,10 @@
 # Fields: name, title (their job), tag (short label, optional), text (one or two sentences),
 #         url (their website), link (what the button says), photo (optional)
 
+heading: Mentors and Collaborators
 intro: >-
-  Research is a team sport. These are the advisors who taught me, in Maine and in Nepal,
-  and the colleagues I research and write with.
+  Meet the advisors, mentors, and colleagues who have guided my academic journey and
+  worked with me on research in forestry, agriculture, and remote sensing.
 
 # Photos that start with https:// are shown straight from the University of Maine website.
 # If one ever disappears, the initials show instead. A file in images/people/ needs no "photo:" line.
@@ -20,11 +21,10 @@ photo_credit: "Portraits of University of Maine faculty: University of Maine."
 chapters:
   - place: University of Maine
     short: UMaine
-    years: "2025 – now"
+    years: "2025 – 2026"
     unit: School of Forest Resources
     lab: Wheatland Geospatial Laboratory
     role: MS in Forest Resources · Research and Teaching Assistant
-    text: Where I moved from crop fields to forests, and learned to turn airborne laser scans into estimates of forest biomass and carbon.
     people:
       - name: Xinyuan Wei
         photo: https://umaine.edu/directory/wp-content/uploads/sites/1042/2026/05/Xinyuan-Wei_Nutting.jpg
@@ -65,23 +65,22 @@ chapters:
     unit: Gothgaun, Morang, Nepal
     lab: G.P. Koirala College of Agriculture and Research Centre
     role: BSc in Agriculture (Hons.)
-    text: Where I learned to run field trials, dig soil profiles and write papers.
     people:
       - name: Biplov Oli
         title: Assistant Professor of Soil Science, Agriculture and Forestry University, Nepal · PhD candidate, Florida International University
-        tag: BSc advisor
+        tag: Undergraduate mentor
         text: Soil science. Co-author on GIS soil-fertility mapping in Nepal and the 2026 phosphorus stewardship review.
         url: https://doi.org/10.3390/agronomy16181858
         link: Our 2026 paper
       - name: Koshraj Upadhyay
         title: Former Assistant Professor of Plant Breeding, Tribhuvan University, Nepal
-        tag: BSc advisor
+        tag: Undergraduate mentor
         text: Plant breeding. Co-author on our review of nanotechnology in agriculture and our wheat heat-tolerance study.
         url: https://doi.org/10.5455/faa.127296
         link: Our review
       - name: Nirmal Adhikari
         title: Assistant Professor of Plant Pathology, Purbanchal University (GPCAR), Nepal
-        tag: BSc advisor
+        tag: Undergraduate advisor
         text: Plant pathology. Co-author on trials of fungicides and insecticides in rice and radish.
         url: https://doi.org/10.1080/23311932.2023.2218254
         link: Our rice paper
@@ -109,9 +108,12 @@ collaborators:
     link: Our preprint
   - name: Biplov Oli
     title: "Assistant Professor of Soil Science, Agriculture and Forestry University, Nepal · PhD candidate, Florida International University"
-    text: My BSc advisor, and co-author on our soil fertility studies in Nepal and the 2026 phosphorus stewardship review.
+    text: My undergraduate mentor, and co-author on our soil fertility studies in Nepal and the 2026 phosphorus stewardship review.
     url: https://doi.org/10.3390/agronomy16181858
     link: Our phosphorus review
+  - name: Abhishek Khadka
+    title: "PhD candidate, Asian Institute of Technology, Thailand"
+    text: Co-author on two finger millet chapters and our review of cereal imports in Nepal.
   - name: Chenye Zhang
     title: "PhD student, University of Maine"
     text: Co-author on DigiSylva.
@@ -187,9 +189,6 @@ collaborators:
     text: Co-author on nitrogen in spring rice and on our Salicornia review.
     url: https://doi.org/10.5455/faa.99074
     link: Our rice paper
-  - name: Abhishek Khadka
-    title: "PhD candidate, Asian Institute of Technology, Thailand"
-    text: Co-author on two finger millet chapters and our review of cereal imports in Nepal.
   - name: Sagar Koirala
     title: "Agriculture and climate researcher, Kathmandu, Nepal"
     text: Co-author on climate-smart agriculture, okra seed priming and beekeeping.
