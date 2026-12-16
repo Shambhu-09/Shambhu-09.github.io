@@ -24,7 +24,7 @@
   {% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
   <meta name="theme-color" content="#0a1628">
   <script>(function(){var s=["winter","winter","spring","spring","spring","summer","summer","summer","autumn","autumn","autumn","winter"][new Date().getMonth()];try{var q=new URLSearchParams(location.search).get("season");if(/^(winter|spring|summer|autumn)$/.test(q))s=q}catch(e){}document.documentElement.dataset.season=s})();</script>
-  <script>try{if(localStorage.getItem("mode")==="light"){document.documentElement.dataset.theme="light";document.querySelector("meta[name=theme-color]").content="#f4f8fe"}if(localStorage.getItem("motion")==="off")document.documentElement.classList.add("motion-off")}catch(e){}window.Motion={get paused(){return document.documentElement.classList.contains("motion-off")}}</script>
+  <script>try{if(sessionStorage.getItem("mode")==="light"){document.documentElement.dataset.theme="light";document.querySelector("meta[name=theme-color]").content="#f4f8fe"}if(localStorage.getItem("motion")==="off")document.documentElement.classList.add("motion-off")}catch(e){}window.Motion={get paused(){return document.documentElement.classList.contains("motion-off")}}</script>
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/images/favicon-32x32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon-180x180.png">

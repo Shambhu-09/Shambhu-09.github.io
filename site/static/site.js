@@ -87,14 +87,14 @@
 
   // light / dark mode
 
-  // dark / light button: dark is the first view, and the choice is remembered
+  // dark / light button: every visit starts in dark; light lasts while this tab is open
   const themeBtn = document.querySelector(".theme-btn"), rootEl = document.documentElement;
   const nameBtn = () => themeBtn && themeBtn.setAttribute("aria-label", rootEl.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
   if (themeBtn) themeBtn.addEventListener("click", () => {
     const next = rootEl.dataset.theme === "dark" ? "light" : "dark";
     rootEl.dataset.theme = next;
     const bar = document.querySelector('meta[name="theme-color"]'); if (bar) bar.content = next === "dark" ? "#0a1628" : "#f4f8fe";
-    try { localStorage.setItem("mode", next); } catch (e) { /* private mode */ }
+    try { sessionStorage.setItem("mode", next); } catch (e) { /* private mode */ }
     nameBtn(); dispatchEvent(new Event("themechange"));
   });
   nameBtn();
