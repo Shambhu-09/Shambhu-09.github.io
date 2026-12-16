@@ -19,7 +19,6 @@ extra:
   - {name: "Sankhuwasabha, Nepal", latlng: [27.370, 87.220], kind: Fieldwork, text: "Botanical pesticides on large cardamom"}
   - {name: "Saptari, Nepal", latlng: [26.620, 86.700], kind: Fieldwork, text: "Soil fertility survey and GIS maps"}
   - {name: "Rajbiraj, Nepal", latlng: [26.540, 86.750], kind: Fieldwork, text: "Soil tests at the provincial soil and fertilizer laboratory, 2022"}
-  - {name: "Dhanusha, Nepal", latlng: [26.830, 86.030], kind: Fieldwork, text: "GPS and GIS soil fertility mapping"}
   - {name: "Bardiya, Nepal", latlng: [28.300, 81.430], kind: Fieldwork, text: "Leaf color chart nitrogen management in spring rice"}
   - {name: "Rolpa, Nepal", latlng: [28.380, 82.650], kind: Fieldwork, text: "Maize seed production survey"}
   - {name: "Nawalpur, Nepal", latlng: [27.650, 84.100], kind: Fieldwork, text: "Seed priming of okra"}

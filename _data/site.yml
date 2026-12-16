@@ -74,7 +74,7 @@ themes:
     papers: [insecticide, fungicide, pesticides, nematodes, desert locust, banmara, plant diseases]
   - title: Soils, nutrients and crop production
     short: How fertilizers, soil fertility and nutrient management shape yields, mapped with GPS and GIS.
-    text: Experiments and surveys on organic and inorganic fertilizers, nitrogen management in rice and strawberry, seed priming and pinching, and GIS maps of soil fertility for municipalities in Nepal; plus a recent review of phosphorus across food and water systems. These GIS soil maps were my first step toward geospatial science.
+    text: Experiments and surveys on organic and inorganic fertilizers, nitrogen management in rice and strawberry, seed priming and pinching, and a GIS map of soil fertility for a municipality in Nepal; plus a recent review of phosphorus across food and water systems. These GIS soil maps were my first step toward geospatial science.
     image: /images/soil-lab/soil-lab-01.jpg
     image_alt: "Shambhu Katel testing soil samples in a laboratory in Rajbiraj, Nepal"
     papers: [fertiliz, soil, nitrogen, phosphorus, biofortification, seed priming, pinching, cucumber cultivars]
