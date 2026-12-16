@@ -97,6 +97,16 @@ collaborators:
     text: Labmate and co-author on DigiSylva.
     url: https://umaine.edu/wheatland-lab/wgl-team/
     link: Lab page
+  - name: David Sandilands
+    title: "Aerial survey pilot and remote sensing specialist, University of Maine"
+    text: Co-author on DigiSylva.
+    url: https://doi.org/10.5194/essd-2026-773
+    link: Our preprint
+  - name: Chenye Zhang
+    title: "PhD student, University of Maine"
+    text: Co-author on DigiSylva.
+    url: https://doi.org/10.5194/essd-2026-773
+    link: Our preprint
   - name: Honey Raj Mandal
     title: "Nepal"
     text: My most frequent co-author from Nepal, on reviews and field studies from strawberry and nematodes to soil fertility.
@@ -210,6 +220,73 @@ collaborators:
     text: Co-author on our review of nanotechnology in agriculture.
     url: https://doi.org/10.5455/faa.127296
     link: Our review
-
-# Co-authors without a card, as their names are written in the papers
-more_coauthors: ["A. Abebe", "A. Adhikari", "B. Adhikari", "E. A. Ali", "S. Baidhya", "M. Basnet", "P. Belbase", "R. Bhandari", "S. Bhandari", "M. S. B. Bhaskar", "N. Bhattarai", "N. Bista", "P. Chaudhari", "M. K. Chaudhary", "P. Chavula", "P. K. Chhetri", "G. D. Chilumpha", "B. Dahal", "S. Devkota", "S. Dhimal", "P. Gautam", "S. Gautam", "R. Gelal", "N. P. Ghimire", "T. Girma", "P. Gyawali", "G. C. Hurtt", "K. Kafle", "N. Karki", "R. Karki", "A. Katuwal", "S. Khadka", "S. Khanal", "A. Kharel", "B. S. Lamshal", "L. Ma", "S. Mansingh", "D. K. Mehata", "A. Mehta", "P. Neupane", "S. Neupane", "K. Oli", "S. Oli", "A. Owen", "A. Padhan", "K. R. Pant", "P. Pokhrel", "S. Pokhrel", "T. Regmi", "S. Rijal", "K. Sadeso", "D. Sandilands", "S. K. Shah", "B. Sharma", "R. Sharma", "S. Shentema", "S. Shrestha", "P. Simkhada", "A. Soti", "A. Subedi", "S. Subedi", "N. Thapa", "S. B. Thapa", "U. Timilsina", "J. C. White", "B. Yadav", "S. Yadav", "M. Yasin", "C. Zhang"]
+  - name: Amrit Katuwal
+    title: "Research Assistant, National Citrus Research Programme, Nepal"
+    text: Co-author on strawberry nitrogen, medicinal plants and desert locust papers.
+    url: https://doi.org/10.1016/j.heliyon.2023.e16334
+    link: Our strawberry paper
+  - name: Karuna Kafle
+    title: "Entomology researcher, United States"
+    text: Lead author of our GIS soil-fertility map of Dhanushadham, Nepal.
+    url: https://doi.org/10.5455/faa.93545
+    link: Our GIS paper
+  - name: Mukesh Chaudhary
+    title: "Soil health researcher, United States"
+    text: Lead author of our review of cereal biofortification.
+    url: https://doi.org/10.26480/ppsc.01.2022.01.07
+    link: Our review
+  - name: Sudeep Subedi
+    title: "PhD student in plant breeding and genetics, United States"
+    text: Co-author on our reviews of plant-parasitic nematodes and the desert locust.
+    url: https://doi.org/10.3126/janr.v4i2.33950
+    link: Our review
+  - name: Priyanka Belbase
+    title: "Remote sensing scientist"
+    text: Co-author on our 2026 phosphorus stewardship review.
+    url: https://doi.org/10.3390/agronomy16181858
+    link: Our 2026 paper
+  - name: Abhilash Padhan
+    title: "Fruit scientist, Odisha, India"
+    text: Co-author on our kiwifruit and strawberry postharvest chapters.
+    url: https://doi.org/10.1201/9781003610045-18
+    link: Our chapter
+  - name: Aman Mehta
+    title: "Precision agriculture researcher and UAV pilot"
+    text: Co-author on our Salicornia review.
+    url: https://doi.org/10.53663/turjfas.1280239
+    link: Our review
+  - name: Ankit Soti
+    title: "Assistant Professor of Entomology, Tribhuvan University, Nepal"
+    text: Co-author on our fall armyworm trial in spring maize.
+    url: https://doi.org/10.59983/s2023010202
+    link: Our maize paper
+  - name: Bishnu Yadav
+    title: "Agricultural scientist, Varanasi, India"
+    text: Co-author on nitrogen in strawberry and soil fertility in Rupani, Saptari.
+    url: https://doi.org/10.59983/s2023010204
+    link: Our soil paper
+  - name: Krishna Raj Pant
+    title: "Agriculture Officer, Mahendranagar, Nepal"
+    text: Co-author on soil fertility in Rupani, Saptari.
+    url: https://doi.org/10.59983/s2023010204
+    link: Our soil paper
+  - name: Rashil Gelal
+    title: "Agriculture graduate, Biratnagar, Nepal"
+    text: Co-author on our GIS soil-fertility map of Dhanushadham, Nepal.
+    url: https://doi.org/10.5455/faa.93545
+    link: Our GIS paper
+  - name: Niru Thapa
+    title: "Purbanchal University, Nepal"
+    text: Co-author on our fall armyworm trial in spring maize.
+    url: https://doi.org/10.59983/s2023010202
+    link: Our maize paper
+  - name: Pramod Gyawali
+    title: "Agriculture graduate, Kathmandu, Nepal"
+    text: Co-author on our review of the invasive plant Banmara.
+    url: https://doi.org/10.1016/j.jafr.2024.101031
+    link: Our review
+  - name: Netra Prasad Ghimire
+    title: "Purbanchal University, Nepal"
+    text: Co-author on our review of the invasive plant Banmara.
+    url: https://doi.org/10.1016/j.jafr.2024.101031
+    link: Our review
