@@ -1296,3 +1296,4 @@ main + .grove { margin-top: 0; }
 @media (min-width: 1000px) { .r-card { display: flex; flex-direction: column; } .r-card:nth-child(2) .r-photo { flex: 1 1 260px; height: 0; aspect-ratio: auto; object-position: 60% 40%; } }
 .mark-name { white-space: nowrap; } .mono { flex: none; }
 @media (max-width: 880px) { .mark-name { display: none; } }
+.dropdown .ext { font-style: normal; color: var(--forest); }

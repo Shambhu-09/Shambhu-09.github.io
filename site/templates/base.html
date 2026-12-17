@@ -49,12 +49,12 @@
           <button type="button" class="nav-top" aria-expanded="false" aria-controls="menu-{{ loop.index }}"{% if here %} data-current{% endif %}>{{ item.label }}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></button>
           <div class="dropdown" id="menu-{{ loop.index }}">
             {% for c in item.children %}
-            <a href="{{ c.url }}"{% if c.path == page_url and "?" not in c.url %} aria-current="page"{% endif %}><strong>{{ c.label }}</strong>{% if c.note %}<span>{{ c.note }}</span>{% endif %}</a>
+            <a href="{{ c.url }}"{% if c.path == page_url and "?" not in c.url %} aria-current="page"{% endif %}{% if c.url.startswith("http") %} target="_blank" rel="noopener"{% endif %}><strong>{{ c.label }}{% if c.url.startswith("http") %}<i class="ext" aria-hidden="true"> ↗</i><b class="sr"> (opens in a new tab)</b>{% endif %}</strong>{% if c.note %}<span>{{ c.note }}</span>{% endif %}</a>
             {% endfor %}
           </div>
         </div>
         {% else %}
-        <a href="{{ item.url }}"{% if item.url != "/#contact" and page_url.startswith(item.url) %} aria-current="page"{% endif %}{% if item.url.startswith("http") %} target="_blank" rel="noopener" title="Funded MS and PhD positions, on Naresh Khanal's website"{% endif %}>{{ item.label }}{% if item.url.startswith("http") %}<span class="sr"> (opens Naresh Khanal's website in a new tab)</span>{% endif %}</a>
+        <a href="{{ item.url }}"{% if item.url != "/#contact" and page_url.startswith(item.url) %} aria-current="page"{% endif %}{% if item.url.startswith("http") %} target="_blank" rel="noopener"{% endif %}>{{ item.label }}{% if item.url.startswith("http") %}<span class="sr"> (opens in a new tab)</span>{% endif %}</a>
         {% endif %}
         {% endfor %}
       </nav>

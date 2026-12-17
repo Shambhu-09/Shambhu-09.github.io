@@ -62,7 +62,10 @@ nav:
       - {label: "Talks", url: "/talks/", note: "Conferences and posters", needs: talks}
       - {label: "Explore LiDAR", url: "/explore/", note: "Pictures and a biomass game"}
   - {label: "Teaching", url: "/teaching/", needs: teaching}
-  - {label: "Opportunities", url: "https://nareshkhanal.com.np/grad-assistantships-usa/"}   # funded MS and PhD positions, on Naresh Khanal's website
+  - label: Opportunities      # both open on other websites, which keep their own lists up to date
+    children:
+      - {label: "Grad Assistantships USA", url: "https://nareshkhanal.com.np/grad-assistantships-usa/", note: "MS and PhD positions in the US and Canada, by Naresh Khanal"}
+      - {label: "PhD Explorer", url: "https://www.owlindex.com/service-explorer/phd-explorer/", note: "PhD positions worldwide, on OwlIndex"}
   - {label: "Contact", url: "/#contact"}
 
 # Research themes shown on the home page and the Research page.
