@@ -65,15 +65,16 @@
   </div>
 </section>
 
-<section class="vista" data-bg="katahdin" aria-labelledby="steps-h">
+<section class="vista walk" data-bg="katahdin" aria-labelledby="steps-h">
   <div class="wrap">
-    <h2 id="steps-h">From a laser pulse to forest carbon</h2>
-    <ol class="steps">
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14 42 8 30 16l-4 8-4-6z"/><path d="m25 27-9 14M26 27v15M27 27l9 14" stroke-dasharray="3 4"/></svg><h3>Scan</h3><p>An airplane or drone sends laser pulses down through the canopy, and every echo becomes a point.</p></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 13 20h6L10 32h28L29 20h6zM24 32v11"/><path d="M8 43h32"/></svg><h3>Measure</h3><p>On the ground, crews fix the plot's position and measure the trees standing in it.</p></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="9" r="4"/><circle cx="12" cy="24" r="4"/><circle cx="36" cy="24" r="4"/><circle cx="6" cy="39" r="3"/><circle cx="18" cy="39" r="3"/><circle cx="30" cy="39" r="3"/><circle cx="42" cy="39" r="3"/><path d="m21 12-7 9m13-9 7 9M11 28l-4 8m6-8 4 8m18-8-4 8m6-8 4 8"/></svg><h3>Model</h3><p>Machine learning connects the shape of the point cloud to the biomass measured on the ground.</p></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m6 12 12-5 12 5 12-5v29l-12 5-12-5-12 5zM18 7v29M30 12v29"/></svg><h3>Map</h3><p>The model fills in biomass where no plot exists. A second scan years later shows how it changed.</p></li>
-    </ol>
+    <h2 id="steps-h">How I measure a forest</h2>
+    <div class="trail">
+      <svg class="trail-line" viewBox="0 0 1400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 96C90 40 190 34 300 92S540 176 690 112 930 18 1060 74s220 92 380 34"/></svg>
+      <ol>
+        {% for c in site.home_steps or [] %}<li><img src="{{ (thumbs.get(c.photo) or c.photo)|enc }}" alt="{{ c.alt }}" width="960" height="1200" loading="lazy"><h3>{{ c.title }}</h3><p>{{ c.text }}</p></li>
+        {% endfor %}
+      </ol>
+    </div>
   </div>
 </section>
 

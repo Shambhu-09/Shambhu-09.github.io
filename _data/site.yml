@@ -23,6 +23,12 @@ home_photo_caption: "GNSS fieldwork in a Maine spruce forest, July 2025"
 home_collage:
   - {photo: /images/fieldwork/fieldwork-06.jpg, position: "50% 88%", caption: "Walking to the field, Maine", alt: "Two people in safety vests walking a gravel road beside tall spruce"}
   - {photo: /images/nemo-somens/nemo-somens-03.jpg, position: "20% 60%", caption: "Conference talk, Portland, November 2026", alt: "Shambhu Katel pointing at his slide during a conference talk"}
+# "How I measure a forest" on the home page
+home_steps:
+  - {title: "First, from the air", photo: /images/steps/from-the-air.jpg, alt: "Spruce and fir treetops below Katahdin, Maine", text: "A plane or a drone flies over and fires laser pulses at the trees. Some bounce off the leaves, and some slip through to the ground."}
+  - {title: "Then, on foot", photo: /images/steps/on-foot.jpg, alt: "A GNSS receiver on a pole in a Maine spruce forest", text: "We walk in to the plot, fix its position with a GNSS receiver, and measure the trees standing there."}
+  - {title: "Back at the computer", photo: /images/steps/at-the-desk.jpg, alt: "Shambhu Katel explaining his laser scanning data during a talk", text: "I train a model to match the two: what the laser saw from above and what we measured on the ground."}
+  - {title: "And out to the whole forest", photo: /images/steps/whole-forest.jpg, alt: "Shambhu Katel with raised arms above miles of autumn forest in Maine", text: "Now I can estimate biomass where nobody has put a plot. Scan again years later, and the change shows."}
 # Four steps shown over Mount Everest on the home page (the full list is under "journey")
 home_path:
   - {year: "2017", title: "BSc in Agriculture", where: "Purbanchal University, Nepal", photo: /images/college/college-06.jpg, position: "60% 40%", alt: "Shambhu Katel at a college football tournament in Nepal"}
