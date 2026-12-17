@@ -1294,3 +1294,5 @@ main + .grove { margin-top: 0; }
 @media (max-width: 900px) { .section-head, .cloud-head { grid-template-columns: 1fr; gap: 10px; } .cloud { height: min(56vh, 480px); } .selected .bento-card { flex-direction: column; } }
 @media (max-width: 560px) { .cloud { height: 350px; } }
 @media (min-width: 1000px) { .r-card { display: flex; flex-direction: column; } .r-card:nth-child(2) .r-photo { flex: 1 1 260px; height: 0; aspect-ratio: auto; object-position: 60% 40%; } }
+.mark-name { white-space: nowrap; } .mono { flex: none; }
+@media (max-width: 880px) { .mark-name { display: none; } }

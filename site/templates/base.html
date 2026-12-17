@@ -54,7 +54,7 @@
           </div>
         </div>
         {% else %}
-        <a href="{{ item.url }}"{% if item.url != "/#contact" and page_url.startswith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        <a href="{{ item.url }}"{% if item.url != "/#contact" and page_url.startswith(item.url) %} aria-current="page"{% endif %}{% if item.url.startswith("http") %} target="_blank" rel="noopener" title="Funded MS and PhD positions, on Naresh Khanal's website"{% endif %}>{{ item.label }}{% if item.url.startswith("http") %}<span class="sr"> (opens Naresh Khanal's website in a new tab)</span>{% endif %}</a>
         {% endif %}
         {% endfor %}
       </nav>
