@@ -2,7 +2,8 @@
 // The photograph is Shambhu's own: the spruce forest below Katahdin, Maine. The drone glides just above the
 // treetops. Where its laser has passed, the trees turn into a point cloud, coloured by height the way LiDAR
 // pictures are, and then they slowly become the photograph again. The survey plane passes high above and
-// scans a narrower, fainter strip. Both send out short pulses that fall, touch a branch, glint and go out.
+// scans a narrower, fainter strip. Each beam is one smooth fan of light with a bright ray sweeping across it,
+// and a fine glowing line where it meets the treetops.
 // Left alone, the drone flies its own lines; on a computer it follows the visitor's pointer.
 (() => {
   const canvas = document.getElementById("scan");
@@ -18,9 +19,9 @@
   pickView();
 
   const PV = { w: 2576, h: 970, cut: 270, cutH: 860 };       // the photograph in its own pixels, and where the cut-out trees sit in it
-  const COL = 4, HALF = 0.25, FLY = 0.15;                    // width of one scanned column; half angle of the drone's scan and of the plane's
+  const COL = 4, HALF = 0.32, FLY = 0.16;                    // width of one scanned column; half angle of the drone's scan and of the plane's
   let W = 0, H = 0, dpr = 1, woods = null, points = null, scratch = null, sx = null, mask = null, mx = null, strip = null;
-  let canopy = null, seen = null, cone = null, light = null, lx = null, air = null, spark = null, pulses = [], glints = [], owed = [0, 0], t0 = performance.now(), last = t0, clock = 0;
+  let canopy = null, seen = null, light = null, lx = null, air = null, spark = null, touch = [null, null], t0 = performance.now(), last = t0, clock = 0;
   const drone = { x: 0, y: 0, tilt: 0, vx: 0 }, plane = { x: 0, y: 0, a: 0 };
   let pointerX = null;
 
@@ -72,9 +73,9 @@
     }
     q.globalCompositeOperation = "destination-out"; foot(q);
     const n = Math.ceil(W / COL) + 1; if (!seen || seen.length !== n) seen = new Float32Array(n);
-    [scratch, sx] = canvasOf(dpr); [light, lx] = canvasOf(0.5); hang(); pulses = []; glints = [];
+    [scratch, sx] = canvasOf(dpr); [light, lx] = canvasOf(dpr); hang(); touch = [new Float32Array(Math.ceil(W)), new Float32Array(Math.ceil(W))];
     mask = document.createElement("canvas"); mask.width = n; mask.height = 1; mx = mask.getContext("2d"); strip = mx.createImageData(n, 1);
-    makeCone();
+    if (!spark) makeSpark();
     const [a, b] = range(); if (!drone.x || drone.x > W) { drone.x = W * (a + b) / 2; } drone.y = flyHeight(drone.x);
   }
 
@@ -98,26 +99,19 @@
     } else { const g = x.createLinearGradient(0, top, 0, top + 80); g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, W, top + 80); }
   }
 
-  // The scan light is light in misty air: many faint threads of uneven strength, no hard edge, and it dies out among the branches.
-  function makeCone() {
-    const n = 360, hgt = 420, c = document.createElement("canvas"); c.width = n; c.height = hgt; const x = c.getContext("2d"), im = x.createImageData(n, hgt);
-    seed = 21; const knots = Array.from({ length: 64 }, rand), thread = (a) => { const v = (a + 1) / 2 * 62, i = Math.floor(v), f = smooth(v - i); return knots[i] + (knots[i + 1] - knots[i]) * f; };
-    for (let j = 0; j < hgt; j++) for (let i = 0; i < n; i++) {
-      const v = (j + 0.5) / hgt, a = ((i + 0.5) / n * 2 - 1) / v, u = Math.abs(a), k = (j * n + i) * 4; if (u >= 1) continue;
-      const side = Math.pow(1 - smooth(u), 1.3), far = 0.1 + 0.42 * Math.pow(1 - v, 1.7), fine = thread(a) * 0.6 + thread(Math.max(-1, Math.min(1, a * 0.37 + 0.2))) * 0.4;
-      im.data[k] = 206; im.data[k + 1] = 232; im.data[k + 2] = 246; im.data[k + 3] = 255 * side * far * (0.22 + 1.1 * fine * fine) * smooth(j / 16);
-    }
-    x.putImageData(im, 0, 0); cone = c;
-    spark = document.createElement("canvas"); spark.width = spark.height = 32; const g = spark.getContext("2d"), r = g.createRadialGradient(16, 16, 0, 16, 16, 16);
-    r.addColorStop(0, "rgba(255,252,236,1)"); r.addColorStop(0.16, "rgba(255,246,214,.75)"); r.addColorStop(0.45, "rgba(226,240,236,.16)"); r.addColorStop(1, "rgba(220,240,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 32, 32);
+  // a small soft point of light
+  function makeSpark() {
+    spark = document.createElement("canvas"); spark.width = spark.height = 64; const g = spark.getContext("2d"), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    for (let k = 0; k <= 10; k++) { const t = k / 10; r.addColorStop(t, `rgba(${Math.round(240 - 100 * t)},255,${Math.round(246 - 30 * t)},${Math.pow(1 - t, 2.6)})`); }
+    g.fillStyle = r; g.fillRect(0, 0, 64, 64);
   }
-  // where light can hang: the open air, and a little way down between the trees
+  // the light lives in the open air and goes out in the first branches
   function hang() {
-    let x; [air, x] = canvasOf(0.5);
-    for (let i = 0; i < W; i += 2) {
-      let t = 0, m = 0; for (let k = -6; k <= 6; k += 2) { t += canopy[Math.max(0, Math.min(canopy.length - 1, i + k))]; m++; } t /= m;
-      const g = x.createLinearGradient(0, t - 6, 0, t + 130); g.addColorStop(0, "#000"); g.addColorStop(0.3, "rgba(0,0,0,.62)"); g.addColorStop(1, "rgba(0,0,0,0)");
-      x.fillStyle = g; x.fillRect(i, 0, 2, t + 130);
+    let x; [air, x] = canvasOf(1);
+    for (let i = 0; i < W; i++) {
+      let t = 0, m = 0; for (let k = -4; k <= 4; k += 2) { t += canopy[Math.max(0, Math.min(canopy.length - 1, i + k))]; m++; } t /= m;
+      const g = x.createLinearGradient(0, t - 2, 0, t + 78); g.addColorStop(0, "#000"); g.addColorStop(0.28, "rgba(0,0,0,.5)"); g.addColorStop(0.6, "rgba(0,0,0,.14)"); g.addColorStop(1, "rgba(0,0,0,0)");
+      x.fillStyle = g; x.fillRect(i, 0, 1.02, t + 78);
     }
   }
 
@@ -174,57 +168,61 @@
     return trees;
   }
 
-  // the soft light under each aircraft
+  // Two scanners: the plane (0) and the drone (1). "at" is where the bright ray points now, "go" how fast it is turning.
+  function scanner(n, now) {
+    const half = n ? HALF : FLY, t = now / 1000 * (n ? 3.1 : 3.9) + n;
+    return { half, tilt: n ? drone.tilt * 0.6 : 0, x: n ? drone.x : plane.x, y: n ? drone.y : plane.y, power: n ? 1 : plane.a * smooth((clear(plane.x) - 0.25) / 0.6) * 0.8, at: Math.sin(t) * half * 0.93, go: Math.cos(t) };
+  }
+  const reach = (x, y, a) => { const dx = Math.tan(a); for (let gy = y; gy < H; gy += 2) { const i = x + dx * (gy - y) | 0; if (i < 0 || i >= W || gy > canopy[i]) return gy; } return H; };
   function glow(now) {
-    if (cone && light) {
-      lx.globalCompositeOperation = "source-over"; lx.clearRect(0, 0, W, H); lx.globalCompositeOperation = "lighter";
-      const hazy = (x, y, half, tilt, strength, beat) => {
-        const len = H - y, w = Math.tan(half * 1.15) * len, m = 0.5 + 0.5 * Math.sin(now / beat);
-        lx.save(); lx.translate(x, y); lx.rotate(tilt); lx.globalAlpha = strength * (0.35 + 0.65 * m); lx.drawImage(cone, -w, 0, w * 2, len);
-        lx.scale(-1, 1); lx.globalAlpha = strength * (1 - 0.65 * m); lx.drawImage(cone, -w, 0, w * 2, len); lx.restore();
-      };
-      if (plane.a > 0) hazy(plane.x, plane.y, FLY, 0, 0.6 * plane.a, 520);
-      hazy(drone.x, drone.y, HALF, drone.tilt * 0.6, 1, 430);
-      lx.globalAlpha = 1; lx.globalCompositeOperation = "destination-in"; lx.drawImage(air, 0, 0, W, H);
-      ctx.globalCompositeOperation = isDark() ? "screen" : "source-over"; ctx.drawImage(light, 0, 0, W, H);
-    }
-    ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round";
-    for (const p of pulses) {                                  // a pulse on its way: a short streak, brighter at its head
-      const tail = Math.min(p.far, p.len), k = p.back ? 0.2 : 0.5 * p.k, hx = p.x + p.dx * p.far, hy = p.y + p.dy * p.far, g = ctx.createLinearGradient(hx - p.dx * tail, hy - p.dy * tail, hx, hy);
-      g.addColorStop(p.back ? 1 : 0, "rgba(214,238,250,0)"); g.addColorStop(p.back ? 0 : 1, `rgba(236,248,255,${k})`);
-      ctx.strokeStyle = g; ctx.lineWidth = p.w; ctx.beginPath(); ctx.moveTo(hx - p.dx * tail, hy - p.dy * tail); ctx.lineTo(hx, hy); ctx.stroke();
-    }
-    if (spark) {
-      for (const q of glints) { const f = q.age / q.life, z = q.z * (1 + f * 0.5); ctx.globalAlpha = Math.min(1, q.age / 0.04) * (1 - f) * (1 - f) * q.k; ctx.drawImage(spark, q.x - z, q.y - z, z * 2, z * 2); }
-      const eye = (x, y, z, a) => { ctx.globalAlpha = a * (0.75 + 0.25 * Math.sin(now / 90)); ctx.drawImage(spark, x - z, y - z, z * 2, z * 2); };
-      if (plane.a > 0) eye(plane.x, plane.y, 6, 0.7 * plane.a);
-      eye(drone.x, drone.y, 9, 0.8);
-    }
+    for (let n = 0; n < 2; n++) { const q = scanner(n, now); if (q.power > 0.02) { fan(q); contact(n, q); } }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
   }
-
-  // Pulses leave the sensor, fall, meet a branch (most near the top of the tree, some further down), and a part of the light goes back up.
+  // One beam: a smooth fan, a bright ray with a soft wake behind it, and very fine even rays inside.
+  function fan(q) {
+    const { x, y, half, tilt } = q, dark = isDark(), wide2 = half * 1.12, low = reach(x, y, tilt), far = Math.max(60, low - y);
+    const side = Math.tan(wide2 + Math.abs(tilt)) * (far + 170) + 8, x0 = Math.max(0, x - side), x1 = Math.min(W, x + side), y1 = Math.min(H, y + far + 170), dpx = light.width / W;
+    if (x1 <= x0) return;
+    const turn = Math.PI / 2 - wide2 - tilt, full = Math.PI * 2, tone = (a, c) => `rgba(${c},${a})`, MIST = dark ? "128,246,206" : "206,255,236", CORE = "232,255,247";
+    lx.save(); lx.globalCompositeOperation = "source-over"; lx.clearRect(x0, y - 4, x1 - x0, y1 - y + 8);
+    lx.beginPath(); lx.rect(x0, y, x1 - x0, y1 - y); lx.clip(); lx.globalCompositeOperation = "lighter";
+    const sheet = (stops) => { const g = lx.createConicGradient(turn, x, y); for (const [a, v, c] of stops) g.addColorStop(Math.max(0, Math.min(1, a / full)), tone(v, c)); g.addColorStop(Math.min(1, 2 * wide2 / full + 0.001), tone(0, MIST)); lx.fillStyle = g; lx.fillRect(x0, y, x1 - x0, y1 - y); };
+    const body = []; for (let k = 0; k <= 16; k++) { const u = Math.abs(k / 8 - 1); body.push([k / 16 * 2 * wide2, (dark ? 0.2 : 0.26) * Math.pow(1 - smooth(u), 0.8), MIST]); }
+    sheet(body);
+    // the ray itself (angles run from right to left here, so the wake is mirrored)
+    const c = wide2 - q.at, wake = half * (0.1 + 0.85 * Math.abs(q.go)), s2 = q.go > 0 ? 1 : -1, ray = [], fine = 0.006;
+    for (let k = 0; k <= 8; k++) ray.push([c + s2 * (fine + wake * k / 8), 0.4 * Math.pow(1 - k / 8, 2.2), MIST]);
+    ray.push([c, 0.85, CORE], [c - s2 * fine, 0.3, CORE], [c - s2 * fine * 3, 0, MIST]);
+    ray.sort((a, b) => a[0] - b[0]); sheet(ray.filter((r) => r[0] >= 0 && r[0] <= 2 * wide2));
+    lx.lineWidth = 0.7;
+    for (let k = -9; k <= 9; k++) {
+      const a = k / 9 * half * 0.96, near = Math.exp(-Math.pow((a - q.at) / (half * 0.3), 2)); lx.strokeStyle = tone(0.07 + 0.2 * near, CORE);
+      lx.beginPath(); lx.moveTo(x, y); lx.lineTo(x + Math.tan(a + tilt) * (far + 170), y + far + 170); lx.stroke();
+    }
+    lx.globalCompositeOperation = "destination-in";
+    const f = lx.createRadialGradient(x, y, 0, x, y, far + 170); f.addColorStop(0, "#000"); f.addColorStop(0.12, "rgba(0,0,0,.86)"); f.addColorStop(0.5, "rgba(0,0,0,.6)"); f.addColorStop(1, "rgba(0,0,0,.42)");
+    lx.fillStyle = f; lx.fillRect(x0, y, x1 - x0, y1 - y); lx.drawImage(air, 0, 0, W, H); lx.restore();
+    ctx.globalCompositeOperation = dark ? "screen" : "source-over"; ctx.globalAlpha = q.power;
+    const sx0 = Math.floor(x0 * dpx), sy0 = Math.floor(y * dpx), sw = Math.ceil((x1 - x0) * dpx), sh = Math.ceil((y1 - y) * dpx);
+    ctx.drawImage(light, sx0, sy0, sw, sh, sx0 / dpx, sy0 / dpx, sw / dpx, sh / dpx);
+    ctx.globalCompositeOperation = "lighter"; const e = q.half > 0.2 ? 13 : 8; ctx.globalAlpha = 0.85 * q.power; ctx.drawImage(spark, x - e, y - e, e * 2, e * 2);
+  }
+  // where the ray meets the trees: a fine bright line along the treetops that dies away behind it
+  function contact(n, q) {
+    const t = touch[n]; ctx.globalCompositeOperation = "lighter";
+    for (let i = 0; i < t.length; i++) {
+      const v = t[i]; if (v < 0.03) continue; const j = (i * 7919) % 17, y = canopy[i] + (j < 9 ? j * 0.35 : (j - 8) * (j - 8) * 0.8);
+      ctx.globalAlpha = v * q.power * (0.9 - j * 0.035); const z = (j % 4 === 0 ? 3.4 : 2.1) * (0.7 + 0.5 * v); ctx.drawImage(spark, i - z, y - z, z * 2, z * 2);
+    }
+    const a = q.at + q.tilt, gy = reach(q.x, q.y, a), gx = q.x + Math.tan(a) * (gy - q.y), z = n ? 26 : 18; ctx.globalAlpha = 0.6 * q.power; ctx.drawImage(spark, gx - z, gy - z * 0.7, z * 2, z * 1.4);
+  }
   function shoot(now, dt) {
-    const from = (n, rate, x, y, half, tilt, sweep, k) => {
-      owed[n] += dt * rate;
-      for (; owed[n] >= 1; owed[n]--) {
-        const a = Math.sin(now / 1000 * sweep + rand() * 1.7) * half * 0.94 + tilt + (rand() - 0.5) * 0.015, dx = Math.sin(a), dy = Math.cos(a), deep = Math.min(170, -Math.log(1 - rand() * 0.98) * 38);
-        let far = 0; for (; y + dy * far < H * 0.92; far += 3) { const i = x + dx * far | 0; if (i < 0 || i >= W || y + dy * far > canopy[i] + deep) break; }
-        if (clear(x + dx * far) > 0.35) pulses.push({ x, y, dx, dy, far: 0, end: far, len: 16 + rand() * 26, w: 0.7 + rand() * 0.5, k, v: 620 + rand() * 240 });
-      }
-    };
-    if (plane.a > 0.6) from(0, 46, plane.x, plane.y, FLY, 0, 5.3, 0.75);
-    from(1, 96, drone.x, drone.y, HALF, drone.tilt * 0.6, 4.1, 1);
-    const more = [];
-    pulses = pulses.filter((p) => {
-      p.far += p.v * dt * (p.back ? -1 : 1);
-      if (p.back) return p.far > p.end;
-      if (p.far < p.end) return true;
-      glints.push({ x: p.x + p.dx * p.end, y: p.y + p.dy * p.end, age: 0, life: 0.45 + rand() * 0.9, z: 3 + rand() * rand() * 7, k: (0.55 + rand() * 0.45) * p.k });
-      if (rand() < 0.3) more.push({ ...p, back: true, far: p.end, end: p.end * (0.35 + rand() * 0.3), len: 12 });
-      return false;
-    });
-    pulses.push(...more); glints = glints.filter((q) => (q.age += dt) < q.life);
+    for (let n = 0; n < 2; n++) {
+      const t = touch[n], fade2 = Math.exp(-dt / 0.42); for (let i = 0; i < t.length; i++) t[i] *= fade2;
+      const b = scanner(n, now), a = scanner(n, now - dt * 1000); if (b.power < 0.02) continue;
+      const hit = (q) => q.x + Math.tan(q.at + q.tilt) * (reach(q.x, q.y, q.at + q.tilt) - q.y), p = hit(a), r = hit(b);
+      for (let i = Math.max(0, Math.floor(Math.min(p, r))); i <= Math.min(t.length - 1, Math.ceil(Math.max(p, r))); i++) t[i] = 1;
+    }
   }
 
   function move(now, dt) {
@@ -255,7 +253,7 @@
     for (let i = 0; i < seen.length; i++) seen[i] = 1 - smooth((i * COL - drone.x) / (W * 0.09));
     plane.x = W * 0.86; plane.y = wide() ? Math.max(40, H * 0.085) : H - 290 - W * 0.2; plane.a = 1;
     open(1, plane.x, Math.tan(FLY) * (H - plane.y) * 1.1, 0.62, 1);
-    pulses = []; glints = []; for (let k = 0; k < 90; k++) shoot(k * 16, 0.016);
+    for (let k = 0; k < 90; k++) shoot(k * 16 - 240, 0.016);
     draw(1200);
   }
 
