@@ -240,8 +240,27 @@
   }
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (canopy) { move(now, dt); reveal(dt); shoot(now, dt); }
+    if (canopy) { move(now, dt); reveal(dt); shoot(now, dt); hum(); }
     draw(now); go();
+  }
+  // The plane's sound, only after the visitor asks for it. Quiet, loudest when the plane is in the middle, moving from ear to ear with it.
+  const button = document.querySelector(".sound-btn"); let audio = null, motor = null, loud = false;
+  function hum(off) {
+    if (!motor) return;
+    const a = wide() ? edge() : 0, u = (plane.x / W - a) / (1 - a), near = Math.exp(-Math.pow((u - 0.52) / 0.36, 2));
+    motor.set(off || !loud || !onScreen ? 0 : plane.a * (0.16 + 0.84 * near), Math.max(-0.75, Math.min(0.75, plane.x / W * 2 - 1)), 1.022 - 0.044 * smooth((u - 0.2) / 0.64));
+  }
+  if (button && !reduce && window.PlaneSound && (window.AudioContext || window.webkitAudioContext)) {
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      loud = !loud; button.setAttribute("aria-pressed", loud); button.querySelector("span").textContent = loud ? "Mute sound" : "Play sound";
+      if (loud && !audio) { audio = new (window.AudioContext || window.webkitAudioContext)(); motor = window.PlaneSound(audio); motor.out.connect(audio.destination); }
+      if (loud) { if (plane.a < 0.1) clock += 34 - (clock + 9) % 34 + 1.5;      // no plane in the sky just now: bring the next one in
+        audio.resume(); if (window.Motion && Motion.paused) document.querySelector(".hero .motion-btn").click(); }
+      hum();
+    });
+    addEventListener("motionchange", () => hum(calm()));
+    document.addEventListener("visibilitychange", () => { if (audio) document.hidden ? audio.suspend() : loud && audio.resume(); });
   }
   let raf = 0, onScreen = true;
   function go() { if (!raf && onScreen && !document.hidden && !calm()) raf = requestAnimationFrame((n) => { raf = 0; frame(n); }); }
@@ -273,6 +292,6 @@
   if (!reduce) {
     const wake = () => { last = performance.now(); go(); };
     wake(); addEventListener("motionchange", wake); document.addEventListener("visibilitychange", wake);
-    new IntersectionObserver((s) => { onScreen = s[s.length - 1].isIntersecting; if (onScreen) wake(); }).observe(canvas);
+    new IntersectionObserver((s) => { onScreen = s[s.length - 1].isIntersecting; if (onScreen) wake(); else hum(true); }).observe(canvas);
   }
 })();
