@@ -21,11 +21,15 @@
 
 <section class="band wood about" data-bg="spruce" aria-labelledby="about-h">
   <span class="sprig right" aria-hidden="true"></span>
-  <div class="wrap intro">
-    <figure class="portrait">
-      <img src="{{ (portrait_small or site.portrait)|enc }}" alt="{{ site.home_photo_alt or site.name }}" width="1100" height="1128">
-      {% if site.home_photo_caption %}<figcaption>{{ site.home_photo_caption }}</figcaption>{% endif %}
-    </figure>
+  <div class="wrap">
+  <div class="intro">
+    <div class="collage">
+      <figure class="portrait">
+        <img src="{{ (portrait_small or site.portrait)|enc }}" alt="{{ site.home_photo_alt or site.name }}" width="1100" height="1128">
+        {% if site.home_photo_caption %}<figcaption>{{ site.home_photo_caption }}</figcaption>{% endif %}
+      </figure>
+      {% for c in site.home_collage or [] %}<figure><img src="{{ (thumbs.get(c.photo) or c.photo)|enc }}" alt="{{ c.alt }}" loading="lazy"{% if c.position %} style="object-position: {{ c.position }}"{% endif %}><figcaption>{{ c.caption }}</figcaption></figure>{% endfor %}
+    </div>
     <div class="intro-text">
       <h2 id="about-h">Forests, measured from above</h2>
       <p>A laser on an airplane fires hundreds of thousands of pulses a second. Each one that bounces back from a leaf, a branch or the ground becomes a point in a 3-D cloud. I turn those clouds into numbers a forester can use.</p>
@@ -33,6 +37,7 @@
       <p class="profile-links" aria-label="Academic profiles">{% for l in site.links if l.label in ("Google Scholar", "ORCID", "ResearchGate", "LinkedIn") %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}</p>
       {% if site.groups %}<ul class="groups" aria-label="Labs and projects">{% for g in site.groups %}<li><a href="{{ g.url }}" target="_blank" rel="noopener"><strong>{{ g.name }}</strong><span>{{ g.note }}</span></a></li>{% endfor %}</ul>{% endif %}
     </div>
+  </div>
   </div>
   <div class="treeline" aria-hidden="true"></div>
 </section>
@@ -60,7 +65,17 @@
   </div>
 </section>
 
-<div class="window" data-bg="katahdin" role="img" aria-label="Katahdin, Maine, above its pond at dusk"></div>
+<section class="vista" data-bg="katahdin" aria-labelledby="steps-h">
+  <div class="wrap">
+    <h2 id="steps-h">From a laser pulse to forest carbon</h2>
+    <ol class="steps">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14 42 8 30 16l-4 8-4-6z"/><path d="m25 27-9 14M26 27v15M27 27l9 14" stroke-dasharray="3 4"/></svg><h3>Scan</h3><p>An airplane or drone sends laser pulses down through the canopy, and every echo becomes a point.</p></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 13 20h6L10 32h28L29 20h6zM24 32v11"/><path d="M8 43h32"/></svg><h3>Measure</h3><p>On the ground, crews fix the plot's position and measure the trees standing in it.</p></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="9" r="4"/><circle cx="12" cy="24" r="4"/><circle cx="36" cy="24" r="4"/><circle cx="6" cy="39" r="3"/><circle cx="18" cy="39" r="3"/><circle cx="30" cy="39" r="3"/><circle cx="42" cy="39" r="3"/><path d="m21 12-7 9m13-9 7 9M11 28l-4 8m6-8 4 8m18-8-4 8m6-8 4 8"/></svg><h3>Model</h3><p>Machine learning connects the shape of the point cloud to the biomass measured on the ground.</p></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m6 12 12-5 12 5 12-5v29l-12 5-12-5-12 5zM18 7v29M30 12v29"/></svg><h3>Map</h3><p>The model fills in biomass where no plot exists. A second scan years later shows how it changed.</p></li>
+    </ol>
+  </div>
+</section>
 
 <section class="band wood" data-bg="cirque" aria-labelledby="demo-h">
   <span class="sprig left" aria-hidden="true"></span>
@@ -76,6 +91,12 @@
         <span class="cloud-count" id="cloud-count"></span>
       </div>
       <div class="cloud-zoom"><button type="button" data-zoom3d="in" aria-label="Zoom in">+</button><button type="button" data-zoom3d="out" aria-label="Zoom out">−</button></div>
+      <aside class="cloud-side" aria-label="Measurements of the simulated plot">
+        <div class="cs-nums"><p><strong id="cs-n">–</strong>trees scanned</p><p><strong id="cs-max">–</strong>tallest tree</p><p><strong id="cs-mean">–</strong>average height</p></div>
+        <h3>Laser echoes at each height</h3>
+        <canvas id="cs-profile" role="img" aria-label="Bar chart of how many laser points fall at each height above the ground"></canvas>
+        <p class="cs-pick" id="cs-pick" aria-live="polite">Tap any tree to see its height.</p>
+      </aside>
       <div class="cloud-bar">
         <div class="cloud-modes" role="group" aria-label="Color the points by">
           <button type="button" data-cloud="height" aria-pressed="true">Height</button><button type="button" data-cloud="trees" aria-pressed="false">Single trees</button><button type="button" data-cloud="natural" aria-pressed="false">Natural</button>
@@ -99,18 +120,31 @@
   </div>
 </section>
 
-<div class="window" data-bg="everest" role="img" aria-label="Last light on Mount Everest, Nepal"></div>
+<section class="vista everest" data-bg="everest" aria-labelledby="path-h">
+  <div class="wrap">
+    <div class="vista-head"><h2 id="path-h">From Nepal's farms to Maine's forests</h2><a href="/journey/">The road so far</a></div>
+    <ol class="path">
+      {% for c in site.home_path or [] %}<li><a href="/journey/"><img src="{{ (thumbs.get(c.photo) or c.photo)|enc }}" alt="{{ c.alt }}" loading="lazy"{% if c.position %} style="object-position: {{ c.position }}"{% endif %}><span class="path-y">{{ c.year }}</span><h3>{{ c.title }}</h3><span class="path-w">{{ c.where }}</span></a></li>{% endfor %}
+    </ol>
+  </div>
+</section>
 
 <section class="band wood" data-bg="everest" aria-labelledby="pubs-h">
   <span class="sprig right" aria-hidden="true"></span>
   <div class="wrap">
     <div class="section-head"><h2 id="pubs-h">Recent publications</h2><p>The newest papers and preprints. The full list has {{ counts.scholarly }}.</p></div>
+    <div class="pubs-row">
     <ol class="pubs">
       {% for w in recent %}
       <li><a href="{{ w.url }}"><span class="pubs-y">{{ w.date.year }}</span><span class="pubs-t">{{ w.title }}<span class="pubs-v">{{ w.venue }}</span></span><span class="pubs-k">{{ {"article": "Article", "chapter": "Book chapter", "preprint": "Preprint", "conference": "Conference paper"}.get(w.kind, "") }}</span></a></li>
       {% endfor %}
     </ol>
-    <p class="more-link"><a href="/writing/">All publications</a></p>
+    <figure class="years">
+      <figcaption><strong>Publications by year</strong></figcaption>
+      <div class="years-bars">{% for y in by_year %}<div><span>{{ y.n }}</span><i style="height: {{ y.pct }}%"></i><b>{{ y.year }}</b></div>{% endfor %}</div>
+      <a class="btn" href="/writing/">All {{ counts.scholarly }} publications</a>
+    </figure>
+    </div>
   </div>
 </section>
 
@@ -121,7 +155,10 @@
     <p>I'm glad to hear from researchers, students and land managers about forest LiDAR, biomass and carbon monitoring, or remote sensing for agriculture.</p>
     <a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a>
     </div>
+    <div class="contact-photos">
     <figure class="contact-photo"><img src="{{ thumbs["/images/life/life-05.jpg"]|enc }}" alt="Shambhu Katel smiling beside the Katahdin summit sign" loading="lazy"><figcaption>On top of Katahdin, September 2026</figcaption></figure>
+    <figure class="contact-photo"><img src="{{ thumbs["/images/life/life-09.jpg"]|enc }}" alt="Shambhu Katel standing at the edge of a clear pond below Katahdin" loading="lazy"><figcaption>At the pond below Katahdin</figcaption></figure>
+    </div>
   </div>
 </section>
 {% endblock %}

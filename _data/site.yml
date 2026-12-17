@@ -19,6 +19,16 @@ portrait: /images/profile.jpg        # headshot, used in link previews and for s
 home_photo: /images/field-portrait.jpg   # the photo beside the introduction on the home page
 home_photo_alt: "Fieldwork in an orange safety vest beside a GNSS receiver in a Maine spruce forest"
 home_photo_caption: "GNSS fieldwork in a Maine spruce forest, July 2025"
+# The two smaller photos beside it
+home_collage:
+  - {photo: /images/fieldwork/fieldwork-06.jpg, position: "50% 88%", caption: "Walking to the field, Maine", alt: "Two people in safety vests walking a gravel road beside tall spruce"}
+  - {photo: /images/nemo-somens/nemo-somens-03.jpg, position: "20% 60%", caption: "Conference talk, Portland, November 2026", alt: "Shambhu Katel pointing at his slide during a conference talk"}
+# Four steps shown over Mount Everest on the home page (the full list is under "journey")
+home_path:
+  - {year: "2017", title: "BSc in Agriculture", where: "Purbanchal University, Nepal", photo: /images/college/college-06.jpg, position: "60% 40%", alt: "Shambhu Katel at a college football tournament in Nepal"}
+  - {year: "2022", title: "Rice pest trials", where: "BSc thesis, Nepal", photo: /images/rice/rice-04.jpg, position: "60% 40%", alt: "Shambhu Katel bending over rice plants in a trial field"}
+  - {year: "2025", title: "MS in Forest Resources", where: "University of Maine", photo: /images/fieldwork/fieldwork-04.jpg, position: "40% 70%", alt: "Surveying a rocky shoreline in Maine with a GNSS receiver"}
+  - {year: "2026", title: "Thesis defense passed", where: "University of Maine", photo: /images/defense/defense-01.jpg, position: "20% 60%", alt: "Shambhu Katel beside his thank-you slide after his thesis defense"}
 links:
   - {label: Google Scholar, url: "https://scholar.google.com/citations?user=fa235RAAAAAJ"}
   - {label: ResearchGate, url: "https://www.researchgate.net/profile/Shambhu-Katel"}
@@ -166,6 +176,6 @@ tools:
   - title: Remote sensing and LiDAR
     items: [Airborne laser scanning (ALS), Point cloud processing, Individual tree detection, Canopy height models, UAS / drones, NDVI and land cover classification]
   - title: Data science and modeling
-    items: [Python (laspy, scipy, scikit-image, scikit-learn), Random Forest and machine learning, R, Model validation and transferability, Large datasets]
+    items: ["Python (laspy, scipy, scikit-image, scikit-learn)", Random Forest and machine learning, R, Model validation and transferability, Large datasets]
   - title: Forest and field science
     items: [FIA inventory data, Allometric biomass equations, Field plot measurement, ArcGIS Pro, Experimental design (RCBD), Soil sampling and analysis]

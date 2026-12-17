@@ -645,7 +645,12 @@ def main() -> None:
                   awards=len(awards), citations=scholar.get("citations") or total_citations, cited_on=long_date(scholar.get("checked")) if scholar.get("citations") else cited_on,
                   h_index=scholar.get("h_index"), from_scholar=bool(scholar.get("citations")), paper_counts_on=cited_on, journals=len(journals), coauthors=len(coauthors),
                   scholarly=len(scholarly))
-    render("home.html", "/", themes=site.get("themes", []), articles=articles, journals=journals[:8],
+    year_n = {}
+    for w in scholarly:
+        year_n[w["date"].year] = year_n.get(w["date"].year, 0) + 1
+    top = max(year_n.values(), default=1)
+    by_year = [dict(year=y, n=year_n.get(y, 0), pct=round(100 * year_n.get(y, 0) / top)) for y in range(min(year_n), max(year_n) + 1)] if year_n else []
+    render("home.html", "/", by_year=by_year, themes=site.get("themes", []), articles=articles, journals=journals[:8],
            recent=[w for w in writing if w["kind"] in ("article", "chapter", "preprint", "conference")][:5], strip=strip,
            portrait_small=portrait_small, latest=news[:3], counts=counts)
     render("research.html", "/publications/", title="Research", pubs=pubs, total_citations=total_citations,

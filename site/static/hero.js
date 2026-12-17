@@ -28,7 +28,7 @@
   const smooth = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
   const wide = () => W > 760;
   // where the introduction ends, as a share of the width; the photograph is clear to the right of it
-  const edge = () => Math.min(0.62, ((W - Math.min(W, 1200)) / 2 + Math.min(48, W * 0.04) + 560) / W);
+  const edge = () => Math.min(0.62, ((W - Math.min(W, 1840)) / 2 + Math.min(48, W * 0.04) + 560) / W);
   const clear = (x) => (wide() ? smooth((x / W - edge() + 0.01) / 0.16) : 1);
   const canvasOf = (k, read) => { const c = document.createElement("canvas"); c.width = Math.ceil(W * k); c.height = Math.ceil(H * k); const x = c.getContext("2d", { willReadFrequently: !!read }); x.setTransform(k, 0, 0, k, 0, 0); return [c, x]; };
 
