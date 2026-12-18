@@ -4,6 +4,7 @@
 # Add one line per item, newest anywhere (the site sorts them). "url" is optional.
 #   kind: news, award or media
 items:
+  - {date: 2025-07-24, kind: media, where: "Wheatland Geospatial Laboratory", text: "Our summer forest inventory campaign to improve forest biomass and volume maps", url: "https://umaine.edu/wheatland-lab/2025/07/24/wheatland-labs-summer-forest-inventory-campaign-enhances-mapping-accuracy/"}
   - {date: 2026-12-17, kind: media, where: "Greater Lovell Land Trust newsletter", text: "Our forest carbon mapping with the Greater Lovell and Loon Echo land trusts", url: "https://mailchi.mp/b4afd6604ed2/weekly-update-from-gllt-10585759"}
   - {date: 2026-11-13, kind: news, text: "Passed my MS thesis defense at the University of Maine", url: "/talks/2026-11-13-ms-thesis-defense/"}
   - {date: 2026-06-30, kind: news, text: "Attended the Wheatland workshop on unoccupied aircraft systems in the forest environment, Orono, Maine"}
