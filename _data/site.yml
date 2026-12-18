@@ -151,6 +151,7 @@ journey:
       - {kind: Study, title: "MS in Forest Resources", where: "University of Maine, Orono", when: "2025 to 2026", text: "Moved to Maine to work on forest biomass and LiDAR, and began measuring forest plots.", photo: /images/fieldwork/fieldwork-02.jpg, photo_position: "60% 40%"}
       - {kind: Work, title: "Teaching Assistant", where: "University of Maine", when: "January to December 2025", text: "Taught biology labs, BIO 100 and BIO 200."}
       - {kind: Conference, title: "HPAIR Harvard Conference", where: "Massachusetts", when: "February 7 to 9, 2025", text: "Accepted to the conference."}
+      - {kind: Study, title: "Graduate Teaching Academy certificate", where: "Center for Innovation in Teaching and Learning and the Graduate School, University of Maine", when: "December 2025", text: "Finished the semester-long Graduate Teaching Academy in fall 2025, working with other graduate students on how to teach and support learning well."}
   - year: "2026"
     items:
       - {kind: Work, title: "Research Assistant", where: "University of Maine", when: "Since January 2026", text: "Forest inventory, and monitoring biomass change across forest types."}
