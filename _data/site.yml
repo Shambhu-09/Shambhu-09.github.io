@@ -189,3 +189,16 @@ tools:
     items: ["Python (laspy, scipy, scikit-image, scikit-learn)", Random Forest and machine learning, R, Model validation and transferability, Large datasets]
   - title: Forest and field science
     items: [FIA inventory data, Allometric biomass equations, Field plot measurement, ArcGIS Pro, Experimental design (RCBD), Soil sampling and analysis]
+
+# A story about my work from someone else, shown on the home page above Recent publications
+home_story:
+  kicker: "In the news: Greater Lovell Land Trust, December 17, 2026"
+  title: "Mapping forest carbon with two Maine land trusts"
+  photo: /images/fieldwork/fieldwork-05.jpg
+  alt: "A GNSS receiver on a tripod marking a plot center in a Maine forest"
+  paragraphs:
+    - "This summer, our University of Maine team, led by Professor Xinyuan Wei, worked with the Greater Lovell Land Trust and the Loon Echo Land Trust in western Maine. We measured the forest carbon on several of their conserved properties and made maps of how much carbon the trees and other vegetation hold above ground, and how it varies from place to place."
+    - "The maps give both land trusts a baseline. Measured again in the future, they can show how carbon storage changes, and they help weigh forest management decisions alongside wildlife habitat, forest health and water quality."
+    - "We did the work at no cost to either land trust. GLLT wrote about the project in its newsletter and thanked the UMaine team for sharing its time and knowledge."
+  link: {label: "Read the newsletter", url: "https://mailchi.mp/b4afd6604ed2/weekly-update-from-gllt-10585759"}
+

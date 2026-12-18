@@ -1317,3 +1317,14 @@ main + .grove { margin-top: 0; }
 .sound-btn[aria-pressed="false"] .on, .sound-btn[aria-pressed="true"] .off { display: none; }
 .hero-bar .sound-btn span { background: none; padding: 0; }
 @media (max-width: 760px) { .hero-bar { flex-wrap: wrap; justify-content: flex-start; gap: 8px; } .hero-bar > span { flex: 1 0 100%; } }
+
+/* a story about my work from someone else */
+.story { padding-bottom: 0; }
+.story-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(28px, 4vw, 68px); align-items: center; padding: clamp(28px, 3vw, 48px); border-radius: 28px; background: var(--card); border: 1px solid rgba(147, 196, 255, .2); }
+.story-pic { margin: 0; } .story-pic img { width: 100%; aspect-ratio: 4 / 5; max-height: 560px; object-fit: cover; border-radius: 18px; }
+.story-kicker { margin: 0 0 10px; font: 600 .98rem var(--display); color: var(--sap); }
+.story h2 { margin: 0 0 18px; font-size: clamp(1.9rem, 3vw, 2.8rem); line-height: 1.1; }
+.story-text p:not(.story-kicker) { max-width: none; font-size: 1.1rem; }
+.story-text .btn { margin-top: 8px; }
+[data-theme="light"] .story-kicker { color: #94620a; }
+@media (max-width: 860px) { .story-grid { grid-template-columns: 1fr; padding: 20px; } .story-pic img { aspect-ratio: 4 / 3; } }
