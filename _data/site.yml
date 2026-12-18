@@ -139,6 +139,7 @@ journey:
     items:
       - {kind: Award, title: "Seed Fund, USD 2,000", where: "International Republican Institute", when: "February 2023", text: "One of the top five projects selected."}
       - {kind: Conference, title: "HPAIR Harvard Conference", where: "New York, virtual", when: "February 17 to 19, 2023", text: "Attended online."}
+      - {kind: Research, title: "Summer forest inventory campaign", where: "Wheatland Geospatial Laboratory, University of Maine", when: "Summer 2025", text: "Field crew measuring forest plots at Howland Research Forest, Demeritt University Forest, Schoodic Peninsula and Penobscot Experimental Forest, to check biomass and timber volume maps made from statewide aerial imagery.", photo: /images/journey/wgl-summer-2025.jpg, photo_position: "70% 40%", url: "https://umaine.edu/wheatland-lab/2025/07/24/wheatland-labs-summer-forest-inventory-campaign-enhances-mapping-accuracy/", link: "Read the lab's story"}
       - {kind: Work, title: "Managing Director", where: "Kamana Agriculture Solution and Research Center, Biratnagar", when: "April 2023 to February 2024", text: "Ran composting and waste-management training."}
       - {kind: Leadership, title: "Youth Ambassador", where: "Real Food Systems", when: "For Nepal", text: "One of their youth ambassadors, with interests in agriculture, crop science, entomology and beekeeping.", photo: /images/ambassador.jpg, photo_position: "50% 22%", url: "https://www.realfoodsystems.org/shambhu-katel-page", link: "See my profile"}
   - year: "2024"
@@ -150,7 +151,6 @@ journey:
     items:
       - {kind: Study, title: "MS in Forest Resources", where: "University of Maine, Orono", when: "2025 to 2026", text: "Moved to Maine to work on forest biomass and LiDAR, and began measuring forest plots.", photo: /images/fieldwork/fieldwork-02.jpg, photo_position: "60% 40%"}
       - {kind: Work, title: "Teaching Assistant", where: "University of Maine", when: "January to December 2025", text: "Taught biology labs, BIO 100 and BIO 200."}
-      - {kind: Research, title: "Summer forest inventory campaign", where: "Wheatland Geospatial Laboratory, University of Maine", when: "Summer 2025", text: "Field crew measuring forest plots at Howland Research Forest, Demeritt University Forest, Schoodic Peninsula and Penobscot Experimental Forest, to check biomass and timber volume maps made from statewide aerial imagery.", url: "https://umaine.edu/wheatland-lab/2025/07/24/wheatland-labs-summer-forest-inventory-campaign-enhances-mapping-accuracy/", link: "Read the lab's story"}
       - {kind: Conference, title: "HPAIR Harvard Conference", where: "Massachusetts", when: "February 7 to 9, 2025", text: "Accepted to the conference."}
       - {kind: Study, title: "Graduate Teaching Academy certificate", where: "Center for Innovation in Teaching and Learning and the Graduate School, University of Maine", when: "December 2025", text: "Finished the semester-long Graduate Teaching Academy in fall 2025, working with other graduate students on how to teach and support learning well."}
   - year: "2026"
