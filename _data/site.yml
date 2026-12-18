@@ -194,8 +194,9 @@ tools:
 home_story:
   kicker: "In the news: Greater Lovell Land Trust, December 17, 2026"
   title: "Mapping forest carbon with two Maine land trusts"
-  photo: /images/fieldwork/fieldwork-05.jpg
-  alt: "A GNSS receiver on a tripod marking a plot center in a Maine forest"
+  photo: /images/story/gllt-summit.jpg
+  alt: "Three members of the field team smiling on a summit above a lake and forested hills in western Maine"
+  photo_credit: "Photo from the Greater Lovell Land Trust newsletter"
   paragraphs:
     - "This summer, our University of Maine team, led by Professor Xinyuan Wei, worked with the Greater Lovell Land Trust and the Loon Echo Land Trust in western Maine. We measured the forest carbon on several of their conserved properties and made maps of how much carbon the trees and other vegetation hold above ground, and how it varies from place to place."
     - "The maps give both land trusts a baseline. Measured again in the future, they can show how carbon storage changes, and they help weigh forest management decisions alongside wildlife habitat, forest health and water quality."

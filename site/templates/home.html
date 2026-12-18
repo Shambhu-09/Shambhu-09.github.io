@@ -133,7 +133,7 @@
 {% if site.home_story %}{% set st = site.home_story %}
 <section class="band story" data-bg="everest" aria-labelledby="story-h">
   <div class="wrap"><div class="story-grid">
-    <figure class="story-pic"><img src="{{ (thumbs.get(st.photo) or st.photo)|enc }}" alt="{{ st.alt }}" loading="lazy"></figure>
+    <figure class="story-pic"><img src="{{ (thumbs.get(st.photo) or st.photo)|enc }}" alt="{{ st.alt }}" loading="lazy">{% if st.photo_credit %}<figcaption>{{ st.photo_credit }}</figcaption>{% endif %}</figure>
     <div class="story-text">
       <p class="story-kicker">{{ st.kicker }}</p>
       <h2 id="story-h">{{ st.title }}</h2>
