@@ -85,11 +85,21 @@
     countUp(el);
   });
 
+  // language picker: remembers the choice (English stays the default)
+  const langBtn = document.querySelector(".lang-btn"), langMenu = document.getElementById("lang-menu");
+  if (langBtn && langMenu) {
+    const shut = () => { langMenu.hidden = true; langBtn.setAttribute("aria-expanded", "false"); };
+    langBtn.addEventListener("click", (e) => { e.stopPropagation(); const open = langMenu.hidden; langMenu.hidden = !open; langBtn.setAttribute("aria-expanded", String(open)); if (open) langMenu.querySelector("a").focus(); });
+    document.addEventListener("click", (e) => { if (!langMenu.contains(e.target)) shut(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !langMenu.hidden) { shut(); langBtn.focus(); } });
+    langMenu.querySelectorAll("a[data-lang]").forEach((a) => a.addEventListener("click", () => { try { localStorage.setItem("lang", a.dataset.lang); } catch (err) { /* private mode */ } }));
+  }
+
   // light / dark mode
 
   // dark / light button: every visit starts in dark; light lasts while this tab is open
   const themeBtn = document.querySelector(".theme-btn"), rootEl = document.documentElement;
-  const nameBtn = () => themeBtn && themeBtn.setAttribute("aria-label", rootEl.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  const nameBtn = () => themeBtn && themeBtn.setAttribute("aria-label", rootEl.dataset.theme === "dark" ? tr("Switch to light mode") : tr("Switch to dark mode"));
   if (themeBtn) themeBtn.addEventListener("click", () => {
     const next = rootEl.dataset.theme === "dark" ? "light" : "dark";
     rootEl.dataset.theme = next;
@@ -122,7 +132,7 @@
       if (!q) results = (index || []).slice(0, 8);
       sel = 0;
       list.replaceChildren();
-      if (!results.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "Nothing found. Try another word."; list.append(li); return; }
+      if (!results.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = tr("Nothing found. Try another word."); list.append(li); return; }
       results.forEach((r, i) => {
         const li = document.createElement("li"); li.setAttribute("role", "option");
         const a = document.createElement("a"); a.href = r.url.startsWith("http") ? r.url : base + r.url;
@@ -277,7 +287,7 @@
 // Pause button: stops every moving picture on the site, and remembers the choice
 (() => {
   const root = document.documentElement, btns = [...document.querySelectorAll(".motion-btn")];
-  const label = () => btns.forEach((b) => { b.querySelector("span").textContent = root.classList.contains("motion-off") ? "Play animations" : "Pause animations"; });
+  const label = () => btns.forEach((b) => { b.querySelector("span").textContent = root.classList.contains("motion-off") ? tr("Play animations") : tr("Pause animations"); });
   btns.forEach((b) => b.addEventListener("click", () => {
     const off = root.classList.toggle("motion-off");
     try { localStorage.setItem("motion", off ? "off" : "on"); } catch (e) { /* private mode */ }

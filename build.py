@@ -37,6 +37,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 sys.path.insert(0, str(Path(__file__).parent / "site"))
 from share_image import ShareImages  # noqa: E402  (draws the link-preview pictures)
+import i18n  # noqa: E402  (Spanish, French and Nepali copies of the main pages)
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "_site"
@@ -595,7 +596,7 @@ def main() -> None:
     env.filters["enc"] = encode_path
     env.filters["month"] = lambda d: d.strftime("%B %Y")
     env.filters["nice"] = lambda d: d.strftime("%b %-d, %Y")
-    env.globals.update(site=site, year=date.today().year, thumbs=thumbs, base=BASE, people=people, linkedin=linkedin,
+    env.globals.update(i18n_pages=i18n.PAGES, i18n_langs=i18n.LANGS, site=site, year=date.today().year, thumbs=thumbs, base=BASE, people=people, linkedin=linkedin,
                        asset_version=hashlib.sha1(b"".join(p.read_bytes() for p in sorted((THEME / "static").glob("*.*")) if p.is_file())).hexdigest()[:8])
 
     shares = ShareImages(THEME, ROOT / ".cache" / "og", ROOT / str(site.get("portrait", "")).lstrip("/"),
@@ -739,6 +740,7 @@ def main() -> None:
                    "text": " ".join([p["name"], p.get("title", ""), p.get("text", "")]).lower()} for p in people["all"]]
     (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['url']}{BASE}/sitemap.xml\n")
+    pages += i18n.translate_site(OUT, ROOT / "_data" / "i18n", site["url"] + BASE)
     urls = "".join(f"<url><loc>{site['url']}{BASE}{encode_path(u)}</loc></url>" for u in pages if u != "/404.html")
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')

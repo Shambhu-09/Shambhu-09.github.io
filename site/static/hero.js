@@ -253,7 +253,7 @@
   if (button && !reduce && window.PlaneSound && (window.AudioContext || window.webkitAudioContext)) {
     button.hidden = false;
     button.addEventListener("click", () => {
-      loud = !loud; button.setAttribute("aria-pressed", loud); button.querySelector("span").textContent = loud ? "Mute sound" : "Play sound";
+      loud = !loud; button.setAttribute("aria-pressed", loud); button.querySelector("span").textContent = loud ? tr("Mute sound") : tr("Play sound");
       if (loud && !audio) { audio = new (window.AudioContext || window.webkitAudioContext)(); motor = window.PlaneSound(audio); motor.out.connect(audio.destination); }
       if (loud) { if (plane.a < 0.1) clock += 34 - (clock + 9) % 34 + 1.5;      // no plane in the sky just now: bring the next one in
         audio.resume(); if (window.Motion && Motion.paused) document.querySelector(".hero .motion-btn").click(); }

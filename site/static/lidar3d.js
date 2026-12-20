@@ -66,7 +66,7 @@
     var key = [Math.round(sweep * 2), Math.round(sl * 2), pick, pane.clientWidth, pane.clientHeight].join(); if (key === shown) return; shown = key;
     var t = trees.filter(function (o) { return o.x <= sweep && Math.abs(o.y) <= sl; }), hs = t.map(function (o) { return o.h; }), p = trees[pick - 1];
     $("cs-n").textContent = t.length; $("cs-max").textContent = hs.length ? Math.max.apply(null, hs).toFixed(1) + " m" : "–"; $("cs-mean").textContent = hs.length ? (hs.reduce(function (a, b) { return a + b; }, 0) / hs.length).toFixed(1) + " m" : "–";
-    $("cs-pick").textContent = p ? "Tree " + p.id + ": " + (p.con ? "conifer" : "broadleaf") + ", " + p.h.toFixed(1) + " m tall" : "Tap any tree to see its height.";
+    $("cs-pick").textContent = p ? tr("Tree") + " " + p.id + ": " + (p.con ? tr("conifer") : tr("broadleaf")) + ", " + p.h.toFixed(1) + " " + tr("m tall") : tr("Tap any tree to see its height.");
     var d = Math.min(2, devicePixelRatio || 1), w0 = pane.clientWidth, h0 = pane.clientHeight, c = pane.getContext("2d"), i, x, y, z; pane.width = w0 * d; pane.height = h0 * d; c.setTransform(d, 0, 0, d, 0, 0);
     var sum = new Float64Array(NZ), mx = Math.min(NX, Math.ceil(sweep + R)), my = Math.min(RY + 3, Math.ceil(sl)); for (x = 0; x < mx; x++) for (y = 0; y < my; y++) for (z = 0; z < NZ; z++) sum[z] += bins[(x * (RY + 3) + y) * NZ + z];
     var peak = sl < RY ? Math.max.apply(null, sum) || 1 : full, left = 44, foot = 8, top = 8, ph = h0 - foot - top, bh = ph / NZ;
@@ -99,7 +99,7 @@
     });
     ["m", "w", "ps", "sw", "sl", "pick"].forEach(function (u) { loc[u] = gl.getUniformLocation(prog, u); });
     gl.enable(gl.DEPTH_TEST); gl.clearColor(.035, .062, .105, 1); P = T = N = null;
-    document.getElementById("cloud-count").textContent = (Math.round(count / 1000) * 1000).toLocaleString("en-US") + " points, " + trees.length + " trees";
+    document.getElementById("cloud-count").textContent = (Math.round(count / 1000) * 1000).toLocaleString("en-US") + " " + tr("points") + ", " + trees.length + " " + tr("trees");
     return true;
   }
 
@@ -135,7 +135,7 @@
       ctx.globalAlpha = 1;
     }
     if (pick) {
-      var t = trees[pick - 1], q = proj(t.x, t.y, t.g + t.h + 1.6), s = "Tree " + t.id + "  ·  " + t.h.toFixed(1) + " m tall"; ctx.font = '600 14px "Bricolage Grotesque",sans-serif'; ctx.textAlign = "center";
+      var t = trees[pick - 1], q = proj(t.x, t.y, t.g + t.h + 1.6), s = tr("Tree") + " " + t.id + "  ·  " + t.h.toFixed(1) + " " + tr("m tall"); ctx.font = '600 14px "Bricolage Grotesque",sans-serif'; ctx.textAlign = "center";
       var l = ctx.measureText(s).width / 2 + 12, X = Math.max(l + 6, Math.min(W - l - 6, q[0])), Y = Math.max(28, q[1] - 12); ctx.fillStyle = "#f2be55"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(X - l, Y - 19, l * 2, 27, 14); else ctx.rect(X - l, Y - 19, l * 2, 27); ctx.fill(); ctx.fillStyle = "#10203a"; ctx.fillText(s, X, Y);
     }
   }
@@ -172,7 +172,7 @@
   var modes = document.querySelectorAll("[data-cloud]");
   modes.forEach(function (b) { b.addEventListener("click", function () { wg = { height: [1, 0, 0], trees: [0, 1, 0], natural: [0, 0, 1] }[b.dataset.cloud]; modes.forEach(function (o) { o.setAttribute("aria-pressed", o === b); }); go(); }); });
   var slice = document.getElementById("cloud-slice"); slice.max = RY; slice.value = RY; var out = document.getElementById("cloud-slice-out");
-  slice.addEventListener("input", function () { var v = +slice.value; slg = v >= RY ? RY + 2 : v; goal = v >= RY ? NEAR : NEAR * .84; out.textContent = v >= RY ? "Whole plot" : v * 2 + " m thick"; pick = 0; if (v < RY && !drag) { var t = Math.round((az - 1.5708) / Math.PI) * Math.PI + 1.5708; az = t; el = Math.min(el, .14); touched = performance.now() + 6000; } go(); });
+  slice.addEventListener("input", function () { var v = +slice.value; slg = v >= RY ? RY + 2 : v; goal = v >= RY ? NEAR : NEAR * .84; out.textContent = v >= RY ? tr("Whole plot") : v * 2 + " " + tr("m thick"); pick = 0; if (v < RY && !drag) { var t = Math.round((az - 1.5708) / Math.PI) * Math.PI + 1.5708; az = t; el = Math.min(el, .14); touched = performance.now() + 6000; } go(); });
   document.querySelectorAll("[data-zoom3d]").forEach(function (b) { b.addEventListener("click", function () { goal = Math.max(18, Math.min(60, goal * (b.dataset.zoom3d === "in" ? .82 : 1.2))); go(); }); });
   var again = document.getElementById("cloud-scan"); again.addEventListener("click", scan); if (calm) again.hidden = true;
 

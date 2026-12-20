@@ -1,4 +1,5 @@
 @font-face { font-family: "Bricolage Grotesque"; src: url(fonts/bricolage.woff2) format("woff2-variations"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: "Noto Sans Devanagari"; src: url(fonts/noto-devanagari.woff2) format("woff2-variations"); font-weight: 100 900; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
 @font-face { font-family: "Source Serif 4"; src: url(fonts/source-serif.woff2) format("woff2-variations"); font-weight: 200 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Source Serif 4"; src: url(fonts/source-serif-italic.woff2) format("woff2-variations"); font-weight: 200 900; font-style: italic; font-display: swap; }
 
@@ -1345,3 +1346,17 @@ main + .grove { margin-top: 0; }
 [data-theme="light"] .latest-label, [data-theme="light"] .latest-all { color: #1c5fb8; }
 @media (prefers-reduced-motion: reduce) { .latest .live { animation: none; } }
 body.paused .latest .live { animation: none; }
+
+/* language picker (English, Español, Français, नेपाली) */
+.lang-pick { position: relative; }
+.lang-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.lang-code { font-weight: 600; font-size: .85rem; letter-spacing: .04em; }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; list-style: none; margin: 0; padding: 6px; min-width: 170px; border-radius: 16px; background: var(--card); border: 1.5px solid var(--rule); box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+.lang-menu a { display: block; padding: 9px 14px; border-radius: 10px; color: var(--ink); text-decoration: none; font: 500 1rem var(--display); }
+.lang-menu a:hover, .lang-menu a:focus-visible { background: var(--paper-2); }
+.lang-menu a[aria-current] { font-weight: 700; }
+.lang-menu a[aria-current]::after { content: " ✓"; color: var(--sap); }
+html[lang="ne"] { --display: "Bricolage Grotesque", "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif; --serif: "Source Serif 4", "Noto Sans Devanagari", Georgia, serif; }
+html[lang="ne"] body { line-height: 1.7; }
+html[lang="ne"] :is(h1, h2, h3) { line-height: 1.35; }
+@media (max-width: 560px) { .lang-code { display: none; } .lang-btn { padding: 0 10px; } }

@@ -147,10 +147,10 @@
     else if (W >= 1000) animal(NAMES.calf, mx + big * 0.86, big * 0.45, foot);
     if (isDark()) for (const k of [c, e]) { k.globalCompositeOperation = "source-atop"; k.fillStyle = "rgba(6,16,38,.26)"; k.fillRect(0, 0, W, H); k.globalCompositeOperation = "source-over"; }
     if (W >= 1000) {
-      if (summit) label(c, "Mount Everest, Nepal", "8,849 m", summit.x + summit.w * 0.12, summit.y + 4, "left");
-      label(c, "Pashupatinath Temple, Kathmandu", "", tx + th * 0.16, base - th - 8, "center");
-      label(c, "Moose, Maine", "", mx + big * 0.42, foot - big - 6, "center");
-      label(c, "Mississippi River", "Steamboat Natchez", W - 22, Math.max(58, H - rh - 78), "right");
+      if (summit) label(c, tr("Mount Everest, Nepal"), "8,849 m", summit.x + summit.w * 0.12, summit.y + 4, "left");
+      label(c, tr("Pashupatinath Temple, Kathmandu"), "", tx + th * 0.16, base - th - 8, "center");
+      label(c, tr("Moose, Maine"), "", mx + big * 0.42, foot - big - 6, "center");
+      label(c, tr("Mississippi River"), tr("Steamboat Natchez"), W - 22, Math.max(58, H - rh - 78), "right");
     }
   }
   // Sunrise on Everest: the sun comes up beside the mountain, the summit turns gold first,
@@ -257,7 +257,7 @@
       tree(ctx, t.x * W, H - 4, Math.max(2, t.h * H * (1 - Math.pow(1 - g, 3))), t.k ? 0 : 1, t.v % 2);
     }
     drawFlakes(now);
-    countEl.textContent = trees.length ? `You've planted ${trees.length} tree${trees.length === 1 ? "" : "s"}.` : "";
+    countEl.textContent = trees.length ? (trees.length === 1 ? tr("You've planted 1 tree.") : tr("You've planted {n} trees.").replace("{n}", trees.length)) : "";
     clearBtn.hidden = !trees.length;
     return growing;
   }

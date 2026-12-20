@@ -1,0 +1,1938 @@
+# Translations for the Spanish (/es/), French (/fr/) and Nepali (/ne/) pages.
+#
+# Each entry is four lines, with a blank line between entries:
+#   English (exactly as it appears on the English page)
+#   Spanish
+#   French
+#   Nepali
+#
+# {n} stands for a number that can change (a count of papers or citations).
+# {d} stands for a date such as "July 2025" or "December 16, 2026"; it is written in the right language automatically.
+# In the translation, {1} is the first {n} or {d}, {2} the second, and so on.
+# Dates on their own ("February 2019 to February 2021") are translated automatically and need no entry.
+# Anything without an entry (a new news item, a paper title) stays in English.
+# Lines starting with # are notes and are ignored.
+
+# ---------- menu, header and footer ----------
+
+Skip to content
+Ir al contenido
+Aller au contenu
+सामग्रीमा जानुहोस्
+
+Shambhu Katel, home
+Shambhu Katel, inicio
+Shambhu Katel, accueil
+शम्भु कटेल, गृहपृष्ठ
+
+Main
+Principal
+Principal
+मुख्य
+
+About
+Sobre mí
+À propos
+मेरो बारेमा
+
+People
+Personas
+Personnes
+मानिसहरू
+
+Mentors and collaborators
+Mentores y colaboradores
+Mentors et collaborateurs
+मार्गदर्शक र सहकर्मीहरू
+
+Awards
+Premios
+Distinctions
+पुरस्कार
+
+Grants, selections and honors
+Becas, selecciones y distinciones
+Bourses, sélections et distinctions
+अनुदान, छनोट र सम्मान
+
+The road so far
+El camino hasta ahora
+Le chemin parcouru
+अहिलेसम्मको यात्रा
+
+Timeline and map
+Cronología y mapa
+Chronologie et carte
+समयरेखा र नक्सा
+
+News
+Noticias
+Actualités
+समाचार
+
+Latest papers and updates
+Últimos artículos y novedades
+Derniers articles et nouvelles
+पछिल्ला लेख र अपडेटहरू
+
+Gallery
+Galería
+Galerie
+ग्यालरी
+
+Photos from the field
+Fotos del trabajo de campo
+Photos de terrain
+फिल्डका तस्बिरहरू
+
+Drone, LiDAR and field posts
+Publicaciones sobre drones, LiDAR y campo
+Publications sur les drones, le LiDAR et le terrain
+ड्रोन, LiDAR र फिल्डका पोस्टहरू
+
+Visitors
+Visitantes
+Visiteurs
+आगन्तुक
+
+Readers around the world
+Lectores de todo el mundo
+Lecteurs du monde entier
+विश्वभरका पाठक
+
+Research
+Investigación
+Recherche
+अनुसन्धान
+
+Research themes
+Líneas de investigación
+Thèmes de recherche
+अनुसन्धानका विषय
+
+What I work on and why
+En qué trabajo y por qué
+Ce que j'étudie, et pourquoi
+म के मा काम गर्छु र किन
+
+All publications
+Todas las publicaciones
+Toutes les publications
+सबै प्रकाशन
+
+Papers, chapters and preprints
+Artículos, capítulos y preprints
+Articles, chapitres et prépublications
+लेख, अध्याय र प्रिप्रिन्ट
+
+First-author papers
+Artículos como primer autor
+Articles en premier auteur
+पहिलो लेखकका रूपमा लेखहरू
+
+Papers I led
+Artículos que encabecé
+Les articles que j'ai menés
+मैले नेतृत्व गरेका लेखहरू
+
+Theses
+Tesis
+Mémoires
+शोधप्रबन्धहरू
+
+Master's and bachelor's
+Maestría y grado
+Master et licence
+स्नातकोत्तर र स्नातक
+
+Talks
+Ponencias
+Présentations
+प्रस्तुतिहरू
+
+Conferences and posters
+Congresos y pósteres
+Conférences et posters
+सम्मेलन र पोस्टरहरू
+
+Explore LiDAR
+Explora el LiDAR
+Explorer le LiDAR
+LiDAR हेर्नुहोस्
+
+Pictures and a biomass game
+Imágenes y un juego de biomasa
+Images et un jeu sur la biomasse
+तस्बिर र बायोमासको खेल
+
+Teaching
+Docencia
+Enseignement
+शिक्षण
+
+Opportunities
+Oportunidades
+Opportunités
+अवसरहरू
+
+(opens in a new tab)
+(se abre en una pestaña nueva)
+(s'ouvre dans un nouvel onglet)
+(नयाँ ट्याबमा खुल्छ)
+
+MS and PhD positions in the US and Canada, by Naresh Khanal
+Plazas de máster y doctorado en EE. UU. y Canadá, de Naresh Khanal
+Postes de master et de doctorat aux États-Unis et au Canada, par Naresh Khanal
+अमेरिका र क्यानडामा MS र PhD का अवसर, नरेश खनालद्वारा
+
+PhD positions worldwide, on OwlIndex
+Plazas de doctorado en todo el mundo, en OwlIndex
+Postes de doctorat dans le monde entier, sur OwlIndex
+विश्वभरका PhD अवसर, OwlIndex मा
+
+Contact
+Contacto
+Contact
+सम्पर्क
+
+Menu
+Menú
+Menu
+मेनु
+
+Search the site (Ctrl+K)
+Buscar en el sitio (Ctrl+K)
+Rechercher sur le site (Ctrl+K)
+साइटमा खोज्नुहोस् (Ctrl+K)
+
+Switch light or dark mode
+Cambiar a modo claro u oscuro
+Passer en mode clair ou sombre
+उज्यालो वा अँध्यारो मोड बदल्नुहोस्
+
+Search the site
+Buscar en el sitio
+Rechercher sur le site
+साइटमा खोज्नुहोस्
+
+Search
+Buscar
+Rechercher
+खोज्नुहोस्
+
+Search papers, chapters, people…
+Busca artículos, capítulos, personas…
+Rechercher des articles, des chapitres, des personnes…
+लेख, अध्याय, मानिसहरू खोज्नुहोस्…
+
+↑ ↓ to move, Enter to open, Esc to close
+↑ ↓ para moverte, Intro para abrir, Esc para cerrar
+↑ ↓ pour se déplacer, Entrée pour ouvrir, Échap pour fermer
+↑ ↓ ले सर्नुहोस्, Enter ले खोल्नुहोस्, Esc ले बन्द गर्नुहोस्
+
+Close
+Cerrar
+Fermer
+बन्द गर्नुहोस्
+
+Previous photo
+Foto anterior
+Photo précédente
+अघिल्लो तस्बिर
+
+Next photo
+Foto siguiente
+Photo suivante
+अर्को तस्बिर
+
+Click to plant a tree.
+Haz clic para plantar un árbol.
+Cliquez pour planter un arbre.
+रूख रोप्न क्लिक गर्नुहोस्।
+
+Click to plant a tree
+Haz clic para plantar un árbol
+Cliquez pour planter un arbre
+रूख रोप्न क्लिक गर्नुहोस्
+
+Clear
+Borrar
+Effacer
+हटाउनुहोस्
+
+Airborne LiDAR, forest biomass and carbon, from Nepal's farms to Maine's forests.
+LiDAR aerotransportado, biomasa y carbono forestal, de las granjas de Nepal a los bosques de Maine.
+LiDAR aéroporté, biomasse et carbone forestiers, des fermes du Népal aux forêts du Maine.
+हवाई LiDAR, वनको बायोमास र कार्बन, नेपालका खेतदेखि मेनका वनसम्म।
+
+Visitors around the world
+Visitantes de todo el mundo
+Visiteurs du monde entier
+विश्वभरका आगन्तुक
+
+Photo credits for the photographs and scene
+Créditos de las fotografías y de la escena
+Crédits des photographies et de la scène
+तस्बिर र दृश्यको श्रेय
+
+Play animations
+Reanudar animaciones
+Relancer les animations
+एनिमेसन चलाउनुहोस्
+
+Pause animations
+Pausar animaciones
+Mettre les animations en pause
+एनिमेसन रोक्नुहोस्
+
+Play sound
+Activar el sonido
+Activer le son
+आवाज बजाउनुहोस्
+
+# ---------- page titles and descriptions (for search engines and link previews) ----------
+
+Shambhu Katel
+Shambhu Katel
+Shambhu Katel
+शम्भु कटेल
+
+Forest Remote Sensing and Biomass
+Teledetección forestal y biomasa
+Télédétection forestière et biomasse
+वन रिमोट सेन्सिङ र बायोमास
+
+Forest remote sensing researcher at the University of Maine using airborne LiDAR and machine learning to estimate forest biomass and carbon, and how they change over time.
+Investigador en teledetección forestal en la Universidad de Maine. Uso LiDAR aerotransportado y aprendizaje automático para estimar la biomasa y el carbono de los bosques, y cómo cambian con el tiempo.
+Chercheur en télédétection forestière à l'Université du Maine. J'utilise le LiDAR aéroporté et l'apprentissage automatique pour estimer la biomasse et le carbone des forêts, et leur évolution dans le temps.
+मेन विश्वविद्यालयमा वन रिमोट सेन्सिङका अनुसन्धाता, जसले हवाई LiDAR र मेसिन लर्निङबाट वनको बायोमास, कार्बन र समयसँगै तिनमा आउने परिवर्तन अनुमान गर्छन्।
+
+Study, work, service and conferences, from Nepal to Maine, year by year, with a map.
+Estudios, trabajo, voluntariado y congresos, de Nepal a Maine, año por año, con un mapa.
+Études, travail, engagement et conférences, du Népal au Maine, année par année, avec une carte.
+नेपालदेखि मेनसम्म अध्ययन, काम, सेवा र सम्मेलनहरू, वर्षैपिच्छे, नक्सासहित।
+
+Airborne LiDAR and machine learning for forest biomass and carbon in Maine, and earlier field research on crop protection, soils and horticulture in Nepal.
+LiDAR aerotransportado y aprendizaje automático para la biomasa y el carbono de los bosques de Maine, y antes investigación de campo en Nepal sobre protección de cultivos, suelos y horticultura.
+LiDAR aéroporté et apprentissage automatique pour la biomasse et le carbone des forêts du Maine, et auparavant des recherches de terrain au Népal sur la protection des cultures, les sols et l'horticulture.
+मेनका वनको बायोमास र कार्बनका लागि हवाई LiDAR र मेसिन लर्निङ, र त्यसअघि नेपालमा बाली संरक्षण, माटो र बागवानीसम्बन्धी फिल्ड अनुसन्धान।
+
+Teaching assistant at the University of Maine.
+Asistente docente en la Universidad de Maine.
+Assistant d'enseignement à l'Université du Maine.
+मेन विश्वविद्यालयमा शिक्षण सहायक।
+
+# ---------- homepage ----------
+
+Introduction
+Presentación
+Présentation
+परिचय
+
+Hi, I'm
+Hola, soy
+Bonjour, je suis
+नमस्ते, म
+
+Research Assistant
+Asistente de investigación
+Assistant de recherche
+अनुसन्धान सहायक
+
+I combine LiDAR, field measurements, and machine learning to study forest structure, biomass, and carbon change.
+Combino LiDAR, mediciones de campo y aprendizaje automático para estudiar la estructura de los bosques, su biomasa y cómo cambia su carbono.
+J'associe le LiDAR, les mesures de terrain et l'apprentissage automatique pour étudier la structure des forêts, leur biomasse et l'évolution de leur carbone.
+म LiDAR, फिल्ड मापन र मेसिन लर्निङ जोडेर वनको संरचना, बायोमास र कार्बनमा आउने परिवर्तन अध्ययन गर्छु।
+
+Selected research
+Investigación destacada
+Recherches choisies
+छानिएका अनुसन्धान
+
+Publications
+Publicaciones
+Publications
+प्रकाशनहरू
+
+Demo scan over my photo of the forest below Katahdin, Maine
+Escaneo de demostración sobre mi foto del bosque al pie del Katahdin, Maine
+Balayage de démonstration sur ma photo de la forêt au pied du Katahdin, Maine
+कटाडिन, मेनमुनिको वनको मेरो तस्बिरमाथि नमुना स्क्यान
+
+Latest news
+Últimas noticias
+Dernières nouvelles
+ताजा समाचार
+
+· In the media
+· En los medios
+· Dans les médias
+· सञ्चारमाध्यममा
+
+· Thesis
+· Tesis
+· Mémoire
+· शोधप्रबन्ध
+
+· Preprint
+· Preprint
+· Prépublication
+· प्रिप्रिन्ट
+
+· Paper
+· Artículo
+· Article
+· लेख
+
+· Talk
+· Ponencia
+· Présentation
+· प्रस्तुति
+
+Our forest carbon mapping with the Greater Lovell and Loon Echo land trusts
+Nuestro mapa del carbono forestal con los land trusts Greater Lovell y Loon Echo
+Notre cartographie du carbone forestier avec les land trusts Greater Lovell et Loon Echo
+Greater Lovell र Loon Echo ल्यान्ड ट्रस्टसँग हाम्रो वन कार्बन नक्साङ्कन
+
+All news
+Todas las noticias
+Toutes les actualités
+सबै समाचार
+
+GNSS fieldwork in a Maine spruce forest, {d}
+Trabajo de campo con GNSS en un bosque de píceas de Maine, {1}
+Travail de terrain au GNSS dans une forêt d'épicéas du Maine, {1}
+मेनको स्प्रुस वनमा GNSS फिल्डवर्क, {1}
+
+Walking to the field, Maine
+De camino al campo, Maine
+En route vers le terrain, Maine
+फिल्डतर्फ हिँड्दै, मेन
+
+Conference talk, Portland, {d}
+Ponencia en un congreso, Portland, {1}
+Présentation en conférence, Portland, {1}
+सम्मेलनमा प्रस्तुति, पोर्टल्यान्ड, {1}
+
+Forests, measured from above
+Bosques medidos desde el aire
+Des forêts mesurées depuis le ciel
+माथिबाट नापिएका वन
+
+A laser on an airplane fires hundreds of thousands of pulses a second. Each one that bounces back from a leaf, a branch or the ground becomes a point in a 3-D cloud. I turn those clouds into numbers a forester can use.
+Un láser a bordo de un avión dispara cientos de miles de pulsos por segundo. Cada pulso que rebota en una hoja, una rama o el suelo se convierte en un punto de una nube en 3D. Yo convierto esas nubes en cifras que un forestal puede usar.
+Un laser embarqué dans un avion émet des centaines de milliers d'impulsions par seconde. Chaque impulsion renvoyée par une feuille, une branche ou le sol devient un point d'un nuage en 3D. Je transforme ces nuages en chiffres utiles aux forestiers.
+हवाईजहाजमा जडान गरिएको लेजरले एक सेकेन्डमा लाखौँ पल्स पठाउँछ। पात, हाँगा वा जमिनमा ठोक्किएर फर्किने हरेक पल्स 3-D क्लाउडको एउटा बिन्दु बन्छ। म ती क्लाउडहरूलाई वनपालेले काममा लगाउन सक्ने अङ्कमा बदल्छु।
+
+I'm a researcher in the Wheatland Geospatial Laboratory, School of Forest Resources, at the University of Maine, where I passed my MS thesis defense in November 2026. Before Maine, I trained in agriculture in Nepal and published field research on crop pests, soils and horticulture.
+Soy investigador en el Wheatland Geospatial Laboratory de la Escuela de Recursos Forestales de la Universidad de Maine, donde aprobé la defensa de mi tesis de máster en noviembre de 2026. Antes de llegar a Maine me formé en agronomía en Nepal y publiqué investigaciones de campo sobre plagas de cultivos, suelos y horticultura.
+Je suis chercheur au Wheatland Geospatial Laboratory de l'École des ressources forestières de l'Université du Maine, où j'ai soutenu avec succès mon mémoire de master en novembre 2026. Avant le Maine, j'ai étudié l'agronomie au Népal et publié des recherches de terrain sur les ravageurs des cultures, les sols et l'horticulture.
+म मेन विश्वविद्यालयको स्कुल अफ फरेस्ट रिसोर्सेसअन्तर्गत Wheatland Geospatial Laboratory मा अनुसन्धाता हुँ, जहाँ मैले नोभेम्बर २०२६ मा MS शोधप्रबन्धको प्रतिरक्षा उत्तीर्ण गरेँ। मेन आउनुअघि मैले नेपालमा कृषि पढेँ र बालीका कीरा, माटो तथा बागवानीसम्बन्धी फिल्ड अनुसन्धान प्रकाशित गरेँ।
+
+Academic profiles
+Perfiles académicos
+Profils universitaires
+प्राज्ञिक प्रोफाइलहरू
+
+Labs and projects
+Laboratorios y proyectos
+Laboratoires et projets
+प्रयोगशाला र परियोजनाहरू
+
+Forest remote sensing, University of Maine
+Teledetección forestal, Universidad de Maine
+Télédétection forestière, Université du Maine
+वन रिमोट सेन्सिङ, मेन विश्वविद्यालय
+
+Plant physiology, University of Maine
+Fisiología vegetal, Universidad de Maine
+Physiologie végétale, Université du Maine
+वनस्पति शरीरविज्ञान, मेन विश्वविद्यालय
+
+Digital forest intelligence for the Northeast
+Inteligencia forestal digital para el noreste de EE. UU.
+Intelligence forestière numérique pour le nord-est des États-Unis
+अमेरिकाको उत्तरपूर्वका लागि डिजिटल वन जानकारी
+
+{n} publications, from forest LiDAR in Maine back to crop and soil research in Nepal.
+{1} publicaciones, desde el LiDAR forestal en Maine hasta la investigación sobre cultivos y suelos en Nepal.
+{1} publications, du LiDAR forestier dans le Maine aux recherches sur les cultures et les sols au Népal.
+मेनको वन LiDAR देखि नेपालको बाली र माटो अनुसन्धानसम्म, {1} प्रकाशन।
+
+{n} citations
+{1} citas
+{1} citations
+{1} उद्धरण
+
+, h-index {n} (source:
+, índice h {1} (fuente:
+, indice h {1} (source :
+, h-index {1} (स्रोत:
+
+, last updated {d})
+, actualizado el {1})
+, mis à jour le {1})
+, पछिल्लो अपडेट {1})
+
+Forest biomass from airborne LiDAR
+Biomasa forestal a partir de LiDAR aerotransportado
+La biomasse forestière vue par LiDAR aéroporté
+हवाई LiDAR बाट वनको बायोमास
+
+Can laser scans from an airplane tell us how much wood and carbon a forest holds, even where no field plot sits underneath?
+¿Pueden los escaneos láser desde un avión decirnos cuánta madera y carbono guarda un bosque, incluso donde no hay ninguna parcela de campo debajo?
+Des balayages laser depuis un avion peuvent-ils dire combien de bois et de carbone contient une forêt, même là où aucune placette de terrain n'a été mesurée ?
+जहाँ तल कुनै फिल्ड प्लट छैन, त्यहाँ पनि हवाईजहाजबाट गरिएको लेजर स्क्यानले वनमा कति काठ र कार्बन छ भन्न सक्छ?
+
+{n} outputs
+{1} trabajos
+{1} travaux
+{1} वटा काम
+
+Watching forest carbon change
+Seguir los cambios del carbono forestal
+Suivre l'évolution du carbone forestier
+वन कार्बनको परिवर्तन नियाल्दै
+
+When the same forest is scanned again and again, how small a change in biomass can we really detect?
+Cuando el mismo bosque se escanea una y otra vez, ¿qué cambio de biomasa, por pequeño que sea, podemos detectar de verdad?
+Quand une même forêt est scannée encore et encore, quel est le plus petit changement de biomasse que l'on peut vraiment détecter ?
+एउटै वनलाई बारम्बार स्क्यान गर्दा बायोमासको कति सानो परिवर्तनसम्म साँच्चै पत्ता लगाउन सकिन्छ?
+
+Read more
+Leer más
+En savoir plus
+थप पढ्नुहोस्
+
+Crop pests, diseases and invasive plants
+Plagas, enfermedades de cultivos y plantas invasoras
+Ravageurs, maladies des cultures et plantes envahissantes
+बालीका कीरा, रोग र मिचाहा वनस्पति
+
+Field trials in Nepal on which treatments actually protect rice, maize, vegetables and cardamom.
+Ensayos de campo en Nepal sobre qué tratamientos protegen de verdad el arroz, el maíz, las hortalizas y el cardamomo.
+Des essais de terrain au Népal pour savoir quels traitements protègent vraiment le riz, le maïs, les légumes et la cardamome.
+धान, मकै, तरकारी र अलैँचीलाई कुन उपचारले साँच्चै जोगाउँछ भनेर नेपालमा गरिएका फिल्ड परीक्षण।
+
+All research themes
+Todas las líneas de investigación
+Tous les thèmes de recherche
+सबै अनुसन्धान विषय
+
+How I measure a forest
+Cómo mido un bosque
+Comment je mesure une forêt
+म वन कसरी नाप्छु
+
+First, from the air
+Primero, desde el aire
+D'abord, depuis le ciel
+पहिले, आकाशबाट
+
+A plane or a drone flies over and fires laser pulses at the trees. Some bounce off the leaves, and some slip through to the ground.
+Un avión o un dron sobrevuela el bosque y dispara pulsos láser hacia los árboles. Algunos rebotan en las hojas y otros se cuelan hasta el suelo.
+Un avion ou un drone survole la forêt et envoie des impulsions laser vers les arbres. Certaines rebondissent sur les feuilles, d'autres se faufilent jusqu'au sol.
+हवाईजहाज वा ड्रोन माथिबाट उड्दै रूखहरूतिर लेजर पल्स पठाउँछ। केही पातमा ठोक्किएर फर्किन्छन्, केही छिर्दै जमिनसम्म पुग्छन्।
+
+Then, on foot
+Después, a pie
+Ensuite, à pied
+त्यसपछि, पैदल
+
+We walk in to the plot, fix its position with a GNSS receiver, and measure the trees standing there.
+Caminamos hasta la parcela, fijamos su posición con un receptor GNSS y medimos los árboles que hay en ella.
+Nous marchons jusqu'à la placette, fixons sa position avec un récepteur GNSS et mesurons les arbres qui s'y trouvent.
+हामी हिँडेर प्लटसम्म पुग्छौँ, GNSS रिसिभरले त्यसको स्थान निश्चित गर्छौँ र त्यहाँ उभिएका रूखहरू नाप्छौँ।
+
+Back at the computer
+De vuelta al ordenador
+De retour à l'ordinateur
+फेरि कम्प्युटरमा
+
+I train a model to match the two: what the laser saw from above and what we measured on the ground.
+Entreno un modelo que une las dos cosas: lo que el láser vio desde arriba y lo que medimos en el suelo.
+J'entraîne un modèle qui relie les deux : ce que le laser a vu d'en haut et ce que nous avons mesuré au sol.
+म दुवैलाई जोड्ने मोडेल तालिम दिन्छु: लेजरले माथिबाट के देख्यो र हामीले जमिनमा के नाप्यौँ।
+
+And out to the whole forest
+Y luego, a todo el bosque
+Puis à toute la forêt
+अनि पूरै वनसम्म
+
+Now I can estimate biomass where nobody has put a plot. Scan again years later, and the change shows.
+Así puedo estimar la biomasa donde nadie ha puesto una parcela. Si se vuelve a escanear años después, el cambio se hace visible.
+Je peux alors estimer la biomasse là où personne n'a installé de placette. Un nouveau balayage des années plus tard, et le changement apparaît.
+अब जहाँ कसैले प्लट राखेको छैन, त्यहाँ पनि बायोमास अनुमान गर्न सक्छु। केही वर्षपछि फेरि स्क्यान गर्दा परिवर्तन देखिन्छ।
+
+Step inside a laser scan
+Entra en un escaneo láser
+Entrez dans un balayage laser
+लेजर स्क्यानभित्र पस्नुहोस्
+
+Drag to turn the forest. Tap a tree to measure it. Color it by height, pick out single trees, or cut a thin slice to see under the canopy.
+Arrastra para girar el bosque. Toca un árbol para medirlo. Coloréalo por altura, distingue cada árbol o corta una rebanada fina para ver bajo el dosel.
+Faites glisser pour tourner la forêt. Touchez un arbre pour le mesurer. Colorez par hauteur, isolez chaque arbre ou coupez une fine tranche pour voir sous la canopée.
+वन घुमाउन तान्नुहोस्। रूख नाप्न त्यसमा थिच्नुहोस्। उचाइअनुसार रङ दिनुहोस्, एक-एक रूख छुट्याउनुहोस्, वा छत्रमुनि हेर्न पातलो टुक्रा काट्नुहोस्।
+
+Interactive 3-D point cloud of a simulated forest plot. Use the arrow keys to turn it.
+Nube de puntos 3D interactiva de una parcela forestal simulada. Usa las flechas del teclado para girarla.
+Nuage de points 3D interactif d'une placette forestière simulée. Utilisez les flèches du clavier pour le faire tourner.
+नक्कली वन प्लटको अन्तरक्रियात्मक 3-D पोइन्ट क्लाउड। घुमाउन एरो कीहरू प्रयोग गर्नुहोस्।
+
+Simulated forest plot, each tree in its own color
+Parcela forestal simulada, cada árbol de un color
+Placette forestière simulée, chaque arbre de sa propre couleur
+नक्कली वन प्लट, हरेक रूख आफ्नै रङमा
+
+Zoom in
+Acercar
+Zoom avant
+नजिक ल्याउनुहोस्
+
+Zoom out
+Alejar
+Zoom arrière
+टाढा लैजानुहोस्
+
+Measurements of the simulated plot
+Mediciones de la parcela simulada
+Mesures de la placette simulée
+नक्कली प्लटका मापन
+
+trees scanned
+árboles escaneados
+arbres scannés
+स्क्यान गरिएका रूख
+
+tallest tree
+árbol más alto
+arbre le plus haut
+सबैभन्दा अग्लो रूख
+
+average height
+altura media
+hauteur moyenne
+औसत उचाइ
+
+Laser echoes at each height
+Ecos láser a cada altura
+Échos laser à chaque hauteur
+हरेक उचाइमा लेजरका प्रतिध्वनि
+
+Bar chart of how many laser points fall at each height above the ground
+Gráfico de barras con cuántos puntos láser caen a cada altura sobre el suelo
+Diagramme en barres du nombre de points laser à chaque hauteur au-dessus du sol
+जमिनभन्दा माथि हरेक उचाइमा कति लेजर बिन्दु पर्छन् भन्ने बार चार्ट
+
+Tap any tree to see its height.
+Toca cualquier árbol para ver su altura.
+Touchez un arbre pour voir sa hauteur.
+उचाइ हेर्न कुनै पनि रूखमा थिच्नुहोस्।
+
+Color the points by
+Colorear los puntos por
+Colorer les points selon
+बिन्दुहरूलाई यसअनुसार रङ दिनुहोस्
+
+Height
+Altura
+Hauteur
+उचाइ
+
+Single trees
+Árboles uno a uno
+Arbre par arbre
+एक-एक रूख
+
+Natural
+Natural
+Naturel
+प्राकृतिक
+
+Slice
+Rebanada
+Tranche
+टुक्रा
+
+Whole plot
+Parcela entera
+Placette entière
+पूरै प्लट
+
+Scan it again
+Escanear de nuevo
+Scanner à nouveau
+फेरि स्क्यान गर्नुहोस्
+
+A simulated forest, grown in your browser. Not field data.
+Un bosque simulado, crecido en tu navegador. No son datos de campo.
+Une forêt simulée, qui pousse dans votre navigateur. Ce ne sont pas des données de terrain.
+तपाईंको ब्राउजरमै हुर्काइएको नक्कली वन। यो फिल्डको तथ्याङ्क होइन।
+
+More LiDAR pictures and the biomass game
+Más imágenes LiDAR y el juego de biomasa
+Plus d'images LiDAR et le jeu sur la biomasse
+थप LiDAR तस्बिर र बायोमासको खेल
+
+Every model starts on the ground.
+Todo modelo empieza en el suelo.
+Tout modèle commence sur le terrain.
+हरेक मोडेल जमिनबाटै सुरु हुन्छ।
+
+Before a laser scan can tell you anything about biomass, someone has to walk into the forest, fix the plot's position and measure the trees. That part is my favorite office.
+Antes de que un escaneo láser pueda decir algo sobre la biomasa, alguien tiene que entrar caminando en el bosque, fijar la posición de la parcela y medir los árboles. Esa parte es mi oficina favorita.
+Avant qu'un balayage laser puisse dire quoi que ce soit sur la biomasse, quelqu'un doit marcher dans la forêt, fixer la position de la placette et mesurer les arbres. C'est mon bureau préféré.
+लेजर स्क्यानले बायोमासबारे केही बताउनुअघि कोही वनभित्र हिँडेर जानुपर्छ, प्लटको स्थान निश्चित गर्नुपर्छ र रूखहरू नाप्नुपर्छ। त्यो नै मेरो मनपर्ने अफिस हो।
+
+See the field photos
+Ver las fotos de campo
+Voir les photos de terrain
+फिल्डका तस्बिरहरू हेर्नुहोस्
+
+From Nepal's farms to Maine's forests
+De las granjas de Nepal a los bosques de Maine
+Des fermes du Népal aux forêts du Maine
+नेपालका खेतदेखि मेनका वनसम्म
+
+BSc in Agriculture
+Grado en Agronomía
+Licence en agronomie
+कृषिमा स्नातक (BSc)
+
+Purbanchal University, Nepal
+Universidad de Purbanchal, Nepal
+Université de Purbanchal, Népal
+पूर्वाञ्चल विश्वविद्यालय, नेपाल
+
+Rice pest trials
+Ensayos de plagas del arroz
+Essais sur les ravageurs du riz
+धानका कीरासम्बन्धी परीक्षण
+
+BSc thesis, Nepal
+Tesis de grado, Nepal
+Mémoire de licence, Népal
+स्नातक शोधपत्र, नेपाल
+
+MS in Forest Resources
+Máster en Recursos Forestales
+Master en ressources forestières
+वन स्रोतमा स्नातकोत्तर (MS)
+
+Thesis defense passed
+Defensa de tesis aprobada
+Soutenance de mémoire réussie
+शोधप्रबन्ध प्रतिरक्षा उत्तीर्ण
+
+Photo from the Greater Lovell Land Trust newsletter
+Foto del boletín del Greater Lovell Land Trust
+Photo tirée de la lettre d'information du Greater Lovell Land Trust
+Greater Lovell Land Trust को न्युजलेटरबाट लिइएको तस्बिर
+
+In the news: Greater Lovell Land Trust, {d}
+En las noticias: Greater Lovell Land Trust, {1}
+Dans l'actualité : Greater Lovell Land Trust, {1}
+समाचारमा: Greater Lovell Land Trust, {1}
+
+Mapping forest carbon with two Maine land trusts
+Cartografiando el carbono forestal con dos land trusts de Maine
+Cartographier le carbone forestier avec deux land trusts du Maine
+मेनका दुई ल्यान्ड ट्रस्टसँग वन कार्बनको नक्साङ्कन
+
+This summer, our University of Maine team, led by Professor Xinyuan Wei, worked with the Greater Lovell Land Trust and the Loon Echo Land Trust in western Maine. We measured the forest carbon on several of their conserved properties and made maps of how much carbon the trees and other vegetation hold above ground, and how it varies from place to place.
+Este verano, nuestro equipo de la Universidad de Maine, dirigido por el profesor Xinyuan Wei, trabajó con el Greater Lovell Land Trust y el Loon Echo Land Trust en el oeste de Maine. Medimos el carbono forestal en varios de sus terrenos protegidos e hicimos mapas de cuánto carbono guardan sobre el suelo los árboles y el resto de la vegetación, y de cómo varía de un lugar a otro.
+Cet été, notre équipe de l'Université du Maine, dirigée par le professeur Xinyuan Wei, a travaillé avec le Greater Lovell Land Trust et le Loon Echo Land Trust dans l'ouest du Maine. Nous avons mesuré le carbone forestier sur plusieurs de leurs terrains protégés et cartographié la quantité de carbone stockée au-dessus du sol par les arbres et le reste de la végétation, ainsi que ses variations d'un endroit à l'autre.
+यो गर्मीमा प्राध्यापक सिनयुआन वेईको नेतृत्वमा मेन विश्वविद्यालयको हाम्रो टोलीले पश्चिमी मेनका Greater Lovell Land Trust र Loon Echo Land Trust सँग काम गर्‍यो। हामीले उनीहरूका संरक्षित जग्गामध्ये धेरैमा वन कार्बन नाप्यौँ, अनि रूख र अरू वनस्पतिले जमिनमाथि कति कार्बन राख्छन् र त्यो ठाउँअनुसार कसरी फरक पर्छ भनेर नक्सा बनायौँ।
+
+The maps give both land trusts a baseline. Measured again in the future, they can show how carbon storage changes, and they help weigh forest management decisions alongside wildlife habitat, forest health and water quality.
+Los mapas dan a ambos land trusts una línea de base. Si se vuelve a medir en el futuro, mostrarán cómo cambia el carbono almacenado, y ayudan a sopesar las decisiones de gestión forestal junto con el hábitat de la fauna, la salud del bosque y la calidad del agua.
+Les cartes offrent aux deux land trusts un état de référence. Mesurées de nouveau à l'avenir, elles montreront comment évolue le carbone stocké, et elles aident à peser les décisions de gestion forestière aux côtés de l'habitat de la faune, de la santé des forêts et de la qualité de l'eau.
+यी नक्साले दुवै ल्यान्ड ट्रस्टलाई आधार रेखा दिन्छन्। भविष्यमा फेरि नापिएमा कार्बन भण्डारण कसरी बदलिन्छ भनेर देखाउन सक्छन्, र वन्यजन्तुको बासस्थान, वनको स्वास्थ्य तथा पानीको गुणस्तरसँगै वन व्यवस्थापनका निर्णय तौलन सहयोग गर्छन्।
+
+We did the work at no cost to either land trust. GLLT wrote about the project in its newsletter and thanked the UMaine team for sharing its time and knowledge.
+Hicimos el trabajo sin coste para ninguno de los dos land trusts. El GLLT escribió sobre el proyecto en su boletín y agradeció al equipo de UMaine haber compartido su tiempo y sus conocimientos.
+Nous avons réalisé ce travail sans frais pour l'un ou l'autre land trust. Le GLLT a parlé du projet dans sa lettre d'information et a remercié l'équipe d'UMaine d'avoir partagé son temps et ses connaissances.
+हामीले यो काम कुनै पनि ल्यान्ड ट्रस्टबाट शुल्क नलिई गर्‍यौँ। GLLT ले आफ्नो न्युजलेटरमा यस परियोजनाबारे लेख्यो र समय तथा ज्ञान बाँडेकोमा UMaine टोलीलाई धन्यवाद दियो।
+
+Read the newsletter
+Leer el boletín
+Lire la lettre d'information
+न्युजलेटर पढ्नुहोस्
+
+Recent publications
+Publicaciones recientes
+Publications récentes
+हालका प्रकाशनहरू
+
+The newest papers and preprints. The full list has {n}.
+Los artículos y preprints más recientes. La lista completa tiene {1}.
+Les articles et prépublications les plus récents. La liste complète en compte {1}.
+सबैभन्दा नयाँ लेख र प्रिप्रिन्टहरू। पूरा सूचीमा {1} वटा छन्।
+
+Preprint
+Preprint
+Prépublication
+प्रिप्रिन्ट
+
+Article
+Artículo
+Article
+लेख
+
+Book chapter
+Capítulo de libro
+Chapitre d'ouvrage
+पुस्तकको अध्याय
+
+Conference paper
+Comunicación en congreso
+Communication de conférence
+सम्मेलन पत्र
+
+Review
+Revisión
+Article de synthèse
+समीक्षा लेख
+
+Thesis
+Tesis
+Mémoire
+शोधप्रबन्ध
+
+Dataset
+Conjunto de datos
+Jeu de données
+डेटासेट
+
+Publications by year
+Publicaciones por año
+Publications par année
+वर्षअनुसार प्रकाशन
+
+All {n} publications
+Las {1} publicaciones
+Les {1} publications
+सबै {1} प्रकाशन
+
+Let's talk forests.
+Hablemos de bosques.
+Parlons forêts.
+वनबारे कुरा गरौँ।
+
+I'm glad to hear from researchers, students and land managers about forest LiDAR, biomass and carbon monitoring, or remote sensing for agriculture.
+Me encantará saber de investigadores, estudiantes y gestores del territorio interesados en el LiDAR forestal, el seguimiento de la biomasa y el carbono, o la teledetección aplicada a la agricultura.
+Je serai ravi d'échanger avec des chercheurs, des étudiants et des gestionnaires de terres sur le LiDAR forestier, le suivi de la biomasse et du carbone, ou la télédétection pour l'agriculture.
+वन LiDAR, बायोमास र कार्बन अनुगमन, वा कृषिका लागि रिमोट सेन्सिङबारे अनुसन्धाता, विद्यार्थी र भूमि व्यवस्थापकहरूबाट सुन्न पाउँदा मलाई खुसी लाग्छ।
+
+On top of Katahdin, {d}
+En la cima del Katahdin, {1}
+Au sommet du Katahdin, {1}
+कटाडिनको टुप्पोमा, {1}
+
+At the pond below Katahdin
+En el estanque al pie del Katahdin
+À l'étang au pied du Katahdin
+कटाडिनमुनिको पोखरीमा
+
+# photo descriptions (read aloud by screen readers)
+
+Fieldwork in an orange safety vest beside a GNSS receiver in a Maine spruce forest
+Trabajo de campo con chaleco de seguridad naranja junto a un receptor GNSS en un bosque de píceas de Maine
+Travail de terrain en gilet de sécurité orange à côté d'un récepteur GNSS dans une forêt d'épicéas du Maine
+मेनको स्प्रुस वनमा GNSS रिसिभरछेउ सुन्तला रङको सुरक्षा भेस्ट लगाएर फिल्डवर्क
+
+Two people in safety vests walking a gravel road beside tall spruce
+Dos personas con chalecos de seguridad caminando por un camino de grava junto a píceas altas
+Deux personnes en gilet de sécurité marchant sur un chemin de gravier le long de grands épicéas
+अग्ला स्प्रुसछेउको ग्राभेल सडकमा सुरक्षा भेस्ट लगाएर हिँडिरहेका दुई जना
+
+Shambhu Katel pointing at his slide during a conference talk
+Shambhu Katel señalando su diapositiva durante una ponencia en un congreso
+Shambhu Katel montrant sa diapositive pendant une présentation en conférence
+सम्मेलनमा प्रस्तुति दिँदै आफ्नो स्लाइडतिर देखाउँदै शम्भु कटेल
+
+A GNSS receiver on a tripod in a mossy spruce forest, with the field crew behind it
+Un receptor GNSS sobre un trípode en un bosque de píceas cubierto de musgo, con el equipo de campo detrás
+Un récepteur GNSS sur un trépied dans une forêt d'épicéas moussue, avec l'équipe de terrain derrière
+झ्याउ ढाकेको स्प्रुस वनमा ट्राइपडमाथि GNSS रिसिभर, पछाडि फिल्ड टोली
+
+Setting up a GNSS receiver at a field plot in Howland Research Forest
+Instalando un receptor GNSS en una parcela de campo del Howland Research Forest
+Installation d'un récepteur GNSS sur une placette de la Howland Research Forest
+Howland Research Forest को फिल्ड प्लटमा GNSS रिसिभर जडान गर्दै
+
+Shambhu Katel checking rice panicles in a field in Nepal
+Shambhu Katel revisando panículas de arroz en un campo de Nepal
+Shambhu Katel examinant des panicules de riz dans un champ au Népal
+नेपालको खेतमा धानका बाला जाँच्दै शम्भु कटेल
+
+Spruce and fir treetops below Katahdin, Maine
+Copas de píceas y abetos al pie del Katahdin, Maine
+Cimes d'épicéas et de sapins au pied du Katahdin, Maine
+कटाडिन, मेनमुनि स्प्रुस र फरका टुप्पाहरू
+
+A GNSS receiver on a pole in a Maine spruce forest
+Un receptor GNSS sobre un jalón en un bosque de píceas de Maine
+Un récepteur GNSS sur une canne dans une forêt d'épicéas du Maine
+मेनको स्प्रुस वनमा पोलमाथि GNSS रिसिभर
+
+Shambhu Katel explaining his laser scanning data during a talk
+Shambhu Katel explicando sus datos de escaneo láser durante una ponencia
+Shambhu Katel expliquant ses données de balayage laser pendant une présentation
+प्रस्तुतिका क्रममा आफ्नो लेजर स्क्यानिङ तथ्याङ्क बुझाउँदै शम्भु कटेल
+
+Shambhu Katel with raised arms above miles of autumn forest in Maine
+Shambhu Katel con los brazos en alto sobre kilómetros de bosque otoñal en Maine
+Shambhu Katel les bras levés au-dessus de kilomètres de forêt automnale dans le Maine
+मेनको शरद ऋतुको विशाल वनमाथि हात उठाएका शम्भु कटेल
+
+Three people in safety vests surveying a rocky shoreline beside spruce forest
+Tres personas con chalecos de seguridad midiendo una costa rocosa junto a un bosque de píceas
+Trois personnes en gilet de sécurité relevant un rivage rocheux au bord d'une forêt d'épicéas
+स्प्रुस वनछेउको चट्टाने किनारमा सर्वेक्षण गर्दै सुरक्षा भेस्ट लगाएका तीन जना
+
+Shambhu Katel at a college football tournament in Nepal
+Shambhu Katel en un torneo universitario de fútbol en Nepal
+Shambhu Katel lors d'un tournoi de football universitaire au Népal
+नेपालमा कलेजको फुटबल प्रतियोगितामा शम्भु कटेल
+
+Shambhu Katel bending over rice plants in a trial field
+Shambhu Katel inclinado sobre plantas de arroz en un campo de ensayo
+Shambhu Katel penché sur des plants de riz dans un champ d'essai
+परीक्षण खेतमा धानका बोटमाथि निहुरिएका शम्भु कटेल
+
+Surveying a rocky shoreline in Maine with a GNSS receiver
+Midiendo una costa rocosa de Maine con un receptor GNSS
+Relevé d'un rivage rocheux du Maine avec un récepteur GNSS
+GNSS रिसिभरले मेनको चट्टाने किनारको सर्वेक्षण गर्दै
+
+Shambhu Katel beside his thank-you slide after his thesis defense
+Shambhu Katel junto a su diapositiva de agradecimiento tras la defensa de su tesis
+Shambhu Katel à côté de sa diapositive de remerciements après sa soutenance
+शोधप्रबन्ध प्रतिरक्षापछि धन्यवादको स्लाइडछेउ शम्भु कटेल
+
+Three members of the field team smiling on a summit above a lake and forested hills in western Maine
+Tres miembros del equipo de campo sonriendo en una cima sobre un lago y colinas boscosas del oeste de Maine
+Trois membres de l'équipe de terrain souriant sur un sommet au-dessus d'un lac et de collines boisées de l'ouest du Maine
+पश्चिमी मेनमा ताल र वनले ढाकिएका पहाडमाथिको चुचुरोमा मुस्कुराइरहेका फिल्ड टोलीका तीन सदस्य
+
+Shambhu Katel smiling beside the Katahdin summit sign
+Shambhu Katel sonriendo junto al cartel de la cima del Katahdin
+Shambhu Katel souriant à côté du panneau du sommet du Katahdin
+कटाडिन चुचुरोको साइनबोर्डछेउ मुस्कुराउँदै शम्भु कटेल
+
+Shambhu Katel standing at the edge of a clear pond below Katahdin
+Shambhu Katel de pie a la orilla de un estanque cristalino al pie del Katahdin
+Shambhu Katel debout au bord d'un étang limpide au pied du Katahdin
+कटाडिनमुनिको सफा पोखरीको किनारमा उभिएका शम्भु कटेल
+
+Illustration of a drone scanning a forest with a laser
+Ilustración de un dron escaneando un bosque con un láser
+Illustration d'un drone scannant une forêt au laser
+लेजरले वन स्क्यान गरिरहेको ड्रोनको चित्र
+
+Shambhu Katel testing soil samples in a laboratory in Rajbiraj, Nepal
+Shambhu Katel analizando muestras de suelo en un laboratorio de Rajbiraj, Nepal
+Shambhu Katel analysant des échantillons de sol dans un laboratoire à Rajbiraj, au Népal
+राजविराज, नेपालको प्रयोगशालामा माटोको नमुना परीक्षण गर्दै शम्भु कटेल
+
+Shambhu Katel beside rows of ripe strawberries in Nepal
+Shambhu Katel junto a hileras de fresas maduras en Nepal
+Shambhu Katel à côté de rangs de fraises mûres au Népal
+नेपालमा पाकेका स्ट्रबेरीका लहरछेउ शम्भु कटेल
+
+# ---------- The road so far ----------
+
+From a college in Morang, Nepal, to the forests of Maine: study, work, service and conferences, year by year.
+De una facultad en Morang, Nepal, a los bosques de Maine: estudios, trabajo, voluntariado y congresos, año por año.
+D'une faculté à Morang, au Népal, aux forêts du Maine : études, travail, engagement et conférences, année par année.
+मोरङ, नेपालको एउटा कलेजदेखि मेनका वनसम्म: अध्ययन, काम, सेवा र सम्मेलनहरू, वर्षैपिच्छे।
+
+Timeline
+Cronología
+Chronologie
+समयरेखा
+
+Study
+Estudios
+Études
+अध्ययन
+
+Leadership
+Liderazgo
+Engagement
+नेतृत्व
+
+Work
+Trabajo
+Travail
+काम
+
+Award
+Premio
+Distinction
+पुरस्कार
+
+Conference
+Congreso
+Conférence
+सम्मेलन
+
+For Nepal
+Por Nepal
+Pour le Népal
+नेपालका लागि
+
+now
+ahora
+maintenant
+अहिले
+
+BSc in Agriculture (Hons.)
+Grado en Agronomía (con honores)
+Licence en agronomie (avec mention)
+कृषिमा स्नातक (Hons.)
+
+G.P. Koirala College of Agriculture and Research Centre, Purbanchal University
+G.P. Koirala College of Agriculture and Research Centre, Universidad de Purbanchal
+G.P. Koirala College of Agriculture and Research Centre, Université de Purbanchal
+जी.पी. कोइराला कृषि तथा अनुसन्धान केन्द्र कलेज, पूर्वाञ्चल विश्वविद्यालय
+
+Started my degree in Gothgaun, Morang, Nepal.
+Empecé la carrera en Gothgaun, Morang, Nepal.
+J'ai commencé ma licence à Gothgaun, Morang, au Népal.
+गोठगाउँ, मोरङ, नेपालमा मेरो स्नातक अध्ययन सुरु भयो।
+
+President, Youth Red Cross Circle
+Presidente, Círculo Juvenil de la Cruz Roja
+Président, cercle de la Croix-Rouge de la jeunesse
+अध्यक्ष, युवा रेडक्रस सर्कल
+
+Led the college Red Cross circle for two years.
+Dirigí durante dos años el círculo de la Cruz Roja de la facultad.
+J'ai dirigé le cercle de la Croix-Rouge de la faculté pendant deux ans.
+दुई वर्षसम्म कलेजको रेडक्रस सर्कलको नेतृत्व गरेँ।
+
+Campus Director, Hult Prize
+Director del campus, Hult Prize
+Directeur de campus, Hult Prize
+क्याम्पस निर्देशक, हल्ट प्राइज
+
+Ran the campus program of the global student start-up competition.
+Organicé en el campus el programa de este concurso mundial de startups estudiantiles.
+J'ai organisé sur le campus ce concours mondial de start-up étudiantes.
+विद्यार्थीहरूको विश्वव्यापी स्टार्टअप प्रतियोगिताको क्याम्पस कार्यक्रम सञ्चालन गरेँ।
+
+Soil Surveyor
+Técnico de levantamiento de suelos
+Prospecteur pédologue
+माटो सर्वेक्षक
+
+Sampled soil and described profiles for municipal land resource maps.
+Tomé muestras de suelo y describí perfiles para los mapas municipales de recursos del suelo.
+J'ai prélevé des sols et décrit des profils pour des cartes municipales des ressources en terres.
+नगरपालिकाका भू-स्रोत नक्साका लागि माटोको नमुना लिएँ र माटोको प्रोफाइल वर्णन गरेँ।
+
+Outreach Manager
+Responsable de divulgación
+Responsable de la sensibilisation
+आउटरिच प्रबन्धक
+
+Volunteer outreach for the foundation.
+Labor de divulgación voluntaria para la fundación.
+Actions de sensibilisation bénévoles pour la fondation.
+फाउन्डेसनका लागि स्वयंसेवी आउटरिच।
+
+First published reviews
+Primeras revisiones publicadas
+Premiers articles de synthèse publiés
+पहिलो प्रकाशित समीक्षा लेखहरू
+
+Desert locust, plant-parasitic nematodes and nanotechnology in agriculture
+Langosta del desierto, nematodos parásitos de plantas y nanotecnología en la agricultura
+Criquet pèlerin, nématodes phytoparasites et nanotechnologies en agriculture
+मरुभूमिको सलह, बिरुवाका परजीवी निमाटोड र कृषिमा न्यानो प्रविधि
+
+My first peer-reviewed papers.
+Mis primeros artículos revisados por pares.
+Mes premiers articles évalués par des pairs.
+मेरा पहिलो सहकर्मी-समीक्षित लेखहरू।
+
+Research Intern
+Becario de investigación
+Stagiaire de recherche
+अनुसन्धान प्रशिक्षार्थी
+
+Prime Minister Agriculture Modernization Project, Siraha
+Proyecto de Modernización Agrícola del Primer Ministro, Siraha
+Projet de modernisation agricole du Premier ministre, Siraha
+प्रधानमन्त्री कृषि आधुनिकीकरण परियोजना, सिरहा
+
+Worked with growers on insect pests in their fields.
+Trabajé con agricultores sobre las plagas de insectos en sus campos.
+J'ai travaillé avec des agriculteurs sur les insectes ravageurs de leurs champs.
+किसानहरूसँग उनीहरूका खेतका कीराबारे काम गरेँ।
+
+BSc thesis and degree
+Tesis y título de grado
+Mémoire et diplôme de licence
+स्नातक शोधपत्र र उपाधि
+
+Purbanchal University
+Universidad de Purbanchal
+Université de Purbanchal
+पूर्वाञ्चल विश्वविद्यालय
+
+Tested insecticides against yellow stem borer in spring rice.
+Probé insecticidas contra el barrenador amarillo del tallo en el arroz de primavera.
+J'ai testé des insecticides contre la pyrale jaune du riz sur le riz de printemps.
+चैते धानमा पहेँलो गबारोविरुद्ध कीटनाशक परीक्षण गरेँ।
+
+Nepal Leadership Academy
+Nepal Leadership Academy
+Nepal Leadership Academy
+नेपाल लिडरसिप एकेडेमी
+
+Chitwan, Nepal
+Chitwan, Nepal
+Chitwan, Népal
+चितवन, नेपाल
+
+Training for emerging young leaders.
+Formación para jóvenes líderes emergentes.
+Formation pour jeunes leaders émergents.
+उदीयमान युवा नेताहरूका लागि तालिम।
+
+Seed Fund, USD 2,000
+Fondo semilla, 2000 USD
+Fonds d'amorçage, 2 000 USD
+सिड फन्ड, २,००० अमेरिकी डलर
+
+International Republican Institute
+International Republican Institute
+International Republican Institute
+इन्टरनेसनल रिपब्लिकन इन्स्टिच्युट
+
+One of the top five projects selected.
+Uno de los cinco mejores proyectos seleccionados.
+L'un des cinq meilleurs projets retenus.
+छानिएका उत्कृष्ट पाँच परियोजनामध्ये एक।
+
+New York, virtual
+Nueva York, en línea
+New York, en ligne
+न्युयोर्क, भर्चुअल
+
+Attended online.
+Participé en línea.
+J'y ai participé en ligne.
+अनलाइनमार्फत सहभागी भएँ।
+
+Managing Director
+Director general
+Directeur général
+प्रबन्ध निर्देशक
+
+Kamana Agriculture Solution and Research Center, Biratnagar
+Kamana Agriculture Solution and Research Center, Biratnagar
+Kamana Agriculture Solution and Research Center, Biratnagar
+कामना एग्रिकल्चर सोलुसन एन्ड रिसर्च सेन्टर, विराटनगर
+
+Ran composting and waste-management training.
+Impartí formación sobre compostaje y gestión de residuos.
+J'ai animé des formations au compostage et à la gestion des déchets.
+कम्पोस्ट बनाउने र फोहोर व्यवस्थापनसम्बन्धी तालिम सञ्चालन गरेँ।
+
+Youth Ambassador
+Embajador juvenil
+Ambassadeur jeunesse
+युवा राजदूत
+
+One of their youth ambassadors, with interests in agriculture, crop science, entomology and beekeeping.
+Uno de sus embajadores juveniles, con interés en la agricultura, la ciencia de cultivos, la entomología y la apicultura.
+L'un de leurs ambassadeurs jeunesse, intéressé par l'agriculture, les sciences des cultures, l'entomologie et l'apiculture.
+कृषि, बाली विज्ञान, कीटविज्ञान र मौरीपालनमा रुचि राख्ने उनीहरूका युवा राजदूतमध्ये एक।
+
+See my profile
+Ver mi perfil
+Voir mon profil
+मेरो प्रोफाइल हेर्नुहोस्
+
+Agriculture Consultant, agrivoltaics
+Consultor agrícola, agrovoltaica
+Consultant agricole, agrivoltaïsme
+कृषि परामर्शदाता, एग्रिभोल्टाइक्स
+
+G.I. Solar Limited, Nepal
+G.I. Solar Limited, Nepal
+G.I. Solar Limited, Népal
+जी.आई. सोलार लिमिटेड, नेपाल
+
+Planned and ran projects growing fruits, vegetables and herbs alongside solar panels.
+Planifiqué y dirigí proyectos de cultivo de frutas, hortalizas y hierbas junto a paneles solares.
+J'ai conçu et mené des projets de culture de fruits, de légumes et d'aromatiques sous et entre des panneaux solaires.
+सोलार प्यानलसँगै फलफूल, तरकारी र जडीबुटी उत्पादन गर्ने परियोजनाहरू योजना बनाएर सञ्चालन गरेँ।
+
+HPAIR Harvard Conference
+Congreso HPAIR de Harvard
+Conférence HPAIR de Harvard
+HPAIR हार्वर्ड सम्मेलन
+
+HPAIR Conference
+Congreso HPAIR
+Conférence HPAIR
+HPAIR सम्मेलन
+
+Thailand, virtual
+Tailandia, en línea
+Thaïlande, en ligne
+थाइल्यान्ड, भर्चुअल
+
+Harvard College Project for Asian and International Relations.
+Harvard College Project for Asian and International Relations.
+Harvard College Project for Asian and International Relations.
+हार्वर्ड कलेज प्रोजेक्ट फर एसियन एन्ड इन्टरनेसनल रिलेसन्स।
+
+7th International Anatolian Congress
+7.º Congreso Internacional de Anatolia
+7e Congrès international d'Anatolie
+सातौँ अन्तर्राष्ट्रिय एनाटोलियन सम्मेलन
+
+Kastamonu, Türkiye, virtual
+Kastamonu, Turquía, en línea
+Kastamonu, Turquie, en ligne
+कास्तामोनु, टर्की, भर्चुअल
+
+Agriculture, food, environment and biology.
+Agricultura, alimentación, medio ambiente y biología.
+Agriculture, alimentation, environnement et biologie.
+कृषि, खाद्य, वातावरण र जीवविज्ञान।
+
+University of Maine, Orono
+Universidad de Maine, Orono
+Université du Maine, Orono
+मेन विश्वविद्यालय, ओरोनो
+
+Moved to Maine to work on forest biomass and LiDAR, and began measuring forest plots.
+Me mudé a Maine para trabajar en biomasa forestal y LiDAR, y empecé a medir parcelas forestales.
+Je suis arrivé dans le Maine pour travailler sur la biomasse forestière et le LiDAR, et j'ai commencé à mesurer des placettes.
+वनको बायोमास र LiDAR मा काम गर्न मेन आएँ, र वन प्लटहरू नाप्न थालेँ।
+
+Teaching Assistant
+Asistente docente
+Assistant d'enseignement
+शिक्षण सहायक
+
+Taught biology labs, BIO 100 and BIO 200.
+Impartí prácticas de laboratorio de biología, BIO 100 y BIO 200.
+J'ai encadré des travaux pratiques de biologie, BIO 100 et BIO 200.
+जीवविज्ञानका प्रयोगशाला कक्षा, BIO 100 र BIO 200, पढाएँ।
+
+Massachusetts
+Massachusetts
+Massachusetts
+म्यासाचुसेट्स
+
+Accepted to the conference.
+Admitido en el congreso.
+Admis à la conférence.
+सम्मेलनका लागि छनोट भएँ।
+
+Summer forest inventory campaign
+Campaña de inventario forestal de verano
+Campagne d'inventaire forestier estivale
+गर्मीयाममा वन गणना अभियान
+
+Wheatland Geospatial Laboratory, University of Maine
+Wheatland Geospatial Laboratory, Universidad de Maine
+Wheatland Geospatial Laboratory, Université du Maine
+Wheatland Geospatial Laboratory, मेन विश्वविद्यालय
+
+Field crew measuring forest plots at Howland Research Forest, Demeritt University Forest, Schoodic Peninsula and Penobscot Experimental Forest, to check biomass and timber volume maps made from statewide aerial imagery.
+Equipo de campo midiendo parcelas forestales en Howland Research Forest, Demeritt University Forest, la península de Schoodic y Penobscot Experimental Forest, para comprobar los mapas de biomasa y de volumen de madera hechos con imágenes aéreas de todo el estado.
+Équipe de terrain mesurant des placettes à la Howland Research Forest, à la Demeritt University Forest, sur la péninsule de Schoodic et à la Penobscot Experimental Forest, pour vérifier des cartes de biomasse et de volume de bois tirées d'images aériennes de tout l'État.
+राज्यभरिका हवाई तस्बिरबाट बनाइएका बायोमास र काठको आयतनका नक्सा जाँच्न Howland Research Forest, Demeritt University Forest, Schoodic प्रायद्वीप र Penobscot Experimental Forest मा वन प्लट नाप्दै फिल्ड टोली।
+
+Read the lab's story
+Leer la historia del laboratorio
+Lire l'article du laboratoire
+प्रयोगशालाको कथा पढ्नुहोस्
+
+Graduate Teaching Academy certificate
+Certificado de la Graduate Teaching Academy
+Certificat de la Graduate Teaching Academy
+Graduate Teaching Academy को प्रमाणपत्र
+
+Center for Innovation in Teaching and Learning and the Graduate School, University of Maine
+Center for Innovation in Teaching and Learning y Graduate School, Universidad de Maine
+Center for Innovation in Teaching and Learning et Graduate School, Université du Maine
+Center for Innovation in Teaching and Learning र Graduate School, मेन विश्वविद्यालय
+
+Finished the semester-long Graduate Teaching Academy in fall 2025, working with other graduate students on how to teach and support learning well.
+Completé la Graduate Teaching Academy, de un semestre, en otoño de 2025, trabajando con otros estudiantes de posgrado sobre cómo enseñar bien y acompañar el aprendizaje.
+J'ai suivi la Graduate Teaching Academy, d'une durée d'un semestre, à l'automne 2025, en travaillant avec d'autres étudiants des cycles supérieurs sur la manière de bien enseigner et d'accompagner l'apprentissage.
+सन् २०२५ को शरद् ऋतुमा एक सेमेस्टर लामो Graduate Teaching Academy पूरा गरेँ, जहाँ अन्य स्नातकोत्तर विद्यार्थीहरूसँग राम्रोसँग पढाउने र सिकाइमा सहयोग गर्ने तरिकामा काम गरेँ।
+
+Forest inventory, and monitoring biomass change across forest types.
+Inventario forestal y seguimiento de los cambios de biomasa en distintos tipos de bosque.
+Inventaire forestier et suivi de l'évolution de la biomasse dans différents types de forêts.
+वन गणना, र विभिन्न किसिमका वनमा बायोमास परिवर्तनको अनुगमन।
+
+NESAF annual meeting
+Reunión anual de NESAF
+Réunion annuelle de la NESAF
+NESAF वार्षिक बैठक
+
+Portland, Maine
+Portland, Maine
+Portland, Maine
+पोर्टल्यान्ड, मेन
+
+Gave a flash talk to New England foresters.
+Di una charla relámpago ante forestales de Nueva Inglaterra.
+J'ai donné une présentation éclair devant des forestiers de Nouvelle-Angleterre.
+न्यु इङ्ल्यान्डका वनविद्हरूसामु छोटो प्रस्तुति दिएँ।
+
+Maine Forest Carbon Workshop
+Taller de Carbono Forestal de Maine
+Atelier sur le carbone forestier du Maine
+मेन वन कार्बन कार्यशाला
+
+Orono, Maine
+Orono, Maine
+Orono, Maine
+ओरोनो, मेन
+
+Forest carbon research and practice.
+Investigación y práctica sobre carbono forestal.
+Recherche et pratique sur le carbone forestier.
+वन कार्बनसम्बन्धी अनुसन्धान र अभ्यास।
+
+Wheatland UAS workshop
+Taller de UAS de Wheatland
+Atelier UAS du Wheatland
+Wheatland UAS कार्यशाला
+
+Unoccupied aircraft systems in the forest environment.
+Aeronaves no tripuladas en el medio forestal.
+Les aéronefs sans équipage en milieu forestier.
+वन वातावरणमा चालकरहित विमान प्रणाली।
+
+NEMO and SOMENS joint meeting
+Reunión conjunta de NEMO y SOMENS
+Réunion conjointe NEMO et SOMENS
+NEMO र SOMENS को संयुक्त बैठक
+
+Talk on monitoring biomass change with repeat laser scans.
+Ponencia sobre el seguimiento de los cambios de biomasa con escaneos láser repetidos.
+Présentation sur le suivi de l'évolution de la biomasse par balayages laser répétés.
+दोहोर्‍याइएका लेजर स्क्यानबाट बायोमास परिवर्तन अनुगमनबारे प्रस्तुति।
+
+Passed my MS thesis defense
+Aprobé la defensa de mi tesis de máster
+Soutenance de mon mémoire de master réussie
+MS शोधप्रबन्धको प्रतिरक्षा उत्तीर्ण गरेँ
+
+Biomass models from airborne laser scanning.
+Modelos de biomasa a partir de escaneo láser aerotransportado.
+Des modèles de biomasse à partir du balayage laser aéroporté.
+हवाई लेजर स्क्यानिङबाट बायोमास मोडेलहरू।
+
+Where the work has gone
+Por dónde me ha llevado el trabajo
+Là où le travail m'a mené
+कामले कहाँ-कहाँ पुर्‍यायो
+
+From field trials across Nepal's Terai and hills to laser-scanned research forests in Maine, plus a few places I have visited. Jump between regions and click a pin to see what happened there.
+De los ensayos de campo en el Terai y las colinas de Nepal a los bosques de investigación escaneados con láser en Maine, más algunos lugares que he visitado. Salta entre regiones y haz clic en un marcador para ver qué pasó allí.
+Des essais de terrain dans le Teraï et les collines du Népal aux forêts de recherche scannées au laser dans le Maine, plus quelques lieux que j'ai visités. Passez d'une région à l'autre et cliquez sur un repère pour voir ce qui s'y est passé.
+नेपालको तराई र पहाडभरिका फिल्ड परीक्षणदेखि मेनका लेजर-स्क्यान गरिएका अनुसन्धान वनसम्म, साथै मैले घुमेका केही ठाउँ। क्षेत्रहरू बदल्नुहोस् र त्यहाँ के भयो हेर्न पिनमा क्लिक गर्नुहोस्।
+
+Zoom to region
+Ir a la región
+Zoomer sur une région
+क्षेत्रमा नजिक जानुहोस्
+
+World
+Mundo
+Monde
+विश्व
+
+Northeast
+Noreste
+Nord-Est
+उत्तरपूर्व
+
+Maine
+Maine
+Maine
+मेन
+
+Nepal
+Nepal
+Népal
+नेपाल
+
+Fieldwork
+Trabajo de campo
+Terrain
+फिल्डवर्क
+
+Visited
+Visitado
+Visité
+घुमेको
+
+# notes in the map's pop-ups
+
+BSc in Agriculture (Hons.), G.P. Koirala College of Agriculture and Research Centre
+Grado en Agronomía (con honores), G.P. Koirala College of Agriculture and Research Centre
+Licence en agronomie (avec mention), G.P. Koirala College of Agriculture and Research Centre
+कृषिमा स्नातक (Hons.), जी.पी. कोइराला कृषि तथा अनुसन्धान केन्द्र कलेज
+
+MS in Forest Resources, Wheatland Geospatial Laboratory
+Máster en Recursos Forestales, Wheatland Geospatial Laboratory
+Master en ressources forestières, Wheatland Geospatial Laboratory
+वन स्रोतमा स्नातकोत्तर (MS), Wheatland Geospatial Laboratory
+
+Botanical pesticides on large cardamom
+Plaguicidas botánicos en el cardamomo grande
+Pesticides botaniques sur la grande cardamome
+ठूलो अलैँचीमा वानस्पतिक विषादी
+
+Fertilizers for cucumber
+Fertilizantes para el pepino
+Engrais pour le concombre
+काँक्रोका लागि मल
+
+Field plots and leaf-on / leaf-off laser scans for model validation
+Parcelas de campo y escaneos láser con hoja y sin hoja para validar modelos
+Placettes de terrain et balayages laser avec et sans feuilles pour valider les modèles
+मोडेल प्रमाणीकरणका लागि फिल्ड प्लट र पात भएको / नभएको मौसमका लेजर स्क्यान
+
+Leaf color chart nitrogen management in spring rice
+Manejo del nitrógeno con tabla de color de hoja en el arroz de primavera
+Gestion de l'azote par nuancier de couleur des feuilles sur le riz de printemps
+चैते धानमा पातको रङ चार्टमार्फत नाइट्रोजन व्यवस्थापन
+
+Leafminer insecticide trial on cucumber
+Ensayo de insecticidas contra el minador de hojas en el pepino
+Essai d'insecticides contre la mineuse sur le concombre
+काँक्रोमा पात खन्ने कीराविरुद्ध कीटनाशक परीक्षण
+
+Maize seed production survey
+Encuesta sobre producción de semilla de maíz
+Enquête sur la production de semences de maïs
+मकैको बीउ उत्पादन सर्वेक्षण
+
+Organic fertilizers for cabbage
+Fertilizantes orgánicos para el repollo
+Engrais organiques pour le chou
+बन्दाकोपीका लागि प्राङ्गारिक मल
+
+Repeat airborne laser scanning, 2012–2026, and field plots for biomass change
+Escaneo láser aerotransportado repetido, 2012–2026, y parcelas de campo para los cambios de biomasa
+Balayages laser aéroportés répétés, 2012–2026, et placettes de terrain pour l'évolution de la biomasse
+बायोमास परिवर्तनका लागि दोहोर्‍याइएको हवाई लेजर स्क्यानिङ, २०१२–२०२६, र फिल्ड प्लट
+
+Rice blast fungicide trials in a farmer's field
+Ensayos de fungicidas contra la piriculariosis del arroz en el campo de un agricultor
+Essais de fongicides contre la pyriculariose du riz dans le champ d'un agriculteur
+किसानको खेतमा धानको मरुवा रोगविरुद्ध ढुसीनाशक परीक्षण
+
+Seed priming of okra
+Acondicionamiento de semillas de okra
+Prégermination des semences de gombo
+भिण्डीको बीउ प्राइमिङ
+
+Soil fertility survey and GIS maps
+Estudio de fertilidad del suelo y mapas SIG
+Étude de la fertilité des sols et cartes SIG
+माटोको उर्वराशक्ति सर्वेक्षण र GIS नक्सा
+
+Soil tests at the provincial soil and fertilizer laboratory, 2022
+Análisis de suelo en el laboratorio provincial de suelos y fertilizantes, 2022
+Analyses de sol au laboratoire provincial des sols et des engrais, 2022
+प्रदेश माटो तथा मल प्रयोगशालामा माटो परीक्षण, २०२२
+
+Yellow stem borer insecticide trial in rice
+Ensayo de insecticidas contra el barrenador amarillo del tallo en el arroz
+Essai d'insecticides contre la pyrale jaune sur le riz
+धानमा पहेँलो गबारोविरुद्ध कीटनाशक परीक्षण
+
+Baxter Peak, Hamlin Peak and Chimney Pond, {d}
+Baxter Peak, Hamlin Peak y Chimney Pond, {1}
+Baxter Peak, Hamlin Peak et Chimney Pond, {1}
+ब्याक्स्टर पिक, ह्यामलिन पिक र चिम्नी पोन्ड, {1}
+
+Beacon Hill in the snow, {d}
+Beacon Hill bajo la nieve, {1}
+Beacon Hill sous la neige, {1}
+हिउँमा बिकन हिल, {1}
+
+Chicago River, {d}
+Río Chicago, {1}
+La rivière Chicago, {1}
+शिकागो नदी, {1}
+
+City days in 2026, and a World Cup match across the river
+Días de ciudad en 2026, y un partido del Mundial al otro lado del río
+Des journées en ville en 2026, et un match de Coupe du monde de l'autre côté du fleuve
+सन् २०२६ मा सहरका दिनहरू, र नदीपारि विश्वकपको एउटा खेल
+
+New England travels
+Viajes por Nueva Inglaterra
+Voyages en Nouvelle-Angleterre
+न्यु इङ्ल्यान्डको घुमफिर
+
+Sunrise on the coast, {d}
+Amanecer en la costa, {1}
+Lever du soleil sur la côte, {1}
+तटमा सूर्योदय, {1}
+
+# ---------- Research page ----------
+
+Today I use airborne laser scanning and machine learning to estimate how much biomass and carbon Maine's forests hold, and how reliably we can see it change. Before that, I spent years in Nepal's crop fields, testing how to protect crops and feed soils. Both are about measuring living systems well enough to manage them.
+Hoy uso el escaneo láser aerotransportado y el aprendizaje automático para estimar cuánta biomasa y carbono guardan los bosques de Maine, y con qué fiabilidad podemos ver cómo cambian. Antes pasé años en los campos de cultivo de Nepal, probando cómo proteger los cultivos y nutrir los suelos. Las dos cosas tratan de medir sistemas vivos lo bastante bien como para gestionarlos.
+Aujourd'hui, j'utilise le balayage laser aéroporté et l'apprentissage automatique pour estimer la quantité de biomasse et de carbone que renferment les forêts du Maine, et la fiabilité avec laquelle on peut en suivre l'évolution. Auparavant, j'ai passé des années dans les champs du Népal à chercher comment protéger les cultures et nourrir les sols. Dans les deux cas, il s'agit de mesurer le vivant assez bien pour pouvoir le gérer.
+आज म हवाई लेजर स्क्यानिङ र मेसिन लर्निङबाट मेनका वनमा कति बायोमास र कार्बन छ, र त्यसको परिवर्तन कति भरपर्दो तरिकाले देख्न सकिन्छ भनेर अनुमान गर्छु। त्यसअघि मैले नेपालका खेतमा बाली कसरी जोगाउने र माटोलाई कसरी पोषण दिने भनेर परीक्षण गर्दै वर्षौँ बिताएँ। दुवैको सार एउटै हो: जीवित प्रणालीलाई व्यवस्थापन गर्न पुग्ने गरी राम्ररी नाप्नु।
+
+Airborne laser scanning (ALS) maps the height and structure of every patch of forest, but turning those point clouds into biomass normally needs field plots measured at exactly the same spot. My thesis builds Random Forest models that link public Forest Inventory and Analysis (FIA) tree records to ALS structure without that coregistration, trained across nine northeastern states and tested at Howland Research Forest and Dwight B. Demeritt Forest in Maine.
+El escaneo láser aerotransportado (ALS) cartografía la altura y la estructura de cada rincón del bosque, pero convertir esas nubes de puntos en biomasa suele exigir parcelas de campo medidas exactamente en el mismo lugar. Mi tesis construye modelos Random Forest que relacionan los registros públicos de árboles del Forest Inventory and Analysis (FIA) con la estructura ALS sin esa corregistración, entrenados en nueve estados del noreste y probados en Howland Research Forest y Dwight B. Demeritt Forest, en Maine.
+Le balayage laser aéroporté (ALS) cartographie la hauteur et la structure de chaque parcelle de forêt, mais transformer ces nuages de points en biomasse exige normalement des placettes de terrain mesurées exactement au même endroit. Ma thèse construit des modèles Random Forest qui relient les relevés publics d'arbres du Forest Inventory and Analysis (FIA) à la structure ALS sans ce co-enregistrement, entraînés sur neuf États du nord-est et testés à la Howland Research Forest et à la Dwight B. Demeritt Forest, dans le Maine.
+हवाई लेजर स्क्यानिङ (ALS) ले वनको हरेक टुक्राको उचाइ र संरचना नक्साङ्कन गर्छ, तर ती पोइन्ट क्लाउडलाई बायोमासमा बदल्न सामान्यतया ठ्याक्कै उही ठाउँमा नापिएका फिल्ड प्लट चाहिन्छ। मेरो शोधप्रबन्धले त्यस्तो सह-दर्तादेखि (coregistration) बाहेक सार्वजनिक Forest Inventory and Analysis (FIA) का रूखका अभिलेखलाई ALS संरचनासँग जोड्ने Random Forest मोडेल बनाउँछ, जसलाई उत्तरपूर्वी नौ राज्यमा तालिम दिइएको र मेनका Howland Research Forest तथा Dwight B. Demeritt Forest मा परीक्षण गरिएको छ।
+
+Key papers
+Artículos clave
+Articles clés
+मुख्य लेखहरू
+
+Howland Research Forest has been scanned by different aircraft and sensors from 2012 to 2026, in leaf-on and leaf-off seasons and at very different pulse densities. I apply biomass models to each scan and difference the predictions to track growth and loss, and test where the signal ends and sensor noise begins.
+Howland Research Forest ha sido escaneado por distintos aviones y sensores entre 2012 y 2026, con hoja y sin hoja y con densidades de pulsos muy diferentes. Aplico modelos de biomasa a cada escaneo y resto las predicciones para seguir el crecimiento y las pérdidas, y compruebo dónde termina la señal y empieza el ruido del sensor.
+La Howland Research Forest a été scannée par différents avions et capteurs de 2012 à 2026, avec et sans feuilles, et à des densités d'impulsions très variées. J'applique des modèles de biomasse à chaque balayage et je fais la différence des prédictions pour suivre la croissance et les pertes, en testant où s'arrête le signal et où commence le bruit du capteur.
+Howland Research Forest लाई २०१२ देखि २०२६ सम्म फरक-फरक विमान र सेन्सरले, पात भएको र नभएको मौसममा, निकै फरक पल्स घनत्वमा स्क्यान गरिएको छ। म हरेक स्क्यानमा बायोमास मोडेल लागू गरेर अनुमानहरूबीचको फरक निकाल्छु, जसबाट वृद्धि र क्षति पछ्याउँछु, अनि सङ्केत कहाँ सकिन्छ र सेन्सरको आवाज (noise) कहाँबाट सुरु हुन्छ भनेर जाँच्छु।
+
+Before forests, I worked on farms. With colleagues in Nepal I ran and analysed field trials of insecticides, fungicides and botanical pesticides against yellow stem borer, fall armyworm, leafminer, rice blast and Alternaria blight, and reviewed nematodes, desert locust, invasive Banmara weeds and how a changing climate shifts pests and diseases.
+Antes de los bosques, trabajé en el campo. Con colegas en Nepal dirigí y analicé ensayos de insecticidas, fungicidas y plaguicidas botánicos contra el barrenador amarillo del tallo, el gusano cogollero, el minador de hojas, la piriculariosis del arroz y el tizón por Alternaria, y escribí revisiones sobre nematodos, la langosta del desierto, las malezas invasoras Banmara y cómo el cambio climático desplaza plagas y enfermedades.
+Avant les forêts, j'ai travaillé dans les fermes. Avec des collègues au Népal, j'ai mené et analysé des essais d'insecticides, de fongicides et de pesticides botaniques contre la pyrale jaune, la chenille légionnaire d'automne, la mineuse, la pyriculariose du riz et l'alternariose, et j'ai rédigé des synthèses sur les nématodes, le criquet pèlerin, les adventices envahissantes Banmara et la façon dont le changement climatique déplace ravageurs et maladies.
+वनअघि म खेतमा काम गर्थेँ। नेपालमा सहकर्मीहरूसँग मिलेर पहेँलो गबारो, फौजी कीरा (फल आर्मीवर्म), पात खन्ने कीरा, धानको मरुवा रोग र अल्टरनेरिया डढुवाविरुद्ध कीटनाशक, ढुसीनाशक र वानस्पतिक विषादीका फिल्ड परीक्षण सञ्चालन र विश्लेषण गरेँ, साथै निमाटोड, मरुभूमिको सलह, मिचाहा बनमारा झार र बदलिँदो जलवायुले कीरा तथा रोग कसरी सार्छ भन्ने विषयमा समीक्षा लेखेँ।
+
+All {n} papers on this theme
+Los {1} artículos de esta línea
+Les {1} articles sur ce thème
+यस विषयका सबै {1} लेख
+
+Soils, nutrients and crop production
+Suelos, nutrientes y producción de cultivos
+Sols, nutriments et production végétale
+माटो, पोषक तत्त्व र बाली उत्पादन
+
+Experiments and surveys on organic and inorganic fertilizers, nitrogen management in rice and strawberry, seed priming and pinching; plus a recent review of phosphorus across food and water systems.
+Experimentos y encuestas sobre fertilizantes orgánicos e inorgánicos, manejo del nitrógeno en arroz y fresa, acondicionamiento de semillas y despunte; además de una revisión reciente sobre el fósforo en los sistemas alimentarios e hídricos.
+Expériences et enquêtes sur les engrais organiques et minéraux, la gestion de l'azote dans le riz et la fraise, la prégermination des semences et le pincement ; ainsi qu'une synthèse récente sur le phosphore dans les systèmes alimentaires et hydriques.
+प्राङ्गारिक र रासायनिक मल, धान र स्ट्रबेरीमा नाइट्रोजन व्यवस्थापन, बीउ प्राइमिङ र टुप्पो टिपाइसम्बन्धी प्रयोग र सर्वेक्षण; साथै खाद्य र जल प्रणालीमा फस्फोरसबारे हालैको समीक्षा।
+
+Horticulture and climate-smart farming
+Horticultura y agricultura climáticamente inteligente
+Horticulture et agriculture intelligente face au climat
+बागवानी र जलवायु-मैत्री खेती
+
+Reviews and book chapters on plant growth regulators and postharvest disorders in strawberry and kiwifruit, the salt-tolerant halophyte Salicornia, nanotechnology and climate-smart agriculture, plus oyster mushroom cultivation, beekeeping, finger millet, medicinal plants and the economics of maize seed and cereal imports in Nepal.
+Revisiones y capítulos de libro sobre reguladores del crecimiento vegetal y trastornos poscosecha en fresa y kiwi, la halófita tolerante a la sal Salicornia, la nanotecnología y la agricultura climáticamente inteligente, además del cultivo de setas de ostra, la apicultura, el mijo africano, las plantas medicinales y la economía de la semilla de maíz y de las importaciones de cereales en Nepal.
+Synthèses et chapitres d'ouvrage sur les régulateurs de croissance et les désordres post-récolte de la fraise et du kiwi, la salicorne, halophyte tolérante au sel, les nanotechnologies et l'agriculture intelligente face au climat, ainsi que la culture du pleurote, l'apiculture, l'éleusine, les plantes médicinales et l'économie des semences de maïs et des importations de céréales au Népal.
+स्ट्रबेरी र किवीमा वृद्धि नियामक तथा भण्डारणपछिका विकार, नुन सहने हेलोफाइट Salicornia, न्यानो प्रविधि र जलवायु-मैत्री कृषिबारे समीक्षा तथा पुस्तक अध्यायहरू, साथै च्याउ (कन्ये) खेती, मौरीपालन, कोदो, औषधीय वनस्पति, र नेपालमा मकैको बीउ तथा अन्न आयातको अर्थशास्त्र।
+
+How I work
+Cómo trabajo
+Ma façon de travailler
+म कसरी काम गर्छु
+
+Remote sensing and LiDAR
+Teledetección y LiDAR
+Télédétection et LiDAR
+रिमोट सेन्सिङ र LiDAR
+
+Airborne laser scanning (ALS)
+Escaneo láser aerotransportado (ALS)
+Balayage laser aéroporté (ALS)
+हवाई लेजर स्क्यानिङ (ALS)
+
+Point cloud processing
+Procesamiento de nubes de puntos
+Traitement de nuages de points
+पोइन्ट क्लाउड प्रशोधन
+
+Individual tree detection
+Detección de árboles individuales
+Détection des arbres individuels
+एक-एक रूख पहिचान
+
+Canopy height models
+Modelos de altura del dosel
+Modèles de hauteur de canopée
+छत्र उचाइ मोडेल
+
+UAS / drones
+UAS / drones
+UAS / drones
+UAS / ड्रोन
+
+NDVI and land cover classification
+NDVI y clasificación de la cubierta del suelo
+NDVI et classification de l'occupation du sol
+NDVI र भू-आवरण वर्गीकरण
+
+Data science and modeling
+Ciencia de datos y modelización
+Science des données et modélisation
+डेटा विज्ञान र मोडेलिङ
+
+Random Forest and machine learning
+Random Forest y aprendizaje automático
+Random Forest et apprentissage automatique
+Random Forest र मेसिन लर्निङ
+
+Model validation and transferability
+Validación y transferibilidad de modelos
+Validation et transférabilité des modèles
+मोडेल प्रमाणीकरण र अन्यत्र प्रयोगयोग्यता
+
+Large datasets
+Grandes conjuntos de datos
+Grands jeux de données
+ठूला डेटासेट
+
+Forest and field science
+Ciencia forestal y de campo
+Sciences forestières et de terrain
+वन र फिल्ड विज्ञान
+
+FIA inventory data
+Datos de inventario FIA
+Données d'inventaire FIA
+FIA गणना तथ्याङ्क
+
+Allometric biomass equations
+Ecuaciones alométricas de biomasa
+Équations allométriques de biomasse
+बायोमासका एलोमेट्रिक समीकरण
+
+Field plot measurement
+Medición de parcelas de campo
+Mesure de placettes de terrain
+फिल्ड प्लट मापन
+
+Experimental design (RCBD)
+Diseño experimental (RCBD)
+Plan d'expérience (RCBD)
+प्रयोग डिजाइन (RCBD)
+
+Soil sampling and analysis
+Muestreo y análisis de suelos
+Échantillonnage et analyse des sols
+माटो नमुना सङ्कलन र विश्लेषण
+
+The complete list
+La lista completa
+La liste complète
+पूरा सूची
+
+All {n} papers, book chapters and preprints are on the Publications page, with filters by type.
+Los {1} artículos, capítulos de libro y preprints están en la página de Publicaciones, con filtros por tipo.
+Les {1} articles, chapitres d'ouvrage et prépublications se trouvent sur la page Publications, avec des filtres par type.
+सबै {1} लेख, पुस्तक अध्याय र प्रिप्रिन्ट प्रकाशन पृष्ठमा प्रकारअनुसार छान्न मिल्ने गरी राखिएका छन्।
+
+See all publications
+Ver todas las publicaciones
+Voir toutes les publications
+सबै प्रकाशन हेर्नुहोस्
+
+# ---------- Teaching page ----------
+
+Teaching assistant at the University of Maine: lab instruction, review sessions, grading, and helping students through semester-long research projects.
+Asistente docente en la Universidad de Maine: prácticas de laboratorio, sesiones de repaso, corrección y acompañamiento de los estudiantes en proyectos de investigación de un semestre.
+Assistant d'enseignement à l'Université du Maine : travaux pratiques, séances de révision, correction et accompagnement des étudiants dans des projets de recherche d'un semestre.
+मेन विश्वविद्यालयमा शिक्षण सहायक: प्रयोगशाला शिक्षण, पुनरावलोकन सत्र, उत्तरपुस्तिका जाँच, र सेमेस्टरभरिका अनुसन्धान परियोजनामा विद्यार्थीहरूलाई सहयोग।
+
+Teaching Assistant, Orono, Maine
+Asistente docente, Orono, Maine
+Assistant d'enseignement, Orono, Maine
+शिक्षण सहायक, ओरोनो, मेन
+
+School of Forest Resources, University of Maine
+Escuela de Recursos Forestales, Universidad de Maine
+École des ressources forestières, Université du Maine
+स्कुल अफ फरेस्ट रिसोर्सेस, मेन विश्वविद्यालय
+
+School of Biology and Ecology, University of Maine
+Escuela de Biología y Ecología, Universidad de Maine
+École de biologie et d'écologie, Université du Maine
+स्कुल अफ बायोलोजी एन्ड इकोलोजी, मेन विश्वविद्यालय
+
+Map of fieldwork, study and talk locations
+Mapa de los lugares de trabajo de campo, estudios y ponencias
+Carte des lieux de terrain, d'études et de présentations
+फिल्डवर्क, अध्ययन र प्रस्तुतिका स्थानहरूको नक्सा
+
+Cube Info Company, Rasuwa and Sindhupalchok
+Cube Info Company, Rasuwa y Sindhupalchok
+Cube Info Company, Rasuwa et Sindhupalchok
+क्युब इन्फो कम्पनी, रसुवा र सिन्धुपाल्चोक
+
+GPCAR, Morang
+GPCAR, Morang
+GPCAR, Morang
+GPCAR, मोरङ
+
+GPCAR, Purbanchal University
+GPCAR, Universidad de Purbanchal
+GPCAR, Université de Purbanchal
+GPCAR, पूर्वाञ्चल विश्वविद्यालय
+
+Scholastic Foundation Nepal
+Scholastic Foundation Nepal
+Scholastic Foundation Nepal
+स्कलास्टिक फाउन्डेसन नेपाल
+
+University of Maine
+Universidad de Maine
+Université du Maine
+मेन विश्वविद्यालय
+
+Shambhu
+Shambhu
+Shambhu
+शम्भु
+
+Katel
+Katel
+Katel
+कटेल
+
+# ---------- words used by the page's scripts ----------
+[js]
+
+Language
+Idioma
+Langue
+भाषा
+
+Switch to light mode
+Cambiar a modo claro
+Passer en mode clair
+उज्यालो मोडमा जानुहोस्
+
+Switch to dark mode
+Cambiar a modo oscuro
+Passer en mode sombre
+अँध्यारो मोडमा जानुहोस्
+
+Nothing found. Try another word.
+No se encontró nada. Prueba con otra palabra.
+Aucun résultat. Essayez un autre mot.
+केही भेटिएन। अर्को शब्द प्रयोग गर्नुहोस्।
+
+Play animations
+Reanudar animaciones
+Relancer les animations
+एनिमेसन चलाउनुहोस्
+
+Pause animations
+Pausar animaciones
+Mettre les animations en pause
+एनिमेसन रोक्नुहोस्
+
+Mute sound
+Silenciar
+Couper le son
+आवाज बन्द गर्नुहोस्
+
+Play sound
+Activar el sonido
+Activer le son
+आवाज बजाउनुहोस्
+
+Tree
+Árbol
+Arbre
+रूख
+
+conifer
+conífera
+conifère
+कोणधारी
+
+broadleaf
+frondosa
+feuillu
+चौडा पाते
+
+m tall
+m de alto
+m de haut
+मि. अग्लो
+
+m thick
+m de grosor
+m d'épaisseur
+मि. बाक्लो
+
+Whole plot
+Parcela entera
+Placette entière
+पूरै प्लट
+
+Tap any tree to see its height.
+Toca cualquier árbol para ver su altura.
+Touchez un arbre pour voir sa hauteur.
+उचाइ हेर्न कुनै पनि रूखमा थिच्नुहोस्।
+
+points
+puntos
+points
+बिन्दु
+
+trees
+árboles
+arbres
+रूख
+
+Mount Everest, Nepal
+Monte Everest, Nepal
+Mont Everest, Népal
+सगरमाथा, नेपाल
+
+Pashupatinath Temple, Kathmandu
+Templo de Pashupatinath, Katmandú
+Temple de Pashupatinath, Katmandou
+पशुपतिनाथ मन्दिर, काठमाडौँ
+
+Moose, Maine
+Alce, Maine
+Orignal, Maine
+मुस (हरिण), मेन
+
+Mississippi River
+Río Misisipi
+Fleuve Mississippi
+मिसिसिपी नदी
+
+Steamboat Natchez
+Barco de vapor Natchez
+Bateau à vapeur Natchez
+स्टिमबोट नाचेज
+
+You've planted 1 tree.
+Has plantado 1 árbol.
+Vous avez planté 1 arbre.
+तपाईंले १ रूख रोप्नुभयो।
+
+You've planted {n} trees.
+Has plantado {n} árboles.
+Vous avez planté {n} arbres.
+तपाईंले {n} रूख रोप्नुभयो।
+
+Close
+Cerrar
+Fermer
+बन्द गर्नुहोस्
+
+Talk
+Ponencia
+Présentation
+प्रस्तुति
+
+1 talk
+1 ponencia
+1 présentation
+१ प्रस्तुति
+
+{n} talks
+{n} ponencias
+{n} présentations
+{n} प्रस्तुति
+
+Fieldwork
+Trabajo de campo
+Terrain
+फिल्डवर्क
+
+Study
+Estudios
+Études
+अध्ययन
+
+Visited
+Visitado
+Visité
+घुमेको
+
+Nepal
+Nepal
+Népal
+नेपाल
+
+India
+India
+Inde
+भारत
+
+China
+China
+Chine
+चीन
+
+United States
+Estados Unidos
+États-Unis
+संयुक्त राज्य अमेरिका
+
+Canada
+Canadá
+Canada
+क्यानडा
+
+Sweden
+Suecia
+Suède
+स्विडेन
+
+Norway
+Noruega
+Norvège
+नर्वे
+
+Finland
+Finlandia
+Finlande
+फिनल्यान्ड
+
+Mexico
+México
+Mexique
+मेक्सिको
+
+Bangladesh
+Bangladés
+Bangladesh
+बङ्गलादेश
+
+Bhutan
+Bután
+Bhoutan
+भुटान
+
+2017 · GPCAR, Nepal
+2017 · GPCAR, Nepal
+2017 · GPCAR, Népal
+२०१७ · GPCAR, नेपाल
+
+2025 · University of Maine
+2025 · Universidad de Maine
+2025 · Université du Maine
+२०२५ · मेन विश्वविद्यालय
+
+Now · Howland Forest
+Ahora · Howland Forest
+Aujourd'hui · Howland Forest
+अहिले · Howland Forest

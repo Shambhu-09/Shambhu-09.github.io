@@ -56,7 +56,7 @@
     const labels = Object.entries(NAMES).map(([id, name]) => {
       const f = land.find((x) => +x.id === +id);
       const t = el("text", { class: "country", dy: "2.4em" }, gLabels);
-      t.textContent = name;
+      t.textContent = tr(name);
       return { t, c: f ? d3.geoCentroid(f) : null };
     });
     // journey route (home page): dotted arcs between the places in order, drawn under the pins
@@ -76,7 +76,7 @@
     const gPins = el("g", {}, svg);
 
     const pins = points.map((p) => {
-      const g = el("g", { class: "pin", tabindex: "0", role: "button", "aria-label": `${p.name}: ${p.kind}` }, gPins);
+      const g = el("g", { class: "pin", tabindex: "0", role: "button", "aria-label": `${p.name}: ${tr(p.kind)}` }, gPins);
       const n = p.items ? p.items.length : 0;
       const r = 6 + Math.min(n, 4) * 1.6;
       el("circle", { class: "halo", r: r + 7, fill: COLORS[p.kind] }, g);
@@ -154,7 +154,7 @@
       const tag = el("g", { class: "stop-tag" }, gFx);
       const bg = el("rect", { rx: 11, ry: 11 }, tag);
       const tx = el("text", {}, tag);
-      tx.textContent = stop.label;
+      tx.textContent = tr(stop.label);
       const bb = tx.getBBox(), w = bb.width + 20, h = 24;
       let x = xy[0] - w / 2, y = xy[1] - 42;
       x = Math.max(6, Math.min(W - w - 6, x));
@@ -225,12 +225,12 @@
     function showPop(p, g) {
       pop.replaceChildren();
       const x = Object.assign(document.createElement("button"), { className: "x", type: "button", textContent: "✕" });
-      x.setAttribute("aria-label", "Close");
+      x.setAttribute("aria-label", tr("Close"));
       x.addEventListener("click", hidePop);
       const h = Object.assign(document.createElement("strong"), { textContent: p.name });
       const n = p.items ? p.items.length : 0;
       const kind = Object.assign(document.createElement("span"), { className: "pop-kind",
-        textContent: p.kind === "Talk" ? (n === 1 ? "1 talk" : `${n} talks`) : p.kind });
+        textContent: p.kind === "Talk" ? (n === 1 ? tr("1 talk") : tr("{n} talks").replace("{n}", n)) : tr(p.kind) });
       pop.append(x, h, kind);
       if (p.text) pop.append(Object.assign(document.createElement("p"), { textContent: p.text }));
       if (n) {
