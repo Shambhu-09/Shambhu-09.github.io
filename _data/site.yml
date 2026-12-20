@@ -10,7 +10,7 @@ position_lab: {name: "Wheatland Geospatial Laboratory", url: "https://umaine.edu
 position_at: "University of Maine"
 title: Shambhu Katel | Forest Remote Sensing and Biomass
 # The site's main address. Change this if you move the site to your own domain later.
-url: https://shambhu-09.github.io
+url: https://katelshambhu.com.np
 description: Forest remote sensing researcher at the University of Maine using airborne LiDAR and machine learning to estimate forest biomass and carbon, and how they change over time.
 tagline: I work with LiDAR to study forest structure, aboveground biomass, and carbon. Airborne laser scanning, field measurements, and machine learning to understand how forests grow and change over time.
 footer_line: Airborne LiDAR, forest biomass and carbon, from Nepal's farms to Maine's forests.

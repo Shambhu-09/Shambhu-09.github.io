@@ -12,7 +12,9 @@
 //   GET  /stats?start=&end=        everything for the visitors page (dates YYYY-MM-DD, UTC, optional)
 
 const ALLOWED_ORIGINS = [
-  "https://shambhu-09.github.io",   // change this if the site moves to another address
+  "https://katelshambhu.com.np",    // the site's own domain
+  "https://www.katelshambhu.com.np",
+  "https://shambhu-09.github.io",   // the old address still works and forwards here
   "http://localhost:8000",
   "http://127.0.0.1:8000",
 ];
