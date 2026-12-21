@@ -98,7 +98,6 @@
     langBtn.addEventListener("click", (e) => { e.stopPropagation(); const open = langMenu.hidden; langMenu.hidden = !open; langBtn.setAttribute("aria-expanded", String(open)); if (open) langMenu.querySelector("a").focus(); });
     document.addEventListener("click", (e) => { if (!langMenu.contains(e.target)) shut(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !langMenu.hidden) { shut(); langBtn.focus(); } });
-    langMenu.querySelectorAll("a[data-lang]").forEach((a) => a.addEventListener("click", () => { try { localStorage.setItem("lang", a.dataset.lang); } catch (err) { /* private mode */ } }));
   }
 
   // light / dark mode
