@@ -392,8 +392,9 @@ def load_people() -> dict | None:
         everyone.append(p)
     for p in everyone:
         words = [w for w in re.split(r"[\s\-]+", str(p.get("name", ""))) if w]
-        p["initials"] = (words[0][0] + (words[-1][0] if len(words) > 1 else "")).upper() if words else "?"
-        if not p.get("photo"):   # a photo named after the person is found by itself
+        p["initials"] = p.get("initials") or (words[0][0] + (words[-1][0] if len(words) > 1 else "")).upper() if words else "?"
+        if not p.get("photo") or str(p.get("photo")).startswith("http"):
+            # a photo saved in images/people/ (named after the person) is used first
             for ext in (".jpg", ".jpeg", ".png", ".webp"):
                 guess = f"/images/people/{slugify(str(p.get('name', '')))}{ext}"
                 if (ROOT / guess.lstrip("/")).exists():
