@@ -1,5 +1,5 @@
 {# one person card; expects p (person) and accent #}
-{% set photo %}<div class="pphoto" data-accent="{{ accent }}"><span aria-hidden="true">{{ p.initials }}</span>{% if p.photo %}<img src="{{ p.photo|enc }}" alt="{{ p.name }}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"{% if p.photo_position %} style="object-position: {{ p.photo_position }}"{% endif %}>{% endif %}</div>{% endset %}
+{% set photo %}<div class="pphoto" data-accent="{{ accent }}"><span aria-hidden="true">{{ p.initials }}</span>{% if p.photo %}<img src="{{ p.photo|enc }}" alt="{{ p.name }}" loading="lazy" referrerpolicy="no-referrer" data-drop-broken{% if p.photo_position %} style="object-position: {{ p.photo_position }}"{% endif %}>{% endif %}</div>{% endset %}
 {% set link %}{% if p.url %}<a class="plink" href="{{ p.url }}" target="_blank" rel="noopener">{{ p.link or "Website" }} <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>{% endif %}{% endset %}
 {% if p.tag %}
 <article class="pcard lead">

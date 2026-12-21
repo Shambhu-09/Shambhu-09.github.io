@@ -38,6 +38,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 sys.path.insert(0, str(Path(__file__).parent / "site"))
 from share_image import ShareImages  # noqa: E402  (draws the link-preview pictures)
 import i18n  # noqa: E402  (Spanish, French and Nepali copies of the main pages)
+import security  # noqa: E402  (security policy on every page)
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "_site"
@@ -744,6 +745,7 @@ def main() -> None:
     urls = "".join(f"<url><loc>{site['url']}{BASE}{encode_path(u)}</loc></url>" for u in pages if u != "/404.html")
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
+    print(f"Security policy added to {security.protect(OUT)} pages")
     print(f"Site address prefix: '{BASE or '/'}'")
     print(f"Built {len(pages)} pages and {len(thumbs)} images in {(datetime.now() - started).seconds}s -> {OUT}")
 

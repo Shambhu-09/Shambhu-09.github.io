@@ -85,6 +85,12 @@
     countUp(el);
   });
 
+  // photos from other sites that fail to load are simply taken away
+  const dropBroken = (img) => { if (img.complete && !img.naturalWidth) img.remove(); };
+  document.querySelectorAll("img[data-drop-broken]").forEach(dropBroken);
+  document.addEventListener("error", (e) => { if (e.target.matches && e.target.matches("img[data-drop-broken]")) e.target.remove(); }, true);
+  document.querySelectorAll("form[data-no-submit]").forEach((f) => f.addEventListener("submit", (e) => e.preventDefault()));
+
   // language picker: remembers the choice (English stays the default)
   const langBtn = document.querySelector(".lang-btn"), langMenu = document.getElementById("lang-menu");
   if (langBtn && langMenu) {
