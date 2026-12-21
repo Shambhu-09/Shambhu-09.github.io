@@ -54,7 +54,9 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     saved = 0
     for p in people(data):
-        urls = [u for u in (p.get("photo"), p.get("photo_backup")) if u and str(u).startswith("http")]
+        backups = p.get("photo_backup") or []
+        backups = backups if isinstance(backups, list) else [backups]
+        urls = [u for u in [p.get("photo"), *backups] if u and str(u).startswith("http")]
         if not urls:
             continue
         slug = slugify(str(p.get("name", "")))
